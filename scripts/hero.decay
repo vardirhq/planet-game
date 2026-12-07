@@ -3,6 +3,8 @@
 // Walking: the planet whose surface is nearest pulls Pip towards its centre,
 // so Pip can walk all the way round a world. Pip's feet turn to face it.
 //
+// Asteroids have no pull, but a rocket that touches one is smashed.
+//
 // Flying: on a launcher, Space boards, A and D aim, Space launches. Every
 // planet then pulls on the rocket at once, stronger the heavier and nearer it
 // is, stepped at a fixed rate so a launch always flies the same way. The
@@ -51,6 +53,7 @@ script Hero {
     var taken: List<Entity> = [];
 
     var planets: List<Entity> = [];
+    var rocks: List<Entity> = [];
     var stars: List<Entity> = [];
     var dots: List<Entity> = [];
     var look: Entity = null;
@@ -63,6 +66,7 @@ script Hero {
         this.ship = World.find("Ship");
         this.flame = World.find("Ship Flame");
         this.planets = World.with_tag("planet");
+        this.rocks = World.with_tag("rock");
         this.stars = World.with_tag("star");
         this.dots = World.with_tag("dot");
         for dot in this.dots { World.set_active(dot, false); }
@@ -250,7 +254,9 @@ script Hero {
         for i in 0..steps {
             if ended { break; }
             f = advance(f, this.planets);
-            if touching(f, this.planets) != null { ended = true; }
+            if touching(f, this.planets) != null || smashed(f, this.rocks) != null {
+                ended = true;
+            }
             if (i + 1) % 6 == 0 && shown < this.dots.length {
                 let dot = this.dots[shown];
                 World.set_active(dot, true);
@@ -297,6 +303,11 @@ script Hero {
                 World.set_active(star, false);
                 this.taken.push(star);
                 Game.stars += 1.0;
+            }
+            if smashed(this.flight, this.rocks) != null {
+                Camera.impact(0.5);
+                fail("Smashed by an asteroid! Mind the gaps");
+                return;
             }
             let hit = touching(this.flight, this.planets);
             if hit != null {
@@ -435,6 +446,16 @@ fn touching(f: Flight, planets: List<Entity>) -> Entity {
     for planet in planets {
         if f.pos.distance(body_pos(planet, f.t)) < body_radius(planet) + SHIP_RADIUS {
             return planet;
+        }
+    }
+    return null;
+}
+
+// The asteroid a rocket at this point of its flight has hit, if any.
+fn smashed(f: Flight, rocks: List<Entity>) -> Entity {
+    for rock in rocks {
+        if f.pos.distance(rock_pos(rock, f.t)) < rock_radius(rock) + SHIP_RADIUS {
+            return rock;
         }
     }
     return null;

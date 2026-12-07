@@ -40,11 +40,17 @@ def launch_state(body, degrees, aim, power, t):
     return x, y, math.cos(d) * power, math.sin(d) * power
 
 
-def fly(bodies, start, stars, bounds, t0, source):
-    """Flies from `start` until it lands, burns or is lost.
+def rock_pos(rock, t):
+    ox, oy, radius, speed, phase = rock["orbit"]
+    a = phase + speed * t
+    return ox + math.cos(a) * radius, oy + math.sin(a) * radius
 
-    Returns (outcome, body index or None, stars taken, path, seconds).
-    outcome is "land", "sun", "home" (back on its own planet) or "lost".
+
+def fly(bodies, start, stars, bounds, t0, source, rocks=()):
+    """Flies from `start` until it lands, burns, is smashed or is lost.
+
+    Returns (outcome, body or rock index or None, stars taken, path, seconds).
+    outcome is "land", "sun", "home" (back on its own planet), "rock" or "lost".
     """
     x, y, vx, vy = start
     t = t0
@@ -70,6 +76,10 @@ def fly(bodies, start, stars, bounds, t0, source):
         for i, (sx, sy) in enumerate(stars):
             if math.hypot(sx - x, sy - y) < STAR_REACH:
                 taken.add(i)
+        for i, rock in enumerate(rocks):
+            rx, ry = rock_pos(rock, t)
+            if math.hypot(rx - x, ry - y) < rock["size"] + SHIP_RADIUS:
+                return "rock", i, taken, path, t - t0
         for i, b in enumerate(bodies):
             bx, by = body_pos(b, t)
             if math.hypot(bx - x, by - y) < b["r"] + SHIP_RADIUS:

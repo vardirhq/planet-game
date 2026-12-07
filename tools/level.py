@@ -14,13 +14,14 @@ import random
 from pathlib import Path
 
 import flight
-from levels import LEVELS
+from levels import LEVELS, rocks
 
 ROOT = Path(__file__).resolve().parent.parent
 FONT = "fonts/ChakraPetch-Bold.ttf"
 HALF_HEIGHT = 0.45
 DOTS = 40
-# The solution's aim must sit this many frames inside its window, each side.
+# The solution's aim must sit this many frames inside its window, each side,
+# and launching this many frames early or late must still get there.
 MARGIN = 3
 
 
@@ -187,6 +188,10 @@ def bounds(level):
         else:
             xs += [b["x"] - b["r"], b["x"] + b["r"]]
             ys += [b["y"] - b["r"], b["y"] + b["r"]]
+    for b in level.get("belts", []):
+        reach = b["radius"] + b["size"]
+        xs += [b["x"] - reach, b["x"] + reach]
+        ys += [b["y"] - reach, b["y"] + reach]
     return min(xs), min(ys), max(xs), max(ys)
 
 
@@ -195,12 +200,16 @@ def window(level, launcher, frames, t0):
     bodies = level["bodies"]
     b = bodies[launcher["body"]]
 
-    def outcome(f):
-        start = flight.launch_state(b, launcher["deg"], flight.aim_after(f), launcher["power"], t0)
-        o, i, _, path, secs = flight.fly(bodies, start, [], bounds(level), t0, launcher["body"])
+    def outcome(f, t=t0):
+        start = flight.launch_state(b, launcher["deg"], flight.aim_after(f), launcher["power"], t)
+        o, i, _, path, secs = flight.fly(bodies, start, [], bounds(level), t, launcher["body"],
+                                         rocks(level))
         return (o, i), path, secs
 
     want, path, secs = outcome(frames)
+    for late in range(-MARGIN, MARGIN + 1):
+        got = outcome(frames, t0 + late * flight.STEP)[0]
+        assert got == want, f"launching {late} frames off at {t0}s ends {got}, not {want}"
     lo = frames
     while lo - 1 >= frames - 20 and outcome(lo - 1)[0] == want:
         lo -= 1
@@ -293,6 +302,40 @@ def rocket_look(s, prefix, parent, size, lift=0.55):
                                    layer=10))
 
 
+def rock_points(rng):
+    """A lumpy outline round a unit circle."""
+    pts = []
+    for k in range(9):
+        a = k / 9 * math.tau
+        d = 0.5 * rng.uniform(0.85, 1.12)
+        pts.append([round(math.cos(a) * d, 4), round(math.sin(a) * d, 4)])
+    return pts
+
+
+def asteroids(s, rng, level):
+    for i, rock in enumerate(rocks(level)):
+        ox, oy, radius, speed, phase = rock["orbit"]
+        x, y = flight.rock_pos(rock, 0.0)
+        k = 2 * rock["size"]
+        grey = rng.uniform(0.5, 0.62)
+        rid = f"rock-{i}"
+        s.add(rid, "Rock", transform(x, y, 0.0, k, k, rng.uniform(0, math.tau)), tags=["rock"],
+              look=shape("polygon", (grey, grey * 0.94, grey * 0.9),
+                         (grey * 0.45, grey * 0.42, grey * 0.4), 0.08,
+                         layer=6, points=rock_points(rng)),
+              brain=script("scripts/game.decay", "Rock", size=rock["size"], orbit_x=float(ox),
+                           orbit_y=float(oy), orbit_radius=float(radius),
+                           orbit_speed=float(speed), orbit_phase=round(phase, 6),
+                           tumble=round(rng.uniform(-1.2, 1.2), 3)))
+        for j in range(2):
+            a = rng.uniform(0, math.tau)
+            d = rng.uniform(0.1, 0.25)
+            c = rng.uniform(0.14, 0.22)
+            s.add(f"{rid}-crater-{j}", "Rock Crater",
+                  transform(math.cos(a) * d, math.sin(a) * d, 0.0, c, c), parent=rid,
+                  look=shape("ellipse", (grey * 0.75, grey * 0.72, grey * 0.7), layer=6))
+
+
 def hero(s, b, deg, level):
     min_x, min_y, max_x, max_y = bounds(level)
     (hx, hy), turn = on_surface(b, deg, HALF_HEIGHT)
@@ -363,7 +406,9 @@ def level_scene(n, level):
           follow=script("scripts/world.decay", "Follow",
                         overview_x=round((min_x + max_x) / 2, 3),
                         overview_y=round((min_y + max_y) / 2, 3),
-                        overview_size=round(max(max_x - min_x, max_y - min_y) + 3.0, 3)))
+                        # Tall levels leave room above and below for the interface.
+                        overview_size=round(max(max_x - min_x + 3.0,
+                                                (max_y - min_y) * 1.3 + 2.0), 3)))
     sky(s, rng, min_x - 16, min_y - 16, max_x + 16, max_y + 16, 220)
 
     for i, b in enumerate(bodies):
@@ -402,6 +447,7 @@ def level_scene(n, level):
         rocket = s.add(f"{lid}-rocket", f"Launcher {i} Rocket", transform(0, 0.15, 0), parent=lid)
         rocket_look(s, rocket, rocket, 0.75)
 
+    asteroids(s, rng, level)
     stars, flights = solve(n, level)
     for i, (body_index, deg) in enumerate(level["walk_stars"]):
         (x, y), _ = on_surface(bodies[body_index], deg, 0.6)
@@ -442,9 +488,9 @@ def title_scene():
           label=text("Launch Pip from world to world, all the way home", 0.036, (1, 1, 1, 0.9)))
     for i, level in enumerate(LEVELS):
         col, row = i % 3, i // 3
-        x, y = (col - 1) * 0.36, 0.2 - row * 0.34
+        x, y = (col - 1) * 0.36, 0.27 - row * 0.32
         name = f"Level {i + 1}"
-        s.add(f"level-{i + 1}", name, transform(x, y, 0, 0.33, 0.3),
+        s.add(f"level-{i + 1}", name, transform(x, y, 0, 0.33, 0.28),
               panel=ui_shape((0.2, 0.17, 0.4, 0.85), radius=0.15),
               button={"sindri.ui.button": {"label": ""}})
         s.add(f"level-{i + 1}-number", f"{name} Number", transform(x, y + 0.07, 0),

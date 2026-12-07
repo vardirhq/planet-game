@@ -93,7 +93,7 @@ jobs:
           for script in hero game world hud; do
             find "$RUNNER_TEMP/export/assets" -type f -path "*/scripts/$script.decay" -print -quit | grep -q .
           done
-          for scene in title level-1 level-2 level-3 level-4 level-5 level-6; do
+          for scene in title level-1 level-2 level-3 level-4 level-5 level-6 level-7 level-8 level-9; do
             find "$RUNNER_TEMP/export/assets" -type f -name "$scene.scene" -print -quit | grep -q .
           done
           find "$RUNNER_TEMP/export/assets" -type f -path '*/fonts/ChakraPetch-Bold.ttf' -print -quit | grep -q .
@@ -175,14 +175,19 @@ jobs:
       # touch, and holding a direction moves Pip.
       - name: Play the export in Chromium
         run: |
-          sudo apt-get install -y xvfb xauth
+          # WebGPU here runs on Mesa's software Vulkan (lavapipe). Without it
+          # Chromium finds no usable adapter and the game cannot start.
+          sudo apt-get install -y xvfb xauth libvulkan1 mesa-vulkan-drivers
+          export VK_ICD_FILENAMES="$(ls /usr/share/vulkan/icd.d/lvp_icd*.json | head -n 1)"
+          test -f "$VK_ICD_FILENAMES"
           npm ci --prefix planet-game/tests/web --no-audit --no-fund
+          (cd planet-game/tests/web && npx playwright install --with-deps chromium)
           mkdir -p "$RUNNER_TEMP/site"
           ln -s "$RUNNER_TEMP/web" "$RUNNER_TEMP/site/planet-game"
           python3 -m http.server 4173 --directory "$RUNNER_TEMP/site" > "$RUNNER_TEMP/server.log" 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid"' EXIT
-          CHROMIUM_PATH="$(command -v google-chrome)" CAPTURE_DIR="$RUNNER_TEMP/captures" \
+          CAPTURE_DIR="$RUNNER_TEMP/captures" \
             xvfb-run -a -s "-screen 0 1280x720x24" node planet-game/tests/web/play.mjs
       - name: Upload browser pictures
         if: always()

@@ -4,10 +4,10 @@ A small 2D rocket puzzle game made with [Sindri](https://github.com/vardirhq/sin
 Pip the astronaut is a long way from home. Each level is a little solar system:
 walk round your world to a launcher, aim, and launch. The rocket's path bends
 with every planet's pull, so getting home means going round planets, using a
-heavy world as a slingshot, keeping clear of the sun, and timing a launch at a
-moving moon.
+heavy world as a slingshot, keeping clear of the sun, timing a launch at a
+moving moon, and threading the gaps in belts of asteroids.
 
-Six levels, each teaching one idea:
+Nine levels, each teaching one idea:
 
 1. **First Flight**: aim and launch.
 2. **In the Way**: a planet's pull bends the flight round it.
@@ -15,10 +15,14 @@ Six levels, each teaching one idea:
 4. **Slingshot**: home is behind a heavy world, so let it swing you round.
 5. **Sun Dance**: the sun pulls hard and burns.
 6. **Moving Target**: home is a moon, so launch when it comes round.
+7. **Rock Ring**: asteroids circle home; launch when a gap comes round.
+8. **Two Rings**: belts round both worlds, turning opposite ways; wait until
+   both gaps line up.
+9. **Gauntlet**: swing round a heavy world and through a fast belt.
 
 Every level has three stars: one to walk to, and two in space that only the
 right flight passes through. Each launcher holds one rocket. A rocket lost in
-space or burnt by the sun comes back to its pad so you can try again; the stars
+space, burnt by the sun or smashed by an asteroid comes back to its pad so you can try again; the stars
 it took go back too. The level select keeps your best stars and opens each
 level once the one before is done.
 
@@ -50,36 +54,40 @@ cargo run --package sindri-editor -- ../planet-game   # open it in the editor
 ## Making levels
 
 Levels are data in `tools/levels.py`: planets (size, colour, how dense, whether
-it is a sun, an orbit for a moon), launchers (where, how hard they throw, and
+it is a sun, an orbit for a moon), belts of asteroids (where they circle, how
+fast, and which slots are left as gaps), launchers (where, how hard they throw, and
 how much preview they show), stars, and a solution. Run
 `python3 tools/level.py` to write `title.scene` and `level-N.scene`; don't edit
-the scenes by hand.
+the scenes by hand. A new level also goes in `sindri.toml`'s scenes,
+`LEVEL_COUNT` in `scripts/hud.decay`, and the export check in CI.
 
 The generator flies each solution through `tools/flight.py`, a Python copy of
 the game's flight. It refuses a level whose solution doesn't land where it
-should, or whose aim is too close to the edge of what works. It places the
+should, or whose aim is too close to the edge of what works, or that fails
+when launched a few frames early or late. It places the
 space stars on the solution's own path, and writes `tests/solutions.sh` so
 the tests can replay each solution in the real game. CI fails if the scenes and
 the generator disagree.
 
 The flight is the same in both places: a fixed 60 steps a second, whatever the
 frame rate. Each planet pulls with `12 * mass / distance²`, where a planet's
-mass is `radius² * density`. If you change a constant, change it in
+mass is `radius² * density`. Asteroids have no pull; touching one ends the
+flight. If you change a constant, change it in
 `scripts/game.decay` and `tools/flight.py` together.
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-6.scene`: written by `tools/level.py`.
+- `title.scene`, `level-1.scene` … `level-9.scene`: written by `tools/level.py`.
 - `scripts/hero.decay`: Pip walking (each planet pulls Pip to its centre),
   boarding, aiming, the preview, and the rocket's flight.
-- `scripts/game.decay`: shared state, the flight constants, and `Body`
-  (planets, suns and orbiting moons).
+- `scripts/game.decay`: shared state, the flight constants, `Body` (planets,
+  suns and orbiting moons) and `Rock` (asteroids in belts).
 - `scripts/world.decay`: launchers, the camera (it follows Pip while walking and
   shows the whole level while aiming or flying), and spinning stars.
 - `scripts/hud.decay`: the level's interface, saved progress, and the title's
   level select.
 - `tests/play.sh`: headless runs through `sindri play run`: the title, walking,
-  a lost rocket, the sun, going on to the next level, and every level finished
+  a lost rocket, the sun, an asteroid, going on to the next level, and every level finished
   with every star.
 - `tests/web/play.mjs`: the exported game in Chromium at desktop and phone
   sizes, from the title into a level, with keyboard and touch.

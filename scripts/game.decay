@@ -71,3 +71,35 @@ script Body {
         this.transform.position.y = this.orbit_y + sin(a) * this.orbit_radius;
     }
 }
+
+// Where an asteroid is at level time `t`. Asteroids circle a point in belts,
+// have no pull of their own, and smash a rocket that touches them.
+shared fn rock_pos(rock: Entity, t: number) -> Vec2 {
+    let r = Rock.on(rock);
+    let a = r.orbit_phase + r.orbit_speed * t;
+    return Vec2(r.orbit_x + cos(a) * r.orbit_radius, r.orbit_y + sin(a) * r.orbit_radius);
+}
+
+// A rock is drawn a little lumpy; this is the round part that counts.
+shared fn rock_radius(rock: Entity) -> number {
+    return Rock.on(rock).size;
+}
+
+// An asteroid in a belt.
+script Rock {
+    @export let size: number = 0.4;
+    @export let orbit_x: number = 0.0;
+    @export let orbit_y: number = 0.0;
+    @export let orbit_radius: number = 4.0;
+    @export let orbit_speed: number = 0.5;
+    @export let orbit_phase: number = 0.0;
+    @export let tumble: number = 1.0;
+
+    fn update(dt: number) {
+        // The same orbit rock_pos works out for everyone else.
+        let a = this.orbit_phase + this.orbit_speed * Game.time;
+        this.transform.position.x = this.orbit_x + cos(a) * this.orbit_radius;
+        this.transform.position.y = this.orbit_y + sin(a) * this.orbit_radius;
+        this.transform.rotation_z += this.tumble * dt;
+    }
+}

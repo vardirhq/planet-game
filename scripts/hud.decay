@@ -38,6 +38,14 @@ script Hud {
         var text = "";
         if hero.message_time > 0.0 { text = hero.message; }
         Ui.set_text(World.find("Message"), text);
+        // What the game thinks is happening, for chasing a launch that never
+        // leaves its pad on some phones.
+        var mode = "walk";
+        if hero.mode == Mode.Aim { mode = "aim"; }
+        if hero.mode == Mode.Fly { mode = "fly"; }
+        if hero.mode == Mode.Done { mode = "done"; }
+        Ui.set_text(World.find("Debug Label"), mode + " | frame " + floor(hero.last_dt * 1000.0 + 0.5)
+            + " ms | t " + floor(Game.time * 10.0) / 10.0 + " | falls " + Game.falls + " | " + hero.last_end);
 
         var go = "JUMP";
         if hero.mode == Mode.Aim { go = "LAUNCH"; }

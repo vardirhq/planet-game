@@ -68,12 +68,19 @@ script Hero {
     var ship: Entity = null;
     var flame: Entity = null;
     var buttons_held: Map<String, bool> = [:];
+    // A battery Pip is carrying to a dead launcher, and the friends Pip has
+    // picked up, shown riding along.
+    var carrying: bool = false;
+    var pack: Entity = null;
+    var buddy: Entity = null;
     var ui: Map<String, Entity> = [:];
 
     fn start() {
         this.look = World.find("Hero Look");
         this.ship = World.find("Ship");
         this.flame = World.find("Ship Flame");
+        this.pack = World.find("Hero Battery");
+        this.buddy = World.find("Hero Buddy");
         // Found once, as the HUD finds its own: a name looked up later can
         // find a switched-off button of a level played earlier.
         for name in ["Left Button", "Right Button", "Less Button", "More Button",
@@ -93,6 +100,10 @@ script Hero {
         Game.launches = 0.0;
         Game.falls = 0.0;
         Game.won = 0.0;
+        Game.friends = World.with_tag("friend").length;
+        Game.rescued = 0.0;
+        World.set_active(this.pack, false);
+        World.set_active(this.buddy, false);
     }
 
     fn update(dt: number) {
@@ -157,10 +168,22 @@ script Hero {
         let jump = read_go();
         let pad = launcher_here(pos);
         if pad != null && this.grounded {
-            say("Space to board the rocket", 0.2);
-            if jump {
-                board(pad);
-                return;
+            let l = Launcher.on(pad);
+            if l.dead && !l.powered && this.carrying {
+                // Walking up with a battery fits it.
+                l.powered = true;
+                this.carrying = false;
+                World.set_active(this.pack, false);
+                say("Fixed! Space to board the rocket", 2.0);
+                Camera.impact(0.2);
+            } else if l.dead && !l.powered {
+                say("No power. Find a battery for this launcher", 0.2);
+            } else {
+                say("Space to board the rocket", 0.2);
+                if jump {
+                    board(pad);
+                    return;
+                }
             }
         }
         let lever = switch_here(pos);
@@ -217,9 +240,10 @@ script Hero {
         if this.home != null { this.home_was = body_pos(this.home, Game.time); }
         put(pos);
         take_stars(pos);
+        pick_up(pos);
         pose(dt, move);
         // Home on foot: the first level is crossed by jumping alone.
-        if this.grounded && this.home != null && Body.on(this.home).home {
+        if this.grounded && this.home != null && Body.on(this.home).home && everyone_aboard() {
             Game.won = 1.0;
             this.mode = Mode.Done;
             say("Home!", 2.0);
@@ -420,6 +444,10 @@ script Hero {
         this.ship.transform.position.x = c.x + n.x * (r + 0.55);
         this.ship.transform.position.y = c.y + n.y * (r + 0.55);
         this.ship.transform.rotation_z = atan2(n.y, n.x) - PI * 0.5;
+        if Body.on(planet).home && !everyone_aboard() {
+            fail("Someone is still stranded out there. Go and get them first");
+            return;
+        }
         if Body.on(planet).home {
             Game.won = 1.0;
             this.mode = Mode.Done;
@@ -475,6 +503,31 @@ script Hero {
             Game.stars += 1.0;
             Camera.impact(0.15);
         }
+    }
+
+    // Batteries and stranded friends are picked up by walking into them.
+    fn pick_up(pos: Vec2) {
+        if !this.carrying {
+            for cell in World.within_radius("battery", Vec3(pos.x, pos.y, 0.0), 0.8) {
+                World.set_active(cell, false);
+                this.carrying = true;
+                World.set_active(this.pack, true);
+                say("Got a battery! Take it to the dead launcher", 2.5);
+                Camera.impact(0.15);
+                break;
+            }
+        }
+        for friend in World.within_radius("friend", Vec3(pos.x, pos.y, 0.0), 0.9) {
+            World.set_active(friend, false);
+            Game.rescued += 1.0;
+            World.set_active(this.buddy, true);
+            say("Found you! Now let's go home", 2.5);
+            Camera.impact(0.2);
+        }
+    }
+
+    fn everyone_aboard() -> bool {
+        return Game.rescued >= Game.friends;
     }
 
     fn say(text: String, seconds: number) {

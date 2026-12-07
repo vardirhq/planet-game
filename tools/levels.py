@@ -23,6 +23,11 @@ its pull off (`off`). `switches` stand on a planet's surface; flipping one
 turns its `target` planet's pull on rockets on or off. `flips` lists the
 switches the solution flips, each as (switch index, before which launch).
 
+A launcher may be `dead`: it needs a battery, which Pip picks up by walking
+into it and fits by walking onto the pad. `batteries` and stranded `friends`
+are (planet, degrees, before which launch the tests pick them up); a level
+with friends is only won once Pip has found every one.
+
 `belts` are rings of asteroids circling a point. They have no pull, but a
 rocket that touches one is smashed, so a belt is crossed through its gaps.
 """
@@ -267,6 +272,31 @@ LEVELS = [
                    dict(body=1, deg=-40, power=8.0, preview=1.4)],
         walk_stars=[(1, 110)],
         solution=[(0, 0, 2.0), (1, -17, 8.0)],
+        space_stars=[(0, 0.5), (1, 0.5)],
+    ),
+    dict(
+        title="Spare Part",
+        hint="This launcher has no power. Jump over to the little world for a battery",
+        bodies=[body(0, 0, 2.2, GREEN), body(4.4, -3.6, 1.0, ORANGE), body(13, 3, 2.0, HOME)],
+        start=(0, 100),
+        home=2,
+        launchers=[dict(body=0, deg=35, power=8.0, preview=1.0, dead=True)],
+        batteries=[(1, -60, 0)],
+        walk_stars=[(0, 200)],
+        solution=[(0, 30, 3.2)],
+        space_stars=[(0, 0.35), (0, 0.7)],
+    ),
+    dict(
+        title="Stranded",
+        hint="Someone is stranded on the crystal world. Pick them up on the way home",
+        bodies=[body(0, 0, 2.0, GREEN), body(8, 1.5, 1.8, PURPLE), body(9, 11, 2.0, HOME)],
+        start=(0, 90),
+        home=2,
+        launchers=[dict(body=0, deg=10, power=6.5, preview=1.0),
+                   dict(body=1, deg=70, power=8.0, preview=1.0)],
+        friends=[(1, 250, 1)],
+        walk_stars=[(1, 330)],
+        solution=[(0, 0, 2.0), (1, -20, 8.0)],
         space_stars=[(0, 0.5), (1, 0.5)],
     ),
 ]

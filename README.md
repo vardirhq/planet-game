@@ -7,9 +7,10 @@ with every planet's pull, so getting home means going round planets, using a
 heavy world as a slingshot, keeping clear of the sun, timing a launch at a
 moving moon, threading the gaps in belts of asteroids, setting how hard a
 launcher throws, riding a spinning world round, switching a planet's pull off,
-and keeping your footing on ice.
+keeping your footing on ice, fetching a battery for a dead launcher, and
+picking up a stranded friend on the way.
 
-Sixteen levels, each teaching one idea:
+Eighteen levels, each teaching one idea:
 
 1. **Small Steps**: no rocket yet; walk, and jump from world to world.
 2. **First Flight**: aim and launch.
@@ -34,6 +35,10 @@ Sixteen levels, each teaching one idea:
     that turns its pull off.
 16. **Thin Ice**: the middle world is ice, and Pip slides; ease onto its
     launcher.
+17. **Spare Part**: the launcher is dead; jump to the little world next door
+    for a battery and carry it back.
+18. **Stranded**: someone is stuck on the crystal world; home only counts
+    once they are with you.
 
 Each kind of world looks its own: meadow worlds with trees, lakes and clouds,
 dry rocky ones with craters and boulders, banded giants with a ring, crystal
@@ -84,7 +89,8 @@ preview they show), stars, and a solution. Run
 `python3 tools/level.py` to write `title.scene` and `level-N.scene`; don't edit
 the scenes by hand. A planet may spin, be
 icy, or have a pull that a switch on another world turns on and off; a level
-with no launchers is crossed on foot. A planet's look names how
+with no launchers is crossed on foot. A launcher may be dead until Pip brings
+it a battery, and stranded friends must all be found before home counts. A planet's look names how
 `tools/looks.py` draws it. A new level also goes in `sindri.toml`'s scenes,
 `LEVEL_COUNT` in `scripts/hud.decay`, and the export check in CI.
 
@@ -105,7 +111,7 @@ flight. If you change a constant, change it in
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-16.scene`: written by `tools/level.py`,
+- `title.scene`, `level-1.scene` … `level-18.scene`: written by `tools/level.py`,
   with `tools/scene.py` (writing scene files) and `tools/looks.py` (how each
   kind of planet is drawn).
 - `scripts/hero.decay`: Pip walking (each planet pulls Pip to its centre),

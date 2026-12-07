@@ -12232,7 +12232,9 @@
       "preview": 1.4,
       "deg": -20.0,
       "rocket_name": "Launcher 0 Rocket",
-      "arrow_name": "Launcher 0 Arrow"
+      "arrow_name": "Launcher 0 Arrow",
+      "dead": false,
+      "dead_name": ""
      }
     },
     "sindri.tags": {
@@ -12578,7 +12580,9 @@
       "preview": 1.4,
       "deg": 40.0,
       "rocket_name": "Launcher 1 Rocket",
-      "arrow_name": "Launcher 1 Arrow"
+      "arrow_name": "Launcher 1 Arrow",
+      "dead": false,
+      "dead_name": ""
      }
     },
     "sindri.tags": {
@@ -15259,7 +15263,7 @@
   },
   {
    "id": "hero-pack",
-   "name": "Hero Pack",
+   "name": "Astronaut Pack",
    "transform_3d": {
     "position": [
      -0.26,
@@ -15302,7 +15306,7 @@
   },
   {
    "id": "hero-body",
-   "name": "Hero Body",
+   "name": "Astronaut Body",
    "transform_3d": {
     "position": [
      0,
@@ -15345,7 +15349,7 @@
   },
   {
    "id": "hero-visor",
-   "name": "Hero Visor",
+   "name": "Astronaut Visor",
    "transform_3d": {
     "position": [
      0.1,
@@ -15387,7 +15391,7 @@
   },
   {
    "id": "hero-antenna",
-   "name": "Hero Antenna",
+   "name": "Astronaut Antenna",
    "transform_3d": {
     "position": [
      -0.1,
@@ -15426,6 +15430,395 @@
     }
    },
    "parent": "hero-look"
+  },
+  {
+   "id": "hero-battery",
+   "name": "Hero Battery",
+   "transform_3d": {
+    "position": [
+     -0.42,
+     0.05,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.8,
+     0.8,
+     1.0
+    ]
+   },
+   "components": {},
+   "parent": "hero-look"
+  },
+  {
+   "id": "hero-battery-glow",
+   "name": "Battery Glow",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.7,
+     0.8,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.3185,
+      1.0,
+      0.1329,
+      0.25
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 10,
+     "blend": "add"
+    }
+   },
+   "parent": "hero-battery"
+  },
+  {
+   "id": "hero-battery-cell",
+   "name": "Battery Cell",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.26,
+     0.42,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      0.1706,
+      0.6921,
+      0.1005,
+      1.0
+     ],
+     "stroke": [
+      0.01,
+      0.0509,
+      0.01,
+      1.0
+     ],
+     "stroke_width": 0.1,
+     "layer": 10,
+     "corner_radius": 0.2
+    }
+   },
+   "parent": "hero-battery"
+  },
+  {
+   "id": "hero-battery-cap",
+   "name": "Battery Cap",
+   "transform_3d": {
+    "position": [
+     0,
+     0.25,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.12,
+     0.08,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      0.6921,
+      0.6921,
+      0.7874,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 10
+    }
+   },
+   "parent": "hero-battery"
+  },
+  {
+   "id": "hero-battery-bolt",
+   "name": "Battery Bolt",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.12,
+     0.2,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      1.0,
+      0.89,
+      0.1329,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 10,
+     "count": 3.0
+    }
+   },
+   "parent": "hero-battery"
+  },
+  {
+   "id": "hero-buddy",
+   "name": "Hero Buddy",
+   "transform_3d": {
+    "position": [
+     -0.75,
+     -0.08,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.75,
+     0.75,
+     1.0
+    ]
+   },
+   "components": {},
+   "parent": "hero-look"
+  },
+  {
+   "id": "hero-buddy-pack",
+   "name": "Astronaut Pack",
+   "transform_3d": {
+    "position": [
+     -0.26,
+     0.0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.22,
+     0.5,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      0.2633,
+      0.3185,
+      0.5225,
+      1.0
+     ],
+     "stroke": [
+      0.0134,
+      0.0134,
+      0.0331,
+      1.0
+     ],
+     "stroke_width": 0.1,
+     "layer": 7,
+     "corner_radius": 0.3
+    }
+   },
+   "parent": "hero-buddy"
+  },
+  {
+   "id": "hero-buddy-body",
+   "name": "Astronaut Body",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.08,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.5,
+     0.62,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.448,
+      0.0732,
+      1.0
+     ],
+     "stroke": [
+      0.0134,
+      0.0134,
+      0.0331,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 8,
+     "corner_radius": 0.45
+    }
+   },
+   "parent": "hero-buddy"
+  },
+  {
+   "id": "hero-buddy-visor",
+   "name": "Astronaut Visor",
+   "transform_3d": {
+    "position": [
+     0.1,
+     0.07,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.32,
+     0.22,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.0331,
+      0.5225,
+      0.89,
+      1.0
+     ],
+     "stroke": [
+      0.0134,
+      0.0134,
+      0.0331,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 9
+    }
+   },
+   "parent": "hero-buddy"
+  },
+  {
+   "id": "hero-buddy-antenna",
+   "name": "Astronaut Antenna",
+   "transform_3d": {
+    "position": [
+     -0.1,
+     0.36,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.12,
+     0.12,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.1329,
+      0.7874,
+      1.0,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 9
+    }
+   },
+   "parent": "hero-buddy"
   },
   {
    "id": "hud",

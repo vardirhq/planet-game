@@ -32,3 +32,7 @@ run "level 15: Off Switch" level-15.scene \
     "wait:0.3 place:hero=-1.671,-1.992 wait:0.4 place:hero=-1.877,1.575 wait:0.4 key:Space wait:0.2 place:hero=2.387,0.551 wait:0.4 key:Space wait:0.2 wait:1.017 key:Space wait:2.02 expect:won=1 expect:stars=3 wait:1.5 shot"
 run "level 16: Thin Ice" level-16.scene \
     "wait:0.3 place:hero=2.302,0.838 wait:0.4 key:Space wait:0.2 wait:1.067 key:Space wait:0.90 place:hero=5.542,5.131 wait:0.4 place:hero=8.530,0.797 wait:0.4 key:Space wait:0.2 hold:A wait:0.2833 release:A wait:3.750 key:Space wait:1.72 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 17: Spare Part" level-17.scene \
+    "wait:0.3 place:hero=-2.631,-0.958 wait:0.4 place:hero=5.125,-4.856 wait:0.4 place:hero=2.171,1.520 wait:0.4 key:Space wait:0.2 hold:D wait:0.5000 release:D wait:0.933 key:Space wait:1.75 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 18: Stranded" level-18.scene \
+    "wait:0.3 place:hero=2.413,0.425 wait:0.4 key:Space wait:0.2 wait:1.067 key:Space wait:1.10 place:hero=10.078,0.300 wait:0.4 place:hero=7.230,-0.614 wait:0.4 place:hero=8.770,3.614 wait:0.4 key:Space wait:0.2 hold:A wait:0.3333 release:A wait:3.083 key:Space wait:1.22 expect:won=1 expect:stars=3 wait:1.5 shot"

@@ -195,6 +195,12 @@ def steps_for(level, flights):
             go(f"place:hero={x:.3f},{y:.3f}", 1 / 60)
             go("wait:0.4", 0.4)
             walk_stars.remove(w)
+        for kind in ("batteries", "friends"):
+            for bi, deg, before in level.get(kind, []):
+                if before == k:
+                    (x, y), _ = on_surface(bodies[bi], deg, HALF_HEIGHT, clock)
+                    go(f"place:hero={x:.3f},{y:.3f}", 1 / 60)
+                    go("wait:0.4", 0.4)
         for sw, before in level.get("flips", []):
             if before != k:
                 continue
@@ -300,16 +306,43 @@ def hero(s, b, deg, level):
           brain=script("scripts/hero.decay", "Hero", min_x=min_x, min_y=min_y,
                        max_x=max_x, max_y=max_y))
     look = s.add("hero-look", "Hero Look", transform(0, 0, 0), parent="hero")
-    s.add("hero-pack", "Hero Pack", transform(-0.26, 0.0, 0, 0.22, 0.5), parent=look,
+    astronaut(s, "hero", look, (0.97, 0.97, 1.0), (1.0, 0.4, 0.5))
+    # Shown while carrying a battery, and once a stranded friend is found.
+    battery_look(s, s.add("hero-battery", "Hero Battery", transform(-0.42, 0.05, 0, 0.8, 0.8),
+                          parent=look), layer=10)
+    buddy = s.add("hero-buddy", "Hero Buddy", transform(-0.75, -0.08, 0, 0.75, 0.75), parent=look)
+    astronaut(s, "hero-buddy", buddy, FRIEND, (0.4, 0.9, 1.0), layer=7)
+
+
+# A stranded astronaut's suit.
+FRIEND = (1.0, 0.7, 0.3)
+
+
+def astronaut(s, prefix, parent, suit, antenna, layer=11):
+    """Pip, or a friend: a pack, a suit, a visor and an antenna."""
+    s.add(f"{prefix}-pack", "Astronaut Pack", transform(-0.26, 0.0, 0, 0.22, 0.5), parent=parent,
           look=shape("rect", (0.55, 0.6, 0.75), (0.12, 0.12, 0.2), 0.1,
-                     layer=11, corner_radius=0.3))
-    s.add("hero-body", "Hero Body", transform(0, -0.08, 0, 0.5, 0.62), parent=look,
-          look=shape("rect", (0.97, 0.97, 1.0), (0.12, 0.12, 0.2), 0.08,
-                     layer=12, corner_radius=0.45))
-    s.add("hero-visor", "Hero Visor", transform(0.1, 0.07, 0, 0.32, 0.22), parent=look,
-          look=shape("ellipse", (0.2, 0.75, 0.95), (0.12, 0.12, 0.2), 0.12, layer=13))
-    s.add("hero-antenna", "Hero Antenna", transform(-0.1, 0.36, 0, 0.12, 0.12), parent=look,
-          look=shape("ellipse", (1.0, 0.4, 0.5), layer=13))
+                     layer=layer, corner_radius=0.3))
+    s.add(f"{prefix}-body", "Astronaut Body", transform(0, -0.08, 0, 0.5, 0.62), parent=parent,
+          look=shape("rect", suit, (0.12, 0.12, 0.2), 0.08, layer=layer + 1, corner_radius=0.45))
+    s.add(f"{prefix}-visor", "Astronaut Visor", transform(0.1, 0.07, 0, 0.32, 0.22),
+          parent=parent, look=shape("ellipse", (0.2, 0.75, 0.95), (0.12, 0.12, 0.2), 0.12,
+                                    layer=layer + 2))
+    s.add(f"{prefix}-antenna", "Astronaut Antenna", transform(-0.1, 0.36, 0, 0.12, 0.12),
+          parent=parent, look=shape("ellipse", antenna, layer=layer + 2))
+
+
+def battery_look(s, parent, layer=6):
+    """A glowing power cell, standing on end."""
+    s.add(f"{parent}-glow", "Battery Glow", transform(0, 0, 0, 0.7, 0.8), parent=parent,
+          look=shape("ellipse", (0.6, 1.0, 0.4, 0.25), layer=layer, blend="add"))
+    s.add(f"{parent}-cell", "Battery Cell", transform(0, 0, 0, 0.26, 0.42), parent=parent,
+          look=shape("rect", (0.45, 0.85, 0.35), (0.1, 0.25, 0.1), 0.1, layer=layer,
+                     corner_radius=0.2))
+    s.add(f"{parent}-cap", "Battery Cap", transform(0, 0.25, 0, 0.12, 0.08), parent=parent,
+          look=shape("rect", (0.85, 0.85, 0.9), layer=layer))
+    s.add(f"{parent}-bolt", "Battery Bolt", transform(0, 0, 0, 0.12, 0.2), parent=parent,
+          look=shape("polygon", (1.0, 0.95, 0.4), layer=layer, count=3.0))
 
 
 def hud(s, n, level):
@@ -412,7 +445,14 @@ def level_scene(n, level):
                            max_power=float(l.get("max_power", 0.0)),
                            turns=l.get("turns", True),
                            preview=l["preview"], deg=float(l["deg"]),
-                           rocket_name=f"Launcher {i} Rocket", arrow_name=f"Launcher {i} Arrow"))
+                           rocket_name=f"Launcher {i} Rocket", arrow_name=f"Launcher {i} Arrow",
+                           dead=bool(l.get("dead")),
+                           dead_name=f"Launcher {i} Dead" if l.get("dead") else ""))
+        if l.get("dead"):
+            # A red light on the pad while it has no power.
+            s.add(f"{lid}-dead", f"Launcher {i} Dead", transform(0.38, 0.22, 0, 0.2, 0.2),
+                  parent=lid, look=shape("ellipse", (1.0, 0.3, 0.3), (0.3, 0.05, 0.05), 0.12,
+                                         layer=6))
         s.add(f"{lid}-base", "Launcher Base", transform(0, 0.06, 0, 1.0, 0.18), parent=lid,
               look=shape("rect", (0.25, 0.95, 0.85), (0.05, 0.35, 0.35), 0.08,
                          layer=5, corner_radius=0.3))
@@ -442,6 +482,20 @@ def level_scene(n, level):
             s.add(f"{sid}-{state}", f"Switch {i} {state.title()}",
                   transform(0, 0.68, 0, 0.32, 0.32), parent=sid,
                   look=shape("ellipse", rgb, (0.2, 0.2, 0.3), 0.1, layer=6))
+    for i, (bi, deg, _) in enumerate(level.get("batteries", [])):
+        (x, y), turn = on_surface(bodies[bi], deg, 0.35)
+        cell = s.add(f"battery-{i}", "Battery", transform(x, y, 0.0, 1.0, 1.0, turn),
+                     tags=["battery"])
+        battery_look(s, cell)
+    for i, (bi, deg, _) in enumerate(level.get("friends", [])):
+        (x, y), turn = on_surface(bodies[bi], deg, HALF_HEIGHT)
+        friend = s.add(f"friend-{i}", "Stranded Friend", transform(x, y, 0.0, 1.0, 1.0, turn),
+                       tags=["friend"])
+        astronaut(s, f"friend-{i}", friend, FRIEND, (0.4, 0.9, 1.0))
+        s.add(f"friend-{i}-help", "Help Sign", transform(0.0, 0.85, 0, 0.3, 0.3), parent=friend,
+              look=shape("ellipse", (1.0, 0.86, 0.3, 0.8), layer=14),
+              spin=script("scripts/world.decay", "Spinner", speed=0.0))
+
     asteroids(s, rng, level)
     stars, flights = solve(n, level)
     for i, w in enumerate(level["walk_stars"]):

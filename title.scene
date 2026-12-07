@@ -10655,6 +10655,312 @@
    }
   },
   {
+   "id": "level-17",
+   "name": "Level 17",
+   "transform_3d": {
+    "position": [
+     -0.405,
+     -0.48,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.25,
+     0.18,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0331,
+      0.0245,
+      0.1329,
+      0.85
+     ],
+     "layer": 110,
+     "corner_radius": 0.15,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    }
+   }
+  },
+  {
+   "id": "level-17-number",
+   "name": "Level 17 Number",
+   "transform_3d": {
+    "position": [
+     -0.405,
+     -0.435,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "17",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.055,
+     "line_height": 0.066,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   }
+  },
+  {
+   "id": "level-17-name",
+   "name": "Level 17 Name",
+   "transform_3d": {
+    "position": [
+     -0.405,
+     -0.5,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "Spare Part",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.028,
+     "line_height": 0.0336,
+     "anchor": "center",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "layer": 121
+    }
+   }
+  },
+  {
+   "id": "level-17-stars",
+   "name": "Level 17 Stars",
+   "transform_3d": {
+    "position": [
+     -0.405,
+     -0.538,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "new",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.026,
+     "line_height": 0.0312,
+     "anchor": "center",
+     "color": [
+      0.448,
+      0.89,
+      0.7874,
+      1.0
+     ],
+     "layer": 121
+    }
+   }
+  },
+  {
+   "id": "level-18",
+   "name": "Level 18",
+   "transform_3d": {
+    "position": [
+     -0.135,
+     -0.48,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.25,
+     0.18,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0331,
+      0.0245,
+      0.1329,
+      0.85
+     ],
+     "layer": 110,
+     "corner_radius": 0.15,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    }
+   }
+  },
+  {
+   "id": "level-18-number",
+   "name": "Level 18 Number",
+   "transform_3d": {
+    "position": [
+     -0.135,
+     -0.435,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "18",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.055,
+     "line_height": 0.066,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   }
+  },
+  {
+   "id": "level-18-name",
+   "name": "Level 18 Name",
+   "transform_3d": {
+    "position": [
+     -0.135,
+     -0.5,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "Stranded",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.028,
+     "line_height": 0.0336,
+     "anchor": "center",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "layer": 121
+    }
+   }
+  },
+  {
+   "id": "level-18-stars",
+   "name": "Level 18 Stars",
+   "transform_3d": {
+    "position": [
+     -0.135,
+     -0.538,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "new",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.026,
+     "line_height": 0.0312,
+     "anchor": "center",
+     "color": [
+      0.448,
+      0.89,
+      0.7874,
+      1.0
+     ],
+     "layer": 121
+    }
+   }
+  },
+  {
    "id": "play-button",
    "name": "Play Button",
    "transform_3d": {

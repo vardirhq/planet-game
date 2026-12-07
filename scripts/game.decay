@@ -1,0 +1,73 @@
+// What a level shares: its clock, the score, and what Pip is doing.
+enum Mode { Walk, Aim, Fly, Done }
+
+state Game {
+    var time: number = 0.0;
+    var stars: number = 0.0;
+    var total: number = 0.0;
+    var launches: number = 0.0;
+    var falls: number = 0.0;
+    var won: number = 0.0;
+}
+
+// The rocket's flight is stepped at this fixed rate whatever the frame rate,
+// so a launch flies the same way every time; tools/flight.py holds the same.
+shared const FLIGHT_STEP: number = 0.016666666666666666;
+// Pull at the surface of a planet of mass r * r.
+shared const PULL: number = 12.0;
+shared const SHIP_RADIUS: number = 0.35;
+shared const LAUNCH_HEIGHT: number = 0.9;
+shared const MAX_FLIGHT: number = 12.0;
+shared const AIM_RATE: number = 45.0;
+shared const AIM_LIMIT: number = 75.0;
+shared const STAR_REACH: number = 0.75;
+shared const BOUNDS_MARGIN: number = 7.0;
+
+// An angle brought into -PI..PI, so turning towards it takes the short way round.
+shared fn wrap_angle(a: number) -> number {
+    return a - TAU * floor((a + PI) / TAU);
+}
+
+// Eases `from` towards `to` at `rate` per second, the same at any frame rate.
+shared fn approach(from: number, to: number, rate: number, dt: number) -> number {
+    return lerp(from, to, 1.0 - exp(-rate * dt));
+}
+
+// Where a planet's centre is at level time `t`; a moon follows its orbit.
+shared fn body_pos(planet: Entity, t: number) -> Vec2 {
+    let b = Body.on(planet);
+    if b.orbit_radius <= 0.0 {
+        return Vec2(planet.transform.position.x, planet.transform.position.y);
+    }
+    let a = b.orbit_phase + b.orbit_speed * t;
+    return Vec2(b.orbit_x + cos(a) * b.orbit_radius, b.orbit_y + sin(a) * b.orbit_radius);
+}
+
+shared fn body_radius(planet: Entity) -> number {
+    return planet.transform.scale.x * 0.5;
+}
+
+shared fn body_mass(planet: Entity) -> number {
+    let r = body_radius(planet);
+    return r * r * Body.on(planet).density;
+}
+
+// A planet: how heavy it is for its size, whether it burns, and its orbit.
+script Body {
+    @export let density: number = 1.0;
+    @export let sun: bool = false;
+    @export let home: bool = false;
+    @export let orbit_x: number = 0.0;
+    @export let orbit_y: number = 0.0;
+    @export let orbit_radius: number = 0.0;
+    @export let orbit_speed: number = 0.0;
+    @export let orbit_phase: number = 0.0;
+
+    fn update(dt: number) {
+        if this.orbit_radius <= 0.0 { return; }
+        // The same orbit body_pos works out for everyone else.
+        let a = this.orbit_phase + this.orbit_speed * Game.time;
+        this.transform.position.x = this.orbit_x + cos(a) * this.orbit_radius;
+        this.transform.position.y = this.orbit_y + sin(a) * this.orbit_radius;
+    }
+}

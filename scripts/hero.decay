@@ -1,0 +1,441 @@
+// Pip the astronaut, and the rocket Pip flies.
+//
+// Walking: the planet whose surface is nearest pulls Pip towards its centre,
+// so Pip can walk all the way round a world. Pip's feet turn to face it.
+//
+// Flying: on a launcher, Space boards, A and D aim, Space launches. Every
+// planet then pulls on the rocket at once, stronger the heavier and nearer it
+// is, stepped at a fixed rate so a launch always flies the same way. The
+// dotted preview is that same flight worked out ahead. tools/flight.py is the
+// same flight in Python; the level generator uses it to prove each level.
+
+struct Flight {
+    pos: Vec2,
+    vel: Vec2,
+    t: number,
+}
+
+script Hero {
+    @export let run_speed: number = 5.0;
+    @export let jump_speed: number = 8.0;
+    @export let gravity: number = 20.0;
+    // How far above a surface a planet's pull on a walking Pip reaches.
+    @export let field: number = 4.5;
+    @export let half_height: number = 0.45;
+    // The level's extent; a rocket this far outside it is lost.
+    @export let min_x: number = -10.0;
+    @export let min_y: number = -10.0;
+    @export let max_x: number = 10.0;
+    @export let max_y: number = 10.0;
+
+    var mode: Mode = Mode.Walk;
+    var vel: Vec2 = Vec2(0.0, 0.0);
+    var up: Vec2 = Vec2(0.0, 1.0);
+    var grounded: bool = false;
+    var home: Entity = null;
+    var home_was: Vec2 = Vec2(0.0, 0.0);
+    var facing: number = 1.0;
+    var angle: number = 0.0;
+    var stride: number = 0.0;
+    var placed: Vec2 = Vec2(0.0, 0.0);
+    var message: String = "";
+    var message_time: number = 0.0;
+
+    // Aiming and flying.
+    var launcher: Entity = null;
+    var aim: number = 0.0;
+    var flight: Flight = Flight(pos: Vec2(0.0, 0.0), vel: Vec2(0.0, 0.0), t: 0.0);
+    var source: Entity = null;
+    var flown: number = 0.0;
+    var owed: number = 0.0;
+    var taken: List<Entity> = [];
+
+    var planets: List<Entity> = [];
+    var stars: List<Entity> = [];
+    var dots: List<Entity> = [];
+    var look: Entity = null;
+    var ship: Entity = null;
+    var flame: Entity = null;
+    var buttons_held: Map<String, bool> = [:];
+
+    fn start() {
+        this.look = World.find("Hero Look");
+        this.ship = World.find("Ship");
+        this.flame = World.find("Ship Flame");
+        this.planets = World.with_tag("planet");
+        this.stars = World.with_tag("star");
+        this.dots = World.with_tag("dot");
+        for dot in this.dots { World.set_active(dot, false); }
+        World.set_active(this.ship, false);
+        this.placed = here();
+        Game.time = 0.0;
+        Game.stars = 0.0;
+        Game.total = this.stars.length;
+        Game.launches = 0.0;
+        Game.falls = 0.0;
+        Game.won = 0.0;
+    }
+
+    fn update(dt: number) {
+        Game.time += dt;
+        this.message_time = max(0.0, this.message_time - dt);
+        match this.mode {
+            Mode.Walk => { walk(dt); }
+            Mode.Aim => { aiming(); }
+            Mode.Fly => { flying(dt); }
+            Mode.Done => { }
+        }
+    }
+
+    // ---- Walking -------------------------------------------------------
+
+    fn walk(dt: number) {
+        var pos = here();
+        if pos.distance(this.placed) > 1.0 {
+            // Moved from outside (an editor or a test): fall from there.
+            this.grounded = false;
+            this.vel = Vec2(0.0, 0.0);
+        }
+        // Standing on a moon: ride along with it.
+        if this.grounded && this.home != null {
+            pos = pos + (body_pos(this.home, Game.time) - this.home_was);
+        }
+
+        var centre = Vec2(0.0, 0.0);
+        var radius = 0.0;
+        var nearest: Entity = null;
+        var gap = 1000000.0;
+        for planet in this.planets {
+            let c = body_pos(planet, Game.time);
+            let g = pos.distance(c) - body_radius(planet);
+            if g < gap {
+                gap = g;
+                nearest = planet;
+                centre = c;
+                radius = body_radius(planet);
+            }
+        }
+        let pulled = nearest != null && gap < this.field;
+        if pulled {
+            this.up = (pos - centre).normalized;
+            if nearest != this.home { this.grounded = false; }
+            this.home = nearest;
+            this.vel = this.vel - this.up * (this.gravity * dt);
+        } else {
+            this.grounded = false;
+        }
+
+        let right = Vec2(this.up.y, -this.up.x);
+        let move = read_move();
+        if move != 0.0 { this.facing = sign(move); }
+        let jump = read_go();
+        let pad = launcher_here(pos);
+        if pad != null && this.grounded {
+            say("Space to board the rocket", 0.2);
+            if jump {
+                board(pad);
+                return;
+            }
+        }
+
+        var along = this.vel.dot(right);
+        var rise = this.vel.dot(this.up);
+        if this.grounded {
+            along = approach(along, move * this.run_speed, 14.0, dt);
+            rise = 0.0;
+            if jump {
+                rise = this.jump_speed;
+                this.grounded = false;
+            }
+        } else if pulled {
+            along = approach(along, move * this.run_speed, 3.0, dt);
+        }
+        if pulled { this.vel = right * along + this.up * rise; }
+        pos = pos + this.vel * dt;
+
+        for planet in this.planets {
+            let c = body_pos(planet, Game.time);
+            let floor_at = body_radius(planet) + this.half_height;
+            let d = pos.distance(c);
+            if d < floor_at {
+                let normal = (pos - c).normalized;
+                pos = c + normal * floor_at;
+                let falling = this.vel.dot(normal);
+                if falling < 0.0 { this.vel = this.vel - normal * falling; }
+                if planet == this.home && !this.grounded && falling <= 0.5 {
+                    this.grounded = true;
+                }
+                if Body.on(planet).sun {
+                    say("Too hot! Keep off the sun", 2.0);
+                }
+            }
+        }
+        if this.grounded {
+            pos = centre + (pos - centre).normalized * (radius + this.half_height);
+        }
+        if this.home != null { this.home_was = body_pos(this.home, Game.time); }
+        put(pos);
+        take_stars(pos);
+        pose(dt, move);
+    }
+
+    fn launcher_here(pos: Vec2) -> Entity {
+        for pad in World.within_radius("launcher", Vec3(pos.x, pos.y, 0.0), 0.9) {
+            if !Launcher.on(pad).used { return pad; }
+        }
+        return null;
+    }
+
+    fn pose(dt: number, move: number) {
+        let target = atan2(this.up.y, this.up.x) - PI * 0.5;
+        this.angle += wrap_angle(target - this.angle) * min(1.0, 12.0 * dt);
+        this.transform.rotation_z = this.angle;
+        this.look.transform.scale.x = this.facing;
+        if this.grounded && move != 0.0 { this.stride += dt * 14.0; }
+        else { this.stride = 0.0; }
+        this.look.transform.position.y = abs(sin(this.stride)) * 0.08;
+    }
+
+    // ---- Aiming --------------------------------------------------------
+
+    fn board(pad: Entity) {
+        this.launcher = pad;
+        this.aim = 0.0;
+        this.mode = Mode.Aim;
+        Launcher.on(pad).aiming = true;
+        World.set_active(this.look, false);
+        say("A and D to aim, Space to launch, S to step out", 3.0);
+    }
+
+    fn aiming() {
+        let turn = read_move();
+        // Turned a fixed amount a frame, as tools/flight.py counts it.
+        this.aim = clamp(this.aim + turn * AIM_RATE * FLIGHT_STEP, -AIM_LIMIT, AIM_LIMIT);
+        Launcher.on(this.launcher).aim = this.aim;
+        if read_go() {
+            launch();
+            return;
+        }
+        if Input.just_pressed("S") || Input.just_pressed("ArrowDown") || pressed("Out Button") {
+            step_out();
+            return;
+        }
+        preview();
+    }
+
+    fn step_out() {
+        Launcher.on(this.launcher).aiming = false;
+        this.mode = Mode.Walk;
+        World.set_active(this.look, true);
+        hide_dots();
+        this.placed = here();
+    }
+
+    fn start_of_flight(t: number) -> Flight {
+        let l = Launcher.on(this.launcher);
+        let planet = l.planet;
+        let up = l.deg * PI / 180.0;
+        let c = body_pos(planet, t);
+        let r = body_radius(planet) + LAUNCH_HEIGHT;
+        let d = up - this.aim * PI / 180.0;
+        return Flight(pos: Vec2(c.x + cos(up) * r, c.y + sin(up) * r),
+            vel: Vec2(cos(d), sin(d)) * l.power, t: t);
+    }
+
+    fn preview() {
+        var f = start_of_flight(Game.time);
+        let steps = floor(Launcher.on(this.launcher).preview / FLIGHT_STEP);
+        var shown = 0;
+        var ended = false;
+        for i in 0..steps {
+            if ended { break; }
+            f = advance(f, this.planets);
+            if touching(f, this.planets) != null { ended = true; }
+            if (i + 1) % 6 == 0 && shown < this.dots.length {
+                let dot = this.dots[shown];
+                World.set_active(dot, true);
+                dot.transform.position.x = f.pos.x;
+                dot.transform.position.y = f.pos.y;
+                shown += 1;
+            }
+        }
+        for i in shown..this.dots.length { World.set_active(this.dots[i], false); }
+    }
+
+    fn hide_dots() {
+        for dot in this.dots { World.set_active(dot, false); }
+    }
+
+    // ---- Flying --------------------------------------------------------
+
+    fn launch() {
+        let l = Launcher.on(this.launcher);
+        l.used = true;
+        l.aiming = false;
+        this.source = l.planet;
+        this.flight = start_of_flight(Game.time);
+        this.flown = 0.0;
+        this.owed = 0.0;
+        this.taken = [];
+        Game.launches += 1.0;
+        hide_dots();
+        World.set_active(this.ship, true);
+        World.set_active(this.flame, true);
+        show_ship();
+        Camera.impact(0.3);
+        this.mode = Mode.Fly;
+    }
+
+    fn flying(dt: number) {
+        this.owed += dt;
+        while this.owed >= FLIGHT_STEP * 0.999 {
+            this.owed -= FLIGHT_STEP;
+            this.flight = advance(this.flight, this.planets);
+            this.flown += FLIGHT_STEP;
+            let p = this.flight.pos;
+            for star in World.within_radius("star", Vec3(p.x, p.y, 0.0), STAR_REACH) {
+                World.set_active(star, false);
+                this.taken.push(star);
+                Game.stars += 1.0;
+            }
+            let hit = touching(this.flight, this.planets);
+            if hit != null {
+                arrive(hit);
+                return;
+            }
+            if p.x < this.min_x - BOUNDS_MARGIN || p.x > this.max_x + BOUNDS_MARGIN
+                || p.y < this.min_y - BOUNDS_MARGIN || p.y > this.max_y + BOUNDS_MARGIN
+                || this.flown >= MAX_FLIGHT {
+                fail("Lost in space! Try another aim");
+                return;
+            }
+        }
+        this.flame.transform.scale.y = 0.6 + 0.3 * abs(sin(Game.time * 30.0));
+        show_ship();
+    }
+
+    fn show_ship() {
+        let f = this.flight;
+        this.ship.transform.position.x = f.pos.x;
+        this.ship.transform.position.y = f.pos.y;
+        this.ship.transform.rotation_z = atan2(f.vel.y, f.vel.x) - PI * 0.5;
+    }
+
+    fn arrive(planet: Entity) {
+        if Body.on(planet).sun {
+            fail("Burnt up in the sun! Try another aim");
+            return;
+        }
+        if planet == this.source {
+            fail("Back where you started. Try another aim");
+            return;
+        }
+        let c = body_pos(planet, this.flight.t);
+        let n = (this.flight.pos - c).normalized;
+        let r = body_radius(planet);
+        World.set_active(this.flame, false);
+        this.ship.transform.position.x = c.x + n.x * (r + 0.55);
+        this.ship.transform.position.y = c.y + n.y * (r + 0.55);
+        this.ship.transform.rotation_z = atan2(n.y, n.x) - PI * 0.5;
+        Camera.impact(0.4);
+        if Body.on(planet).home {
+            Game.won = 1.0;
+            this.mode = Mode.Done;
+            return;
+        }
+        // Pip climbs out beside the rocket.
+        let side = atan2(n.y, n.x) - 0.7 / r;
+        this.up = Vec2(cos(side), sin(side));
+        let pos = c + this.up * (r + this.half_height);
+        put(pos);
+        this.home = planet;
+        this.home_was = body_pos(planet, Game.time);
+        this.grounded = true;
+        this.vel = Vec2(0.0, 0.0);
+        this.mode = Mode.Walk;
+        World.set_active(this.look, true);
+        say("Landed! Find a launcher to go on", 2.5);
+    }
+
+    fn fail(why: String) {
+        // The rocket returns to its pad, and the stars it took go back.
+        Game.falls += 1.0;
+        for star in this.taken {
+            World.set_active(star, true);
+            Game.stars -= 1.0;
+        }
+        this.taken = [];
+        World.set_active(this.ship, false);
+        Launcher.on(this.launcher).used = false;
+        Launcher.on(this.launcher).aiming = true;
+        this.mode = Mode.Aim;
+        say(why, 2.5);
+    }
+
+    // ---- Shared --------------------------------------------------------
+
+    fn here() -> Vec2 {
+        return Vec2(this.transform.position.x, this.transform.position.y);
+    }
+
+    fn put(pos: Vec2) {
+        this.transform.position.x = pos.x;
+        this.transform.position.y = pos.y;
+        this.placed = pos;
+    }
+
+    fn take_stars(pos: Vec2) {
+        for star in World.within_radius("star", Vec3(pos.x, pos.y, 0.0), STAR_REACH) {
+            World.set_active(star, false);
+            Game.stars += 1.0;
+            Camera.impact(0.15);
+        }
+    }
+
+    fn say(text: String, seconds: number) {
+        this.message = text;
+        this.message_time = seconds;
+    }
+
+    fn read_move() -> number {
+        var move = Input.axis("A", "D") + Input.axis("ArrowLeft", "ArrowRight");
+        if Ui.is_held(World.find("Left Button")) { move -= 1.0; }
+        if Ui.is_held(World.find("Right Button")) { move += 1.0; }
+        return clamp(move, -1.0, 1.0);
+    }
+
+    fn read_go() -> bool {
+        return Input.just_pressed("Space") || Input.just_pressed("W")
+            || Input.just_pressed("ArrowUp") || pressed("Jump Button");
+    }
+
+    // A touch button's first frame held, so a thumb works like a key press.
+    fn pressed(name: String) -> bool {
+        let held = Ui.is_held(World.find(name));
+        let was = this.buttons_held.get(name, false);
+        this.buttons_held[name] = held;
+        return held && !was;
+    }
+}
+
+// One fixed step of a flight: every planet pulls, then the rocket moves.
+fn advance(f: Flight, planets: List<Entity>) -> Flight {
+    var a = Vec2(0.0, 0.0);
+    for planet in planets {
+        let d = body_pos(planet, f.t) - f.pos;
+        let d2 = d.dot(d);
+        a = a + d * (PULL * body_mass(planet) / (d2 * sqrt(d2)));
+    }
+    let vel = f.vel + a * FLIGHT_STEP;
+    return Flight(pos: f.pos + vel * FLIGHT_STEP, vel: vel, t: f.t + FLIGHT_STEP);
+}
+
+// The planet a rocket at this point of its flight has reached, if any.
+fn touching(f: Flight, planets: List<Entity>) -> Entity {
+    for planet in planets {
+        if f.pos.distance(body_pos(planet, f.t)) < body_radius(planet) + SHIP_RADIUS {
+            return planet;
+        }
+    }
+    return null;
+}

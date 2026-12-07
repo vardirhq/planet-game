@@ -1,0 +1,14 @@
+# Written by tools/level.py: each level finished with every star.
+
+run "level 1: First Flight" level-1.scene \
+    "wait:0.3 place:hero=-2.757,0.486 wait:0.4 place:hero=2.171,1.520 wait:0.4 key:Space wait:0.2 hold:D wait:0.5000 release:D wait:0.150 key:Space wait:1.60 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 2: In the Way" level-2.scene \
+    "wait:0.3 place:hero=-1.992,-1.671 wait:0.4 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 hold:D wait:0.5000 release:D wait:0.150 key:Space wait:1.98 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 3: Stepping Stones" level-3.scene \
+    "wait:0.3 place:hero=2.302,-0.838 wait:0.4 key:Space wait:0.2 wait:1.067 key:Space wait:0.90 place:hero=5.542,-5.131 wait:0.4 place:hero=8.530,-0.797 wait:0.4 key:Space wait:0.2 hold:D wait:0.2833 release:D wait:3.750 key:Space wait:1.72 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 4: Slingshot" level-4.scene \
+    "wait:0.3 place:hero=-2.255,-0.821 wait:0.4 place:hero=1.125,1.949 wait:0.4 key:Space wait:0.2 hold:D wait:0.0833 release:D wait:0.567 key:Space wait:3.93 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 5: Sun Dance" level-5.scene \
+    "wait:0.3 place:hero=-1.543,-1.839 wait:0.4 place:hero=2.216,0.391 wait:0.4 key:Space wait:0.2 hold:D wait:0.9333 release:D key:Space wait:2.20 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 6: Moving Target" level-6.scene \
+    "wait:0.3 place:hero=-2.443,-0.889 wait:0.4 place:hero=2.302,0.838 wait:0.4 key:Space wait:0.2 hold:A wait:0.1000 release:A wait:3.050 key:Space wait:2.17 expect:won=1 expect:stars=3 wait:1.5 shot"

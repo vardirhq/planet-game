@@ -1,0 +1,129 @@
+// How many levels there are, and the scene each lives in.
+shared const LEVEL_COUNT: number = 6.0;
+
+shared fn level_scene(level: number) -> String {
+    return "level-" + level + ".scene";
+}
+
+// A level's interface: score, messages, buttons and the end-of-level panel.
+script Hud {
+    @export let level: number = 1.0;
+    @export let title: String = "";
+    @export let hint: String = "";
+    var hero: Entity = null;
+    var saved: bool = false;
+    var done_for: number = 0.0;
+
+    fn start() {
+        this.hero = World.find("Hero");
+        World.set_active(World.find("Done Panel"), false);
+        Ui.set_text(World.find("Level Title"), this.level + "  " + this.title);
+        Hero.on(this.hero).message = this.hint;
+        Hero.on(this.hero).message_time = 5.0;
+    }
+
+    fn update(dt: number) {
+        let hero = Hero.on(this.hero);
+        if Input.just_pressed("R") || Ui.is_pressed(World.find("Restart Button")) {
+            Scene.restart(Scene.current());
+            return;
+        }
+        if Input.just_pressed("Escape") || Input.just_pressed("L")
+            || Ui.is_pressed(World.find("Menu Button")) {
+            Scene.restart("title.scene");
+            return;
+        }
+        Ui.set_numbers(World.find("Star Count"), Game.stars, Game.total);
+        Ui.set_number(World.find("Rocket Count"), Game.launches);
+        var text = "";
+        if hero.message_time > 0.0 { text = hero.message; }
+        Ui.set_text(World.find("Message"), text);
+
+        var go = "JUMP";
+        if hero.mode == Mode.Aim { go = "LAUNCH"; }
+        Ui.set_text(World.find("Jump Button Label"), go);
+        let aiming = hero.mode == Mode.Aim;
+        World.set_active(World.find("Out Button"), aiming);
+        World.set_active(World.find("Out Button Label"), aiming);
+
+        if Game.won > 0.0 {
+            if !this.saved { save(); }
+            this.done_for += dt;
+            if this.done_for > 1.0 { finished(); }
+        }
+    }
+
+    fn save() {
+        this.saved = true;
+        let key = "stars_" + this.level;
+        Save.set_number(key, max(Save.number(key, 0.0), Game.stars));
+        Save.set_number("unlocked", max(Save.number("unlocked", 1.0), min(this.level + 1.0, LEVEL_COUNT)));
+        Save.set_flag("done_" + this.level, true);
+    }
+
+    fn finished() {
+        World.set_active(World.find("Done Panel"), true);
+        var title = "HOME!";
+        if Game.stars >= Game.total { title = "HOME, WITH EVERY STAR!"; }
+        Ui.set_text(World.find("Done Title"), title);
+        var rockets = Game.launches + " rockets";
+        if Game.launches == 1.0 { rockets = "1 rocket"; }
+        Ui.set_text(World.find("Done Detail"),
+            Game.stars + " of " + Game.total + " stars, " + rockets);
+        let last = this.level >= LEVEL_COUNT;
+        World.set_active(World.find("Next Button"), !last);
+        World.set_active(World.find("Next Button Label"), !last);
+        if !last && (Input.just_pressed("N") || Input.just_pressed("Enter")
+            || Ui.is_pressed(World.find("Next Button"))) {
+            Scene.restart(level_scene(this.level + 1.0));
+            return;
+        }
+        if Ui.is_pressed(World.find("Retry Button")) {
+            Scene.restart(Scene.current());
+        }
+    }
+}
+
+// The level select: one button a level, each with its best stars; a level
+// opens once the one before it is done.
+script Title {
+    fn start() {
+        draw();
+    }
+
+    fn update(dt: number) {
+        let open = Save.number("unlocked", 1.0);
+        for i in 1..7 {
+            let level = i * 1.0;
+            let button = World.find("Level " + level);
+            let key = Input.just_pressed("Digit" + level);
+            if level <= open && (Ui.is_pressed(button) || key) {
+                Scene.restart(level_scene(level));
+                return;
+            }
+        }
+        if Input.just_pressed("Space") || Input.just_pressed("Enter")
+            || Ui.is_pressed(World.find("Play Button")) {
+            Scene.restart(level_scene(min(open, LEVEL_COUNT)));
+            return;
+        }
+        draw();
+    }
+
+    fn draw() {
+        let open = Save.number("unlocked", 1.0);
+        for i in 1..7 {
+            let level = i * 1.0;
+            let button = World.find("Level " + level);
+            let stars = World.find("Level " + level + " Stars");
+            Ui.set_disabled(button, level > open);
+            if level > open {
+                Ui.set_text(stars, "locked");
+            } else if Save.flag("done_" + level, false) {
+                Ui.set_text(stars, Save.number("stars_" + level, 0.0) + "/3 stars");
+            } else {
+                Ui.set_text(stars, "new");
+            }
+        }
+    }
+}

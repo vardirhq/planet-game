@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Plays Tiny Worlds headless through the pinned engine's `sindri play run` and
+# fails if any run misses what it expects. Each run starts its scene fresh.
+#
+#   tests/play.sh [path/to/sindri] [shots-dir]
+#
+# Run from anywhere; the engine is expected as a sibling checkout.
+set -euo pipefail
+
+here="$(cd "$(dirname "$0")/.." && pwd)"
+sindri="${1:-$here/../sindri-engine/target/debug/sindri}"
+shots="${2:-$here/tests/shots}"
+mkdir -p "$shots"
+failed=0
+
+run() {
+    local name="$1" scene="$2" steps="$3"
+    local slug="${name%%:*}"
+    slug="${slug// /-}"
+    echo "== $name"
+    # Pictures from `shot` steps are named after the run.
+    steps="${steps//shot:/shot:$slug-}"
+    steps="$(sed -E "s/(^| )shot( |$)/\1shot:$slug\2/g" <<<"$steps")"
+    if ! "$sindri" play run "$here" --scene "$scene" --track hero --shots "$shots" \
+        --size 960x540 --steps "$steps"; then
+        echo "FAILED: $name"
+        failed=1
+    fi
+}
+
+# The level select opens, and a level button starts its level.
+run "title" title.scene \
+    "wait:0.5 shot expect:scene=title.scene click:level-1 wait:0.5 expect:scene=level-1.scene"
+
+# Pip walks round a planet.
+run "walk" level-1.scene \
+    "wait:0.5 hold:D wait:0.6 release:D wait:0.2 expect:hero.x>0.8"
+
+# A rocket aimed off into space comes back to its pad, ready to try again.
+run "lost in space" level-1.scene \
+    "wait:0.3 place:hero=2.171,1.520 wait:0.4 key:Space hold:A wait:1.8 release:A key:Space wait:3 expect:falls=1 expect:launches=1 expect:won=0 shot"
+
+# The sun burns a rocket aimed straight at it.
+run "sun" level-5.scene \
+    "wait:0.3 place:hero=2.216,0.391 wait:0.4 key:Space wait:0.2 key:Space wait:1.5 expect:falls=1 expect:won=0"
+
+# Finishing a level leads on to the next.
+run "next level" level-1.scene \
+    "wait:0.3 place:hero=2.171,1.520 wait:0.4 key:Space wait:0.2 hold:D wait:0.5 release:D key:Space wait:3 expect:won=1 key:N wait:0.3 expect:scene=level-2.scene"
+
+# Every level, finished with every star (written by tools/level.py).
+source "$here/tests/solutions.sh"
+
+exit "$failed"

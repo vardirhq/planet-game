@@ -177,12 +177,15 @@ jobs:
         run: |
           sudo apt-get install -y xvfb xauth
           npm ci --prefix planet-game/tests/web --no-audit --no-fund
+          # Playwright's own Chromium: the runner's Chrome cannot create the
+          # game's GPU buffers through software WebGPU.
+          (cd planet-game/tests/web && npx playwright install --with-deps chromium)
           mkdir -p "$RUNNER_TEMP/site"
           ln -s "$RUNNER_TEMP/web" "$RUNNER_TEMP/site/planet-game"
           python3 -m http.server 4173 --directory "$RUNNER_TEMP/site" > "$RUNNER_TEMP/server.log" 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid"' EXIT
-          CHROMIUM_PATH="$(command -v google-chrome)" CAPTURE_DIR="$RUNNER_TEMP/captures" \
+          CAPTURE_DIR="$RUNNER_TEMP/captures" \
             xvfb-run -a -s "-screen 0 1280x720x24" node planet-game/tests/web/play.mjs
       - name: Upload browser pictures
         if: always()

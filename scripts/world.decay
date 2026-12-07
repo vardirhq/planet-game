@@ -26,18 +26,11 @@ script Launcher {
         this.rocket = World.find(this.rocket_name);
         this.arrow = World.find(this.arrow_name);
         this.strength = this.power;
-        var best = 1000000.0;
-        let me = Vec2(this.transform.position.x, this.transform.position.y);
-        for p in World.with_tag("planet") {
-            let gap = me.distance(body_pos(p, 0.0)) - body_radius(p);
-            if gap < best {
-                best = gap;
-                this.planet = p;
-            }
-        }
+        this.planet = planet_under(this.entity);
     }
 
     fn update(dt: number) {
+        stand_on(this.entity, this.planet, this.deg);
         World.set_active(this.rocket, !this.used);
         World.set_active(this.arrow, this.aiming);
         // The rocket leans the way it is aimed; positive aim is clockwise.
@@ -47,6 +40,59 @@ script Launcher {
         this.arrow.transform.rotation_z = lean;
         // The arrow grows with the power.
         this.arrow.transform.scale.y = this.strength / 8.0;
+    }
+}
+
+// The planet a thing on a surface stands on: the one whose surface is nearest.
+fn planet_under(thing: Entity) -> Entity {
+    var best = 1000000.0;
+    var under: Entity = null;
+    let me = Vec2(thing.transform.position.x, thing.transform.position.y);
+    for p in World.with_tag("planet") {
+        let gap = me.distance(body_pos(p, 0.0)) - body_radius(p);
+        if gap < best {
+            best = gap;
+            under = p;
+        }
+    }
+    return under;
+}
+
+// Keeps a thing on its planet's surface as the planet spins.
+fn stand_on(thing: Entity, planet: Entity, deg: number) {
+    if Body.on(planet).spin == 0.0 { return; }
+    let a = surface_angle(planet, deg, Game.time);
+    let c = body_pos(planet, Game.time);
+    let r = body_radius(planet) + 0.05;
+    thing.transform.position.x = c.x + cos(a) * r;
+    thing.transform.position.y = c.y + sin(a) * r;
+    thing.transform.rotation_z = a - PI * 0.5;
+}
+
+// A switch on a planet's surface: Pip flips it to turn another planet's
+// pull on rockets on or off. Its light is green while that pull is on.
+script Switch {
+    @export let deg: number = 90.0;
+    @export let target_name: String = "";
+    @export let on_name: String = "";
+    @export let off_name: String = "";
+    var planet: Entity = null;
+    var target: Entity = null;
+    var on_light: Entity = null;
+    var off_light: Entity = null;
+
+    fn start() {
+        this.planet = planet_under(this.entity);
+        this.target = World.find(this.target_name);
+        this.on_light = World.find(this.on_name);
+        this.off_light = World.find(this.off_name);
+    }
+
+    fn update(dt: number) {
+        stand_on(this.entity, this.planet, this.deg);
+        let off = Body.on(this.target).off;
+        World.set_active(this.on_light, !off);
+        World.set_active(this.off_light, off);
     }
 }
 

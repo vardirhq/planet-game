@@ -37,30 +37,35 @@ run "walk" level-1.scene \
     "wait:0.5 hold:D wait:0.6 release:D wait:0.2 expect:hero.x>0.8"
 
 # A rocket aimed off into space comes back to its pad, ready to try again.
-run "lost in space" level-1.scene \
+run "lost in space" level-2.scene \
     "wait:0.3 place:hero=2.171,1.520 wait:0.4 key:Space hold:A wait:1.8 release:A key:Space wait:3 expect:falls=1 expect:launches=1 expect:won=0 shot"
 
 # The sun burns a rocket aimed straight at it.
-run "sun" level-5.scene \
+run "sun" level-6.scene \
     "wait:0.3 place:hero=2.216,0.391 wait:0.4 key:Space wait:0.2 key:Space wait:1.5 expect:falls=1 expect:won=0"
 
 # A rocket that lands on a world with no launcher comes back to its pad
 # rather than leaving Pip stranded there.
-run "dead end" level-2.scene \
+run "dead end" level-3.scene \
     "wait:0.3 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 key:Space wait:2.5 expect:falls=1 expect:launches=1 expect:won=0 shot"
 
 # An asteroid smashes a rocket that flies into it, and the rocket comes back.
-run "asteroid" level-8.scene \
+run "asteroid" level-9.scene \
     "wait:0.3 place:hero=2.250,0.000 wait:0.4 key:Space wait:0.2 key:Space wait:1.5 expect:falls=1 expect:launches=1 expect:won=0 shot"
 
 # A launcher that starts too weak drops its rocket back on its own world;
 # E raises the power, and the readout shows it.
-run "too weak" level-10.scene \
+run "too weak" level-11.scene \
     "wait:0.3 place:hero=1.325,2.295 wait:0.4 key:Space wait:0.2 key:Space wait:3 expect:falls=1 expect:won=0 hold:E wait:0.5 release:E shot"
 
 # Finishing a level leads on to the next.
-run "next level" level-1.scene \
-    "wait:0.3 place:hero=2.171,1.520 wait:0.4 key:Space wait:0.2 hold:D wait:0.5 release:D key:Space wait:3 expect:won=1 key:N wait:0.3 expect:scene=level-2.scene"
+run "next level" level-2.scene \
+    "wait:0.3 place:hero=2.171,1.520 wait:0.4 key:Space wait:0.2 hold:D wait:0.5 release:D key:Space wait:3 expect:won=1 key:N wait:0.3 expect:scene=level-3.scene"
+
+# With the blue world's pull on, the fixed launcher's rocket is dragged
+# onto it; the switch is the way through.
+run "switch needed" level-15.scene \
+    "wait:0.3 place:hero=2.387,0.551 wait:0.4 key:Space wait:0.2 key:Space wait:2.5 expect:falls=1 expect:won=0 shot"
 
 # Every level, finished with every star (written by tools/level.py).
 source "$here/tests/solutions.sh"

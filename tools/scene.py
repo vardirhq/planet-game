@@ -1,0 +1,86 @@
+"""Writing scene files: colours, transforms, shapes, scripts and text."""
+
+import json
+import math
+
+FONT = "fonts/ChakraPetch-Bold.ttf"
+
+
+def linear(c):
+    """Colours here are written as a paint program shows them; the engine blends in linear light."""
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def colour(rgb, a=1.0):
+    return [round(linear(c), 4) for c in rgb[:3]] + [rgb[3] if len(rgb) == 4 else a]
+
+
+def shade(rgb, k, a=None):
+    """A colour made lighter (k > 1) or darker (k < 1), optionally see-through."""
+    out = tuple(min(1.0, c * k) for c in rgb[:3])
+    return out if a is None else (*out, a)
+
+
+def quat_z(angle):
+    return [0.0, 0.0, round(math.sin(angle / 2), 6), round(math.cos(angle / 2), 6)]
+
+
+def transform(x, y, z=0.0, sx=1.0, sy=1.0, angle=0.0):
+    return {"position": [round(x, 4), round(y, 4), z], "rotation": quat_z(angle),
+            "scale": [round(sx, 4), round(sy, 4), 1.0]}
+
+
+def shape(kind, fill, stroke=(0, 0, 0, 0), width=0.0, layer=0, **extra):
+    data = {"kind": kind, "fill": colour(fill), "stroke": colour(stroke),
+            "stroke_width": width, "layer": layer}
+    data.update(extra)
+    return {"sindri.shape": data}
+
+
+def script(source, name, **properties):
+    data = {"source": source, "script": name}
+    if properties:
+        data["properties"] = properties
+    return {"sindri.script": data}
+
+
+def text(content, size, rgba, layer=120, anchor="center"):
+    return {"sindri.ui.text": {"text": content, "font": FONT, "font_size": size,
+                               "line_height": round(size * 1.2, 4), "anchor": anchor,
+                               "color": colour(rgba), "layer": layer}}
+
+
+def ui_shape(rgba, layer=110, radius=0.25):
+    return {"sindri.ui.shape": {"kind": "rect", "fill": colour(rgba), "layer": layer,
+                                "corner_radius": radius, "anchor": "center"}}
+
+
+class Scene:
+    def __init__(self, name):
+        self.name = name
+        self.entities = []
+
+    def add(self, id, name, tf=None, parent=None, tags=None, **components):
+        entity = {"id": id, "name": name}
+        if tf:
+            entity["transform_3d"] = tf
+        comps = {}
+        for value in components.values():
+            comps.update(value)
+        if tags:
+            comps["sindri.tags"] = {"tags": tags}
+        entity["components"] = comps
+        if parent:
+            entity["parent"] = parent
+        self.entities.append(entity)
+        return id
+
+    def button(self, id, name, x, y, w, h, label, size=0.06, fill=(1, 1, 1, 0.16)):
+        self.add(id, name, transform(x, y, 0, w, h), panel=ui_shape(fill, radius=0.4),
+                 button={"sindri.ui.button": {"label": ""}})
+        self.add(f"{id}-label", f"{name} Label", transform(x, y, 0),
+                 label=text(label, size, (1, 1, 1, 0.9), layer=121))
+
+    def write(self, path):
+        doc = {"format_version": 10, "metadata": {"name": self.name}, "entities": self.entities}
+        path.write_text(json.dumps(doc, indent=1) + "\n")

@@ -5,27 +5,40 @@ Pip the astronaut is a long way from home. Each level is a little solar system:
 walk round your world to a launcher, aim, and launch. The rocket's path bends
 with every planet's pull, so getting home means going round planets, using a
 heavy world as a slingshot, keeping clear of the sun, timing a launch at a
-moving moon, threading the gaps in belts of asteroids, and setting how hard a
-launcher throws.
+moving moon, threading the gaps in belts of asteroids, setting how hard a
+launcher throws, riding a spinning world round, switching a planet's pull off,
+and keeping your footing on ice.
 
-Twelve levels, each teaching one idea:
+Sixteen levels, each teaching one idea:
 
-1. **First Flight**: aim and launch.
-2. **In the Way**: a planet's pull bends the flight round it.
-3. **Stepping Stones**: land on a middle world and launch again from there.
-4. **Slingshot**: home is behind a heavy world, so let it swing you round.
-5. **Sun Dance**: the sun pulls hard and burns.
-6. **Moving Target**: home is a moon, so launch when it comes round.
-7. **Rock Ring**: asteroids circle home; launch when a gap comes round.
-8. **Two Rings**: belts round both worlds, turning opposite ways; wait until
+1. **Small Steps**: no rocket yet; walk, and jump from world to world.
+2. **First Flight**: aim and launch.
+3. **In the Way**: a planet's pull bends the flight round it.
+4. **Stepping Stones**: land on a middle world and launch again from there.
+5. **Slingshot**: home is behind a heavy world, so let it swing you round.
+6. **Sun Dance**: the sun pulls hard and burns.
+7. **Moving Target**: home is a moon, so launch when it comes round.
+8. **Rock Ring**: asteroids circle home; launch when a gap comes round.
+9. **Two Rings**: belts round both worlds, turning opposite ways; wait until
    both gaps line up.
-9. **Gauntlet**: swing round a heavy world and through a fast belt.
-10. **More Power**: a launcher that cannot turn; power up until the shot
+10. **Gauntlet**: swing round a heavy world and through a fast belt.
+11. **More Power**: a launcher that cannot turn; power up until the shot
     reaches home.
-11. **Easy Does It**: full power flies into the sun; only a gentle shot
+12. **Easy Does It**: full power flies into the sun; only a gentle shot
     curls round it.
-12. **Last Stop**: home is ringed with rocks, and power decides when you get
+13. **Last Stop**: home is ringed with rocks, and power decides when you get
     there.
+14. **Turntable**: your world spins and carries the launcher round; launch
+    when it faces home.
+15. **Off Switch**: a heavy world drags every rocket onto it; flip the switch
+    that turns its pull off.
+16. **Thin Ice**: the middle world is ice, and Pip slides; ease onto its
+    launcher.
+
+Each kind of world looks its own: meadow worlds with trees, lakes and clouds,
+dry rocky ones with craters and boulders, banded giants with a ring, crystal
+worlds, ice worlds with polar caps, ocean worlds with islands, cratered moons,
+suns with a turning corona, and home, a little village with lit windows.
 
 Every level has three stars: one to walk to, and two in space that only the
 right flight passes through. Each launcher holds one rocket. A rocket lost in
@@ -39,7 +52,7 @@ level once the one before is done.
 | | Keyboard | Touch |
 | --- | --- | --- |
 | Walk round a planet | A / D or arrows | < and > |
-| Jump, board a launcher, launch | Space, W or Up | JUMP / LAUNCH |
+| Jump, board a launcher, flip a switch, launch | Space, W or Up | JUMP / LAUNCH |
 | Aim (on a launcher) | A / D | < and > |
 | Power (on an adjustable launcher) | Q / E | - and + |
 | Step off a launcher | S or Down | OUT |
@@ -69,7 +82,10 @@ fast, and which slots are left as gaps), launchers (where, how hard they throw,
 whether that can be set and between what, whether they turn, and how much
 preview they show), stars, and a solution. Run
 `python3 tools/level.py` to write `title.scene` and `level-N.scene`; don't edit
-the scenes by hand. A new level also goes in `sindri.toml`'s scenes,
+the scenes by hand. A planet may spin, be
+icy, or have a pull that a switch on another world turns on and off; a level
+with no launchers is crossed on foot. A planet's look names how
+`tools/looks.py` draws it. A new level also goes in `sindri.toml`'s scenes,
 `LEVEL_COUNT` in `scripts/hud.decay`, and the export check in CI.
 
 The generator flies each solution through `tools/flight.py`, a Python copy of
@@ -82,18 +98,21 @@ the generator disagree.
 
 The flight is the same in both places: a fixed 60 steps a second, whatever the
 frame rate. Each planet pulls with `12 * mass / distance²`, where a planet's
-mass is `radius² * density`. Asteroids have no pull; touching one ends the
+mass is `radius² * density`, and a planet whose pull is switched off pulls
+nothing but is still solid. A launcher on a spinning planet turns with it. Asteroids have no pull; touching one ends the
 flight. If you change a constant, change it in
 `scripts/game.decay` and `tools/flight.py` together.
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-12.scene`: written by `tools/level.py`.
+- `title.scene`, `level-1.scene` … `level-16.scene`: written by `tools/level.py`,
+  with `tools/scene.py` (writing scene files) and `tools/looks.py` (how each
+  kind of planet is drawn).
 - `scripts/hero.decay`: Pip walking (each planet pulls Pip to its centre),
   boarding, aiming, the preview, and the rocket's flight.
 - `scripts/game.decay`: shared state, the flight constants, `Body` (planets,
   suns and orbiting moons) and `Rock` (asteroids in belts).
-- `scripts/world.decay`: launchers, the camera (it follows Pip while walking and
+- `scripts/world.decay`: launchers, switches, the camera (it follows Pip while walking and
   shows the whole level while aiming or flying), and spinning stars.
 - `scripts/hud.decay`: the level's interface, saved progress, and the title's
   level select.

@@ -2,6 +2,8 @@
 //
 // Walking: the planet whose surface is nearest pulls Pip towards its centre,
 // so Pip can walk all the way round a world. Pip's feet turn to face it.
+// A spinning world carries Pip round, and ice barely grips. A switch turns
+// another planet's pull on rockets on or off; Pip still walks on it either way.
 //
 // Asteroids have no pull, but a rocket that touches one is smashed.
 // A rocket that lands on a world with no rocket left to launch would strand
@@ -114,9 +116,15 @@ script Hero {
             this.grounded = false;
             this.vel = Vec2(0.0, 0.0);
         }
-        // Standing on a moon: ride along with it.
+        // Standing on a moon: ride along with it; on a spinning world, turn with it.
         if this.grounded && this.home != null {
             pos = pos + (body_pos(this.home, Game.time) - this.home_was);
+            let turn = Body.on(this.home).spin * dt;
+            if turn != 0.0 {
+                let c = body_pos(this.home, Game.time);
+                let d = pos - c;
+                pos = c + Vec2(d.x * cos(turn) - d.y * sin(turn), d.x * sin(turn) + d.y * cos(turn));
+            }
         }
 
         var centre = Vec2(0.0, 0.0);
@@ -155,11 +163,26 @@ script Hero {
                 return;
             }
         }
+        let lever = switch_here(pos);
+        if pad == null && lever != null && this.grounded {
+            say("Space to flip the switch", 0.2);
+            if jump {
+                let target = Body.on(Switch.on(lever).target);
+                target.off = !target.off;
+                if target.off { say("Its pull is off", 2.0); }
+                else { say("Its pull is back on", 2.0); }
+                Camera.impact(0.15);
+                return;
+            }
+        }
 
         var along = this.vel.dot(right);
         var rise = this.vel.dot(this.up);
         if this.grounded {
-            along = approach(along, move * this.run_speed, 14.0, dt);
+            // Ice barely grips: Pip is slow to get going and slow to stop.
+            var grip = 14.0;
+            if Body.on(this.home).ice { grip = 1.2; }
+            along = approach(along, move * this.run_speed, grip, dt);
             rise = 0.0;
             if jump {
                 rise = this.jump_speed;
@@ -195,11 +218,25 @@ script Hero {
         put(pos);
         take_stars(pos);
         pose(dt, move);
+        // Home on foot: the first level is crossed by jumping alone.
+        if this.grounded && this.home != null && Body.on(this.home).home {
+            Game.won = 1.0;
+            this.mode = Mode.Done;
+            say("Home!", 2.0);
+            Camera.impact(0.4);
+        }
     }
 
     fn launcher_here(pos: Vec2) -> Entity {
         for pad in World.within_radius("launcher", Vec3(pos.x, pos.y, 0.0), 0.9) {
             if !Launcher.on(pad).used { return pad; }
+        }
+        return null;
+    }
+
+    fn switch_here(pos: Vec2) -> Entity {
+        for lever in World.within_radius("switch", Vec3(pos.x, pos.y, 0.0), 0.9) {
+            return lever;
         }
         return null;
     }
@@ -265,7 +302,7 @@ script Hero {
     fn start_of_flight(t: number) -> Flight {
         let l = Launcher.on(this.launcher);
         let planet = l.planet;
-        let up = l.deg * PI / 180.0;
+        let up = surface_angle(planet, l.deg, t);
         let c = body_pos(planet, t);
         let r = body_radius(planet) + LAUNCH_HEIGHT;
         let d = up - this.aim * PI / 180.0;
@@ -481,6 +518,7 @@ script Hero {
 fn advance(f: Flight, planets: List<Entity>) -> Flight {
     var a = Vec2(0.0, 0.0);
     for planet in planets {
+        if Body.on(planet).off { continue; }
         let d = body_pos(planet, f.t) - f.pos;
         let d2 = d.dot(d);
         a = a + d * (PULL * body_mass(planet) / (d2 * sqrt(d2)));

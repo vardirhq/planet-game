@@ -395,6 +395,8 @@ def hud(s, n, level):
           label=text("ROCKETS {}", 0.045, (0.7, 0.95, 0.9)))
     s.add("message", "Message", transform(0, 0.62, 0),
           label=text("", 0.042, (1.0, 1.0, 1.0)))
+    s.add("debug-label", "Debug Label", transform(0, 0.55, 0),
+          label=text("", 0.028, (0.6, 0.65, 0.75)))
     s.button("menu-button", "Menu Button", -0.46, 0.9, 0.14, 0.1, "MENU", size=0.035)
     s.button("restart-button", "Restart Button", 0.46, 0.9, 0.14, 0.1, "R", size=0.05)
     s.button("left-button", "Left Button", -0.42, -0.82, 0.2, 0.2, "<", size=0.07)

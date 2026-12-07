@@ -45,6 +45,9 @@ script Hero {
     var placed: Vec2 = Vec2(0.0, 0.0);
     var message: String = "";
     var message_time: number = 0.0;
+    // For the debug line: how the last flight ended, and the last frame's length.
+    var last_end: String = "no flight yet";
+    var last_dt: number = 0.0;
 
     // Aiming and flying.
     var launcher: Entity = null;
@@ -85,6 +88,7 @@ script Hero {
 
     fn update(dt: number) {
         Game.time += dt;
+        this.last_dt = dt;
         this.message_time = max(0.0, this.message_time - dt);
         match this.mode {
             Mode.Walk => { walk(dt); }
@@ -292,6 +296,7 @@ script Hero {
 
     fn launch() {
         let l = Launcher.on(this.launcher);
+        this.last_end = "flying";
         l.used = true;
         l.aiming = false;
         this.source = l.planet;
@@ -349,6 +354,7 @@ script Hero {
     }
 
     fn arrive(planet: Entity) {
+        this.last_end = "arrived after " + steps_flown(this.flown) + " steps";
         if Body.on(planet).sun {
             fail("Burnt up in the sun! Try another aim");
             return;
@@ -389,6 +395,7 @@ script Hero {
     }
 
     fn fail(why: String) {
+        this.last_end = why + " (after " + steps_flown(this.flown) + " steps)";
         // The rocket returns to its pad, and the stars it took go back.
         Game.falls += 1.0;
         for star in this.taken {
@@ -486,6 +493,11 @@ fn smashed(f: Flight, rocks: List<Entity>) -> Entity {
         }
     }
     return null;
+}
+
+// Seconds of flight as fixed steps, for the debug line.
+fn steps_flown(seconds: number) -> number {
+    return floor(seconds / FLIGHT_STEP + 0.5);
 }
 
 // Whether a world has a launcher with its rocket still on it. Landing on one

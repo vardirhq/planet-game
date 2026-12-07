@@ -52,9 +52,11 @@ jobs:
       - name: Read the engine pin
         id: pin
         run: echo "sha=$(tr -d '\r\n' < planet-game/.sindri-engine)" >> "$GITHUB_OUTPUT"
+      # Restored here and saved as soon as they are built (below), so a
+      # failing check later in the job never throws a build away.
       - name: Restore engine tools for this pin
         id: tools
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: tools-bin
           key: sindri-tools-v1-${{ runner.os }}-${{ steps.pin.outputs.sha }}
@@ -80,6 +82,12 @@ jobs:
           cargo build --release -p sindri-cli -p decay-lsp -p sindri-export --bin sindri --bin decay-lsp --bin sindri-export
           mkdir -p ../tools-bin
           cp target/release/sindri target/release/decay-lsp target/release/sindri-export ../tools-bin/
+      - name: Save engine tools for this pin
+        if: steps.tools.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: tools-bin
+          key: ${{ steps.tools.outputs.cache-primary-key }}
       - name: Check Decay scripts
         run: tools-bin/decay-lsp --check planet-game
       - name: Check the project
@@ -130,7 +138,7 @@ jobs:
           path: sindri-engine
       - name: Restore browser player and exporter for this pin
         id: player
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: sindri-engine/cached-player
           key: sindri-web-v1-${{ runner.os }}-${{ steps.pin.outputs.sha }}
@@ -157,6 +165,12 @@ jobs:
           mkdir -p cached-player
           wasm-bindgen target/wasm32-unknown-unknown/release/sindri_player.wasm --target web --out-dir cached-player --out-name sindri_player
           cp target/release/sindri-export cached-player/
+      - name: Save browser player and exporter for this pin
+        if: steps.player.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: sindri-engine/cached-player
+          key: ${{ steps.player.outputs.cache-primary-key }}
       - name: Export Tiny Worlds
         run: sindri-engine/cached-player/sindri-export planet-game "$RUNNER_TEMP/web" --base /planet-game/ --build-id "${GITHUB_SHA::7}"
       - name: Add the player

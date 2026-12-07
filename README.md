@@ -29,8 +29,9 @@ Twelve levels, each teaching one idea:
 
 Every level has three stars: one to walk to, and two in space that only the
 right flight passes through. Each launcher holds one rocket. A rocket lost in
-space, burnt by the sun or smashed by an asteroid comes back to its pad so you can try again; the stars
-it took go back too. The level select keeps your best stars and opens each
+space, burnt by the sun, smashed by an asteroid, or landed on a world with no
+rocket left to launch comes back to its pad so you can try again; the stars it
+took go back too. The level select keeps your best stars and opens each
 level once the one before is done.
 
 ## Controls

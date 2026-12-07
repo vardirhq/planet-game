@@ -1,5 +1,5 @@
 // How many levels there are, and the scene each lives in.
-shared const LEVEL_COUNT: number = 9.0;
+shared const LEVEL_COUNT: number = 12.0;
 
 shared fn level_scene(level: number) -> String {
     return "level-" + level + ".scene";
@@ -45,6 +45,15 @@ script Hud {
         let aiming = hero.mode == Mode.Aim;
         World.set_active(World.find("Out Button"), aiming);
         World.set_active(World.find("Out Button Label"), aiming);
+        let tuning = aiming && hero.launcher != null && adjustable(hero.launcher);
+        for name in ["Less Button", "Less Button Label", "More Button", "More Button Label",
+            "Power Label"] {
+            World.set_active(World.find(name), tuning);
+        }
+        if tuning {
+            let l = Launcher.on(hero.launcher);
+            Ui.set_number(World.find("Power Label"), floor(l.strength / l.max_power * 100.0 + 0.5));
+        }
 
         if Game.won > 0.0 {
             if !this.saved { save(); }
@@ -96,7 +105,8 @@ script Title {
         for i in 1..(LEVEL_COUNT + 1.0) {
             let level = i * 1.0;
             let button = World.find("Level " + level);
-            let key = Input.just_pressed("Digit" + level);
+            // Number keys reach levels 1 to 9; the rest are clicked.
+            let key = level <= 9.0 && Input.just_pressed("Digit" + level);
             if level <= open && (Ui.is_pressed(button) || key) {
                 Scene.restart(level_scene(level));
                 return;

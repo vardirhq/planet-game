@@ -20,6 +20,8 @@ shared const LAUNCH_HEIGHT: number = 0.9;
 shared const MAX_FLIGHT: number = 12.0;
 shared const AIM_RATE: number = 45.0;
 shared const AIM_LIMIT: number = 75.0;
+// How fast Q and E change an adjustable launcher's power, a second held.
+shared const POWER_RATE: number = 3.0;
 shared const STAR_REACH: number = 0.75;
 shared const BOUNDS_MARGIN: number = 7.0;
 

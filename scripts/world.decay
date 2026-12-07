@@ -1,12 +1,20 @@
 // A launcher on a planet's surface, holding one rocket.
 script Launcher {
     @export let power: number = 8.0;
+    // An adjustable launcher's power can be set between these with Q and E;
+    // when they are equal the power is fixed.
+    @export let min_power: number = 0.0;
+    @export let max_power: number = 0.0;
+    // A launcher that cannot turn always throws straight up from its pad.
+    @export let turns: bool = true;
     // Seconds of flight the dotted preview shows.
     @export let preview: number = 2.0;
     // Where it stands on its planet, in degrees: 0 is the planet's right, 90 its top.
     @export let deg: number = 90.0;
     @export let rocket_name: String = "";
     @export let arrow_name: String = "";
+    // The power it will throw at now; Q and E change it on an adjustable one.
+    var strength: number = 8.0;
     var planet: Entity = null;
     var used: bool = false;
     var aiming: bool = false;
@@ -17,6 +25,7 @@ script Launcher {
     fn start() {
         this.rocket = World.find(this.rocket_name);
         this.arrow = World.find(this.arrow_name);
+        this.strength = this.power;
         var best = 1000000.0;
         let me = Vec2(this.transform.position.x, this.transform.position.y);
         for p in World.with_tag("planet") {
@@ -36,6 +45,8 @@ script Launcher {
         if !this.aiming { this.aim = approach(this.aim, 0.0, 6.0, dt); }
         this.rocket.transform.rotation_z = lean;
         this.arrow.transform.rotation_z = lean;
+        // The arrow grows with the power.
+        this.arrow.transform.scale.y = this.strength / 8.0;
     }
 }
 

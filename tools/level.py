@@ -195,13 +195,23 @@ def bounds(level):
     return min(xs), min(ys), max(xs), max(ys)
 
 
-def window(level, launcher, frames, t0):
+def launches(level):
+    """The solution's launches as (launcher index, aim frames, time, power frames)."""
+    return [tuple(s) + (0,) * (4 - len(s)) for s in level["solution"]]
+
+
+def adjustable(launcher):
+    return launcher.get("max_power", 0.0) > launcher.get("min_power", 0.0)
+
+
+def window(level, launcher, frames, t0, push=0):
     """The run of aims either side of `frames` that end the same way it does."""
     bodies = level["bodies"]
     b = bodies[launcher["body"]]
 
-    def outcome(f, t=t0):
-        start = flight.launch_state(b, launcher["deg"], flight.aim_after(f), launcher["power"], t)
+    def outcome(f, t=t0, p=push):
+        power = flight.power_after(launcher, p)
+        start = flight.launch_state(b, launcher["deg"], flight.aim_after(f, launcher), power, t)
         o, i, _, path, secs = flight.fly(bodies, start, [], bounds(level), t, launcher["body"],
                                          rocks(level))
         return (o, i), path, secs
@@ -210,6 +220,10 @@ def window(level, launcher, frames, t0):
     for late in range(-MARGIN, MARGIN + 1):
         got = outcome(frames, t0 + late * flight.STEP)[0]
         assert got == want, f"launching {late} frames off at {t0}s ends {got}, not {want}"
+    if adjustable(launcher):
+        for off in range(-MARGIN, MARGIN + 1):
+            got = outcome(frames, t0, push + off)[0]
+            assert got == want, f"power {off} frames off ends {got}, not {want}"
     lo = frames
     while lo - 1 >= frames - 20 and outcome(lo - 1)[0] == want:
         lo -= 1
@@ -225,11 +239,18 @@ def solve(n, level):
     for l in level["launchers"]:
         assert not bodies[l["body"]].get("orbit"), "launchers stand on still planets"
     flights = []
-    for k, (li, frames, t0) in enumerate(level["solution"]):
+    plan = launches(level)
+    for k, (li, frames, t0, push) in enumerate(plan):
         launcher = level["launchers"][li]
-        last = k == len(level["solution"]) - 1
-        target = level["home"] if last else level["launchers"][level["solution"][k + 1][0]]["body"]
-        want, path, secs, lo, hi = window(level, launcher, frames, t0)
+        last = k == len(plan) - 1
+        target = level["home"] if last else level["launchers"][plan[k + 1][0]]["body"]
+        if push:
+            assert adjustable(launcher), f"level {n + 1}: launcher {li} has a fixed power"
+            p = flight.power_after(launcher, push)
+            assert launcher["min_power"] < p < launcher["max_power"], \
+                f"level {n + 1}: power {p} is at an end of its range"
+        assert launcher.get("turns", True) or frames == 0, f"level {n + 1}: launcher {li} cannot turn"
+        want, path, secs, lo, hi = window(level, launcher, frames, t0, push)
         name = f"level {n + 1} launch {k + 1}"
         assert want == ("land", target), f"{name} ends {want}, not on body {target}"
         assert frames - lo >= MARGIN and hi - frames >= MARGIN, \
@@ -260,7 +281,7 @@ def steps_for(level, flights):
         steps.append(step)
         clock += seconds
 
-    for k, (li, frames, t0) in enumerate(level["solution"]):
+    for k, (li, frames, t0, push) in enumerate(launches(level)):
         launcher = level["launchers"][li]
         for body_index, deg in [w for w in walk_stars if w[0] == launcher["body"]]:
             (x, y), _ = on_surface(bodies[body_index], deg, 0.6)
@@ -277,6 +298,12 @@ def steps_for(level, flights):
             go(f"hold:{key}", 0)
             go(f"wait:{abs(frames) / 60:.4f}", abs(frames) / 60)
             go(f"release:{key}", 0)
+        if push:
+            key = "E" if push > 0 else "Q"
+            go(f"hold:{key}", 0)
+            go(f"wait:{abs(push) / 60:.4f}", abs(push) / 60)
+            go(f"release:{key}", 0)
+        assert clock <= t0 + 1e-6, f"launch {k + 1} is due at {t0}s, but boarding takes until {clock:.2f}s"
         if clock < t0:
             go(f"wait:{t0 - clock:.3f}", t0 - clock)
         go("key:Space", 1 / 60)
@@ -374,6 +401,11 @@ def hud(s, n, level):
     s.button("right-button", "Right Button", -0.16, -0.82, 0.2, 0.2, ">", size=0.07)
     s.button("jump-button", "Jump Button", 0.32, -0.82, 0.36, 0.2, "JUMP", size=0.06)
     s.button("out-button", "Out Button", 0.32, -0.6, 0.2, 0.1, "OUT", size=0.04)
+    # Shown on adjustable launchers only.
+    s.button("less-button", "Less Button", -0.42, -0.6, 0.2, 0.1, "-", size=0.06)
+    s.button("more-button", "More Button", -0.16, -0.6, 0.2, 0.1, "+", size=0.06)
+    s.add("power-label", "Power Label", transform(-0.29, -0.49, 0),
+          label=text("POWER {}%", 0.04, (1.0, 0.75, 0.4)))
 
     s.add("done-panel", "Done Panel", transform(0, 0, 0))
     s.add("done-back", "Done Back", transform(0, 0.13, 0, 1.1, 0.5), parent="done-panel",
@@ -434,6 +466,9 @@ def level_scene(n, level):
         lid = f"launcher-{i}"
         s.add(lid, f"Launcher {i}", transform(x, y, 0.0, 1.0, 1.0, turn), tags=["launcher"],
               brain=script("scripts/world.decay", "Launcher", power=l["power"],
+                           min_power=float(l.get("min_power", 0.0)),
+                           max_power=float(l.get("max_power", 0.0)),
+                           turns=l.get("turns", True),
                            preview=l["preview"], deg=float(l["deg"]),
                            rocket_name=f"Launcher {i} Rocket", arrow_name=f"Launcher {i} Arrow"))
         s.add(f"{lid}-base", "Launcher Base", transform(0, 0.06, 0, 1.0, 0.18), parent=lid,
@@ -488,16 +523,16 @@ def title_scene():
           label=text("Launch Pip from world to world, all the way home", 0.036, (1, 1, 1, 0.9)))
     for i, level in enumerate(LEVELS):
         col, row = i % 3, i // 3
-        x, y = (col - 1) * 0.36, 0.27 - row * 0.32
+        x, y = (col - 1) * 0.36, 0.3 - row * 0.25
         name = f"Level {i + 1}"
-        s.add(f"level-{i + 1}", name, transform(x, y, 0, 0.33, 0.28),
+        s.add(f"level-{i + 1}", name, transform(x, y, 0, 0.33, 0.22),
               panel=ui_shape((0.2, 0.17, 0.4, 0.85), radius=0.15),
               button={"sindri.ui.button": {"label": ""}})
-        s.add(f"level-{i + 1}-number", f"{name} Number", transform(x, y + 0.07, 0),
-              label=text(str(i + 1), 0.09, (1.0, 0.86, 0.3), layer=121))
-        s.add(f"level-{i + 1}-name", f"{name} Name", transform(x, y - 0.03, 0),
-              label=text(level["title"], 0.034, (1, 1, 1), layer=121))
-        s.add(f"level-{i + 1}-stars", f"{name} Stars", transform(x, y - 0.09, 0),
+        s.add(f"level-{i + 1}-number", f"{name} Number", transform(x, y + 0.055, 0),
+              label=text(str(i + 1), 0.07, (1.0, 0.86, 0.3), layer=121))
+        s.add(f"level-{i + 1}-name", f"{name} Name", transform(x, y - 0.025, 0),
+              label=text(level["title"], 0.032, (1, 1, 1), layer=121))
+        s.add(f"level-{i + 1}-stars", f"{name} Stars", transform(x, y - 0.07, 0),
               label=text("new", 0.032, (0.7, 0.95, 0.9), layer=121))
     s.button("play-button", "Play Button", 0, -0.72, 0.4, 0.14, "PLAY", size=0.07,
              fill=(1.0, 0.86, 0.3, 0.35))

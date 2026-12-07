@@ -5,7 +5,8 @@
 //
 // Asteroids have no pull, but a rocket that touches one is smashed.
 //
-// Flying: on a launcher, Space boards, A and D aim, Space launches. Every
+// Flying: on a launcher, Space boards, A and D aim, Space launches. Some
+// launchers are adjustable: Q and E set how hard they throw. Every
 // planet then pulls on the rocket at once, stronger the heavier and nearer it
 // is, stepped at a fixed rate so a launch always flies the same way. The
 // dotted preview is that same flight worked out ahead. tools/flight.py is the
@@ -208,14 +209,27 @@ script Hero {
         this.mode = Mode.Aim;
         Launcher.on(pad).aiming = true;
         World.set_active(this.look, false);
-        say("A and D to aim, Space to launch, S to step out", 3.0);
+        if !Launcher.on(pad).turns {
+            say("This one cannot turn. Q and E for power, Space to launch", 3.0);
+        } else if adjustable(pad) {
+            say("A and D to aim, Q and E for power, Space to launch", 3.0);
+        } else {
+            say("A and D to aim, Space to launch, S to step out", 3.0);
+        }
     }
 
     fn aiming() {
-        let turn = read_move();
+        var turn = read_move();
+        if !Launcher.on(this.launcher).turns { turn = 0.0; }
         // Turned a fixed amount a frame, as tools/flight.py counts it.
         this.aim = clamp(this.aim + turn * AIM_RATE * FLIGHT_STEP, -AIM_LIMIT, AIM_LIMIT);
         Launcher.on(this.launcher).aim = this.aim;
+        if adjustable(this.launcher) {
+            let l = Launcher.on(this.launcher);
+            // Changed a fixed amount a frame too.
+            l.strength = clamp(l.strength + read_power() * POWER_RATE * FLIGHT_STEP,
+                l.min_power, l.max_power);
+        }
         if read_go() {
             launch();
             return;
@@ -243,7 +257,7 @@ script Hero {
         let r = body_radius(planet) + LAUNCH_HEIGHT;
         let d = up - this.aim * PI / 180.0;
         return Flight(pos: Vec2(c.x + cos(up) * r, c.y + sin(up) * r),
-            vel: Vec2(cos(d), sin(d)) * l.power, t: t);
+            vel: Vec2(cos(d), sin(d)) * l.strength, t: t);
     }
 
     fn preview() {
@@ -415,6 +429,13 @@ script Hero {
         return clamp(move, -1.0, 1.0);
     }
 
+    fn read_power() -> number {
+        var push = Input.axis("Q", "E");
+        if Ui.is_held(World.find("Less Button")) { push -= 1.0; }
+        if Ui.is_held(World.find("More Button")) { push += 1.0; }
+        return clamp(push, -1.0, 1.0);
+    }
+
     fn read_go() -> bool {
         return Input.just_pressed("Space") || Input.just_pressed("W")
             || Input.just_pressed("ArrowUp") || pressed("Jump Button");
@@ -459,4 +480,10 @@ fn smashed(f: Flight, rocks: List<Entity>) -> Entity {
         }
     }
     return null;
+}
+
+// Whether a launcher's power can be set.
+shared fn adjustable(pad: Entity) -> bool {
+    let l = Launcher.on(pad);
+    return l.max_power > l.min_power;
 }

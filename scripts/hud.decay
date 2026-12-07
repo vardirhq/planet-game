@@ -13,54 +13,66 @@ script Hud {
     var hero: Entity = null;
     var saved: bool = false;
     var done_for: number = 0.0;
+    // This level's interface, found once while all of it is still switched on.
+    // A name looked up later can find a switched-off element of a level
+    // played earlier (the engine keeps those loaded) instead of this one's.
+    var ui: Map<String, Entity> = [:];
 
     fn start() {
         this.hero = World.find("Hero");
-        World.set_active(World.find("Done Panel"), false);
-        Ui.set_text(World.find("Level Title"), this.level + "  " + this.title);
+        for name in [
+            "Debug Label", "Done Detail", "Done Panel", "Done Title", "Jump Button Label",
+            "Less Button", "Less Button Label", "Level Title", "Menu Button", "Message",
+            "More Button", "More Button Label", "Next Button", "Next Button Label",
+            "Out Button", "Out Button Label", "Power Label", "Restart Button",
+            "Retry Button", "Rocket Count", "Star Count"] {
+            this.ui[name] = World.find(name);
+        }
+        World.set_active(el("Done Panel"), false);
+        Ui.set_text(el("Level Title"), this.level + "  " + this.title);
         Hero.on(this.hero).message = this.hint;
         Hero.on(this.hero).message_time = 5.0;
     }
 
     fn update(dt: number) {
         let hero = Hero.on(this.hero);
-        if Input.just_pressed("R") || Ui.is_pressed(World.find("Restart Button")) {
+        if Input.just_pressed("R") || Ui.is_pressed(el("Restart Button")) {
             Scene.restart(Scene.current());
             return;
         }
         if Input.just_pressed("Escape") || Input.just_pressed("L")
-            || Ui.is_pressed(World.find("Menu Button")) {
+            || Ui.is_pressed(el("Menu Button")) {
             Scene.restart("title.scene");
             return;
         }
-        Ui.set_numbers(World.find("Star Count"), Game.stars, Game.total);
-        Ui.set_number(World.find("Rocket Count"), Game.launches);
+        Ui.set_numbers(el("Star Count"), Game.stars, Game.total);
+        Ui.set_number(el("Rocket Count"), Game.launches);
         var text = "";
         if hero.message_time > 0.0 { text = hero.message; }
-        Ui.set_text(World.find("Message"), text);
+        Ui.set_text(el("Message"), text);
         // What the game thinks is happening, for chasing a launch that never
         // leaves its pad on some phones.
         var mode = "walk";
         if hero.mode == Mode.Aim { mode = "aim"; }
         if hero.mode == Mode.Fly { mode = "fly"; }
         if hero.mode == Mode.Done { mode = "done"; }
-        Ui.set_text(World.find("Debug Label"), mode + " | frame " + floor(hero.last_dt * 1000.0 + 0.5)
+        Ui.set_text(el("Debug Label"), mode + " | frame " + floor(hero.last_dt * 1000.0 + 0.5)
             + " ms | t " + floor(Game.time * 10.0) / 10.0 + " | falls " + Game.falls + " | " + hero.last_end);
 
         var go = "JUMP";
         if hero.mode == Mode.Aim { go = "LAUNCH"; }
-        Ui.set_text(World.find("Jump Button Label"), go);
+        Ui.set_text(el("Jump Button Label"), go);
         let aiming = hero.mode == Mode.Aim;
-        World.set_active(World.find("Out Button"), aiming);
-        World.set_active(World.find("Out Button Label"), aiming);
+        World.set_active(el("Out Button"), aiming);
+        World.set_active(el("Out Button Label"), aiming);
         let tuning = aiming && hero.launcher != null && adjustable(hero.launcher);
         for name in ["Less Button", "Less Button Label", "More Button", "More Button Label",
             "Power Label"] {
-            World.set_active(World.find(name), tuning);
+            World.set_active(el(name), tuning);
         }
         if tuning {
             let l = Launcher.on(hero.launcher);
-            Ui.set_number(World.find("Power Label"), floor(l.strength / l.max_power * 100.0 + 0.5));
+            Ui.set_number(el("Power Label"), floor(l.strength / l.max_power * 100.0 + 0.5));
         }
 
         if Game.won > 0.0 {
@@ -68,6 +80,10 @@ script Hud {
             this.done_for += dt;
             if this.done_for > 1.0 { finished(); }
         }
+    }
+
+    fn el(name: String) -> Entity {
+        return this.ui[name];
     }
 
     fn save() {
@@ -79,23 +95,23 @@ script Hud {
     }
 
     fn finished() {
-        World.set_active(World.find("Done Panel"), true);
+        World.set_active(el("Done Panel"), true);
         var title = "HOME!";
         if Game.stars >= Game.total { title = "HOME, WITH EVERY STAR!"; }
-        Ui.set_text(World.find("Done Title"), title);
+        Ui.set_text(el("Done Title"), title);
         var rockets = Game.launches + " rockets";
         if Game.launches == 1.0 { rockets = "1 rocket"; }
-        Ui.set_text(World.find("Done Detail"),
+        Ui.set_text(el("Done Detail"),
             Game.stars + " of " + Game.total + " stars, " + rockets);
         let last = this.level >= LEVEL_COUNT;
-        World.set_active(World.find("Next Button"), !last);
-        World.set_active(World.find("Next Button Label"), !last);
+        World.set_active(el("Next Button"), !last);
+        World.set_active(el("Next Button Label"), !last);
         if !last && (Input.just_pressed("N") || Input.just_pressed("Enter")
-            || Ui.is_pressed(World.find("Next Button"))) {
+            || Ui.is_pressed(el("Next Button"))) {
             Scene.restart(level_scene(this.level + 1.0));
             return;
         }
-        if Ui.is_pressed(World.find("Retry Button")) {
+        if Ui.is_pressed(el("Retry Button")) {
             Scene.restart(Scene.current());
         }
     }

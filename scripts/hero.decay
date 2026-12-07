@@ -66,11 +66,18 @@ script Hero {
     var ship: Entity = null;
     var flame: Entity = null;
     var buttons_held: Map<String, bool> = [:];
+    var ui: Map<String, Entity> = [:];
 
     fn start() {
         this.look = World.find("Hero Look");
         this.ship = World.find("Ship");
         this.flame = World.find("Ship Flame");
+        // Found once, as the HUD finds its own: a name looked up later can
+        // find a switched-off button of a level played earlier.
+        for name in ["Left Button", "Right Button", "Less Button", "More Button",
+            "Jump Button", "Out Button"] {
+            this.ui[name] = World.find(name);
+        }
         this.planets = World.with_tag("planet");
         this.rocks = World.with_tag("rock");
         this.stars = World.with_tag("star");
@@ -309,8 +316,10 @@ script Hero {
         World.set_active(this.ship, true);
         World.set_active(this.flame, true);
         show_ship();
-        Camera.impact(0.3);
         this.mode = Mode.Fly;
+        // The shake comes last, as everywhere here: it is only for show, and
+        // nothing that decides what happens next may wait behind it.
+        Camera.impact(0.3);
     }
 
     fn flying(dt: number) {
@@ -326,8 +335,8 @@ script Hero {
                 Game.stars += 1.0;
             }
             if smashed(this.flight, this.rocks) != null {
-                Camera.impact(0.5);
                 fail("Smashed by an asteroid! Mind the gaps");
+                Camera.impact(0.5);
                 return;
             }
             let hit = touching(this.flight, this.planets);
@@ -374,10 +383,10 @@ script Hero {
         this.ship.transform.position.x = c.x + n.x * (r + 0.55);
         this.ship.transform.position.y = c.y + n.y * (r + 0.55);
         this.ship.transform.rotation_z = atan2(n.y, n.x) - PI * 0.5;
-        Camera.impact(0.4);
         if Body.on(planet).home {
             Game.won = 1.0;
             this.mode = Mode.Done;
+            Camera.impact(0.4);
             return;
         }
         // Pip climbs out beside the rocket.
@@ -392,6 +401,7 @@ script Hero {
         this.mode = Mode.Walk;
         World.set_active(this.look, true);
         say("Landed! Find a launcher to go on", 2.5);
+        Camera.impact(0.4);
     }
 
     fn fail(why: String) {
@@ -437,15 +447,15 @@ script Hero {
 
     fn read_move() -> number {
         var move = Input.axis("A", "D") + Input.axis("ArrowLeft", "ArrowRight");
-        if Ui.is_held(World.find("Left Button")) { move -= 1.0; }
-        if Ui.is_held(World.find("Right Button")) { move += 1.0; }
+        if Ui.is_held(button("Left Button")) { move -= 1.0; }
+        if Ui.is_held(button("Right Button")) { move += 1.0; }
         return clamp(move, -1.0, 1.0);
     }
 
     fn read_power() -> number {
         var push = Input.axis("Q", "E");
-        if Ui.is_held(World.find("Less Button")) { push -= 1.0; }
-        if Ui.is_held(World.find("More Button")) { push += 1.0; }
+        if Ui.is_held(button("Less Button")) { push -= 1.0; }
+        if Ui.is_held(button("More Button")) { push += 1.0; }
         return clamp(push, -1.0, 1.0);
     }
 
@@ -454,9 +464,13 @@ script Hero {
             || Input.just_pressed("ArrowUp") || pressed("Jump Button");
     }
 
+    fn button(name: String) -> Entity {
+        return this.ui[name];
+    }
+
     // A touch button's first frame held, so a thumb works like a key press.
     fn pressed(name: String) -> bool {
-        let held = Ui.is_held(World.find(name));
+        let held = Ui.is_held(button(name));
         let was = this.buttons_held.get(name, false);
         this.buttons_held[name] = held;
         return held && !was;

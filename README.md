@@ -103,6 +103,7 @@ target/debug/sindri project check ../planet-game
 ../planet-game/tests/play.sh "$PWD/target/debug/sindri"
 ```
 
-CI runs the same checks against the pinned engine (`sindri-compat.yml`). It also
-exports the game for the web, checks it in a browser, and publishes it to
-GitHub Pages from `main` (`pages.yml`).
+CI (`.github/workflows/ci.yml`, laid out like Borough's) runs the same checks
+against the pinned engine. The engine's tools and browser player are built once
+per pin and cached. CI also exports the game for the web, plays it in Chromium
+at desktop and phone sizes, and publishes it to GitHub Pages from `main`.

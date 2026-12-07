@@ -1,0 +1,75 @@
+// The camera rides with Pip and turns so Pip's feet always point down.
+script Follow {
+    @export let target_name: String = "Hero";
+    @export let smoothing: number = 6.0;
+    @export let turning: number = 3.5;
+    var target: Entity = null;
+
+    fn start() {
+        this.target = World.find(this.target_name);
+        let p = this.target.transform.position;
+        this.transform.position.x = p.x;
+        this.transform.position.y = p.y;
+    }
+
+    fn update(dt: number) {
+        var p = this.target.transform.position;
+        var turn = this.target.transform.rotation_z;
+        if Game.won > 0.0 {
+            let rocket = World.find("Rocket");
+            p = rocket.transform.position;
+            turn = rocket.transform.rotation_z;
+        }
+        this.transform.position.x = approach(this.transform.position.x, p.x, this.smoothing, dt);
+        this.transform.position.y = approach(this.transform.position.y, p.y, this.smoothing, dt);
+        let now = this.transform.rotation_z;
+        this.transform.rotation_z = now + wrap_angle(turn - now) * min(1.0, this.turning * dt);
+    }
+}
+
+// A star turns and bobs where it floats.
+script Spinner {
+    @export let speed: number = 1.6;
+    var clock: number = 0.0;
+    var base: number = 1.0;
+
+    fn start() {
+        this.clock = this.transform.position.x * 0.7;
+        this.base = this.transform.scale.x;
+    }
+
+    fn update(dt: number) {
+        this.clock += dt;
+        this.transform.rotation_z += this.speed * dt;
+        let s = this.base * (1.0 + 0.12 * sin(this.clock * 4.0));
+        this.transform.scale.x = s;
+        this.transform.scale.y = s;
+    }
+}
+
+// The way home. Once every star is in, Pip climbs aboard and it lifts off.
+script Rocket {
+    var speed: number = 0.0;
+    var flame: Entity = null;
+    var clock: number = 0.0;
+
+    fn start() {
+        this.flame = World.find("Rocket Flame");
+        World.set_active(this.flame, false);
+    }
+
+    fn update(dt: number) {
+        if Game.won <= 0.0 { return; }
+        this.clock += dt;
+        World.set_active(this.flame, true);
+        this.flame.transform.scale.y = 0.8 + 0.3 * abs(sin(this.clock * 30.0));
+        if this.clock < 0.8 {
+            Camera.impact(0.2);
+            return;
+        }
+        this.speed += 9.0 * dt;
+        let a = this.transform.rotation_z + PI * 0.5;
+        this.transform.position.x += cos(a) * this.speed * dt;
+        this.transform.position.y += sin(a) * this.speed * dt;
+    }
+}

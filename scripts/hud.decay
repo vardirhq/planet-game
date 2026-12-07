@@ -1,0 +1,41 @@
+// The score, the clock and whatever Pip has to say.
+script Hud {
+    var hero: Entity = null;
+    var score: Entity = null;
+    var clock: Entity = null;
+    var note: Entity = null;
+    var banner: Entity = null;
+    var won_for: number = 0.0;
+
+    fn start() {
+        this.hero = World.find("Hero");
+        this.score = World.find("Star Count");
+        this.clock = World.find("Clock");
+        this.note = World.find("Message");
+        this.banner = World.find("Win Banner");
+        World.set_active(this.banner, false);
+    }
+
+    fn update(dt: number) {
+        if Input.just_pressed("R") || Ui.is_pressed(World.find("Restart Button")) {
+            Scene.restart(Scene.current());
+            return;
+        }
+        Ui.set_numbers(this.score, Game.stars, Game.total);
+        Ui.set_text(this.clock, Game.time.fixed(1) + "s");
+        var text = "";
+        if Hero.on(this.hero).message_time > 0.0 { text = Hero.on(this.hero).message; }
+        Ui.set_text(this.note, text);
+        if Game.won > 0.0 {
+            this.won_for += dt;
+            if this.won_for > 1.5 {
+                World.set_active(this.banner, true);
+                var falls = " without a fall";
+                if Game.falls == 1.0 { falls = " with 1 fall"; }
+                else if Game.falls > 1.0 { falls = " with " + Game.falls + " falls"; }
+                Ui.set_text(World.find("Win Detail"),
+                    "Home in " + Game.time.fixed(1) + "s" + falls + ". R to fly again");
+            }
+        }
+    }
+}

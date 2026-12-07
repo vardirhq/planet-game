@@ -1,0 +1,92 @@
+name: Sindri compatibility
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  external-project:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Tiny Worlds
+        uses: actions/checkout@v4
+        with:
+          path: planet-game
+
+      - name: Read pinned Sindri revision
+        id: engine
+        shell: bash
+        run: echo "ref=$(tr -d '\r\n' < planet-game/.sindri-engine)" >> "$GITHUB_OUTPUT"
+
+      - name: Check out pinned Sindri
+        uses: actions/checkout@v4
+        with:
+          repository: vardirhq/sindri-engine
+          ref: ${{ steps.engine.outputs.ref }}
+          path: sindri-engine
+
+      - name: Install Sindri Rust toolchain
+        uses: dtolnay/rust-toolchain@1.95.0
+
+      # Vulkan drivers let headless play take its pictures on the CPU.
+      - name: Install Sindri Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libudev-dev pkg-config libvulkan1 mesa-vulkan-drivers
+
+      - name: Cache Sindri build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: sindri-engine -> target
+          key: planet-game-${{ steps.engine.outputs.ref }}
+
+      - name: Verify pinned editor builds
+        working-directory: sindri-engine
+        run: cargo check --package sindri-editor
+
+      - name: Level generator matches the scene
+        working-directory: planet-game
+        run: |
+          python3 tools/level.py
+          git diff --exit-code -- main.scene
+
+      - name: Type-check Tiny Worlds Decay
+        working-directory: sindri-engine
+        run: cargo run --quiet --package decay-lsp -- --check ../planet-game
+
+      - name: Check the project
+        working-directory: sindri-engine
+        run: |
+          cargo build --quiet --package sindri-cli
+          target/debug/sindri project check ../planet-game
+
+      - name: Play the gameplay regressions headless
+        working-directory: sindri-engine
+        run: ../planet-game/tests/play.sh "$PWD/target/debug/sindri" "$RUNNER_TEMP/planet-shots"
+
+      - name: Upload headless pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: planet-game-headless-shots
+          path: ${{ runner.temp }}/planet-shots
+          if-no-files-found: warn
+
+      - name: Export project from outside the Sindri repository
+        working-directory: sindri-engine
+        run: cargo run --package sindri-export --bin sindri-export -- ../planet-game "$RUNNER_TEMP/planet-export" --build-id "$GITHUB_SHA"
+
+      - name: Verify export contains the scene, scripts and font
+        shell: bash
+        run: |
+          test -f "$RUNNER_TEMP/planet-export/index.html"
+          for script in hero game world hud; do
+            find "$RUNNER_TEMP/planet-export/assets" -type f -path "*/scripts/$script.decay" -print -quit | grep -q .
+          done
+          find "$RUNNER_TEMP/planet-export/assets" -type f -name 'main.scene' -print -quit | grep -q .
+          find "$RUNNER_TEMP/planet-export/assets" -type f -path '*/fonts/ChakraPetch-Bold.ttf' -print -quit | grep -q .

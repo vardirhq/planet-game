@@ -1,0 +1,9 @@
+format_version = 1
+
+[project]
+name = "Tiny Worlds"
+main_scene = "main.scene"
+
+# The font's licence travels with the game.
+[assets]
+include = ["fonts/Fonts-OFL.txt"]

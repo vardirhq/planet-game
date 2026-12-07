@@ -1,0 +1,236 @@
+// Pip the astronaut. Every planet pulls Pip towards its centre; the planet whose
+// surface is nearest wins, so a jump from the edge of one world can fall onto
+// the next. Movement is worked out here rather than by the physics world,
+// whose gravity points one way for the whole scene.
+script Hero {
+    @export let run_speed: number = 5.5;
+    @export let jump_speed: number = 9.5;
+    @export let pad_speed: number = 15.5;
+    @export let gravity: number = 20.0;
+    // How far above a surface a planet's pull reaches.
+    @export let field: number = 4.5;
+    @export let half_height: number = 0.45;
+    // Seconds adrift with nothing pulling before Pip is brought back.
+    @export let lost_time: number = 2.0;
+
+    var vel: Vec2 = Vec2(0.0, 0.0);
+    var up: Vec2 = Vec2(0.0, 1.0);
+    var grounded: bool = false;
+    var home: Entity = null;
+    var checkpoint: Vec2 = Vec2(0.0, 0.0);
+    var adrift: number = 0.0;
+    var facing: number = 1.0;
+    var angle: number = 0.0;
+    var pad_cool: number = 0.0;
+    var stride: number = 0.0;
+    var message: String = "";
+    var message_time: number = 0.0;
+    var jump_was_held: bool = false;
+    // Seconds Pip stands still after being brought back.
+    var frozen: number = 0.0;
+    // Where this script last put Pip, to notice being moved by anything else.
+    var placed: Vec2 = Vec2(0.0, 0.0);
+    var look: Entity = null;
+    var left_button: Entity = null;
+    var right_button: Entity = null;
+    var jump_button: Entity = null;
+
+    fn start() {
+        this.look = World.find("Hero Look");
+        this.left_button = World.find("Left Button");
+        this.right_button = World.find("Right Button");
+        this.jump_button = World.find("Jump Button");
+        this.checkpoint = Vec2(this.transform.position.x, this.transform.position.y);
+        this.placed = this.checkpoint;
+        // Written once so every value is on the board from the first frame.
+        Game.stars = 0.0;
+        Game.falls = 0.0;
+        Game.won = 0.0;
+        Game.total = 0.0;
+        for star in World.with_tag("star") { Game.total += 1.0; }
+        say("Find every star, then the rocket", 4.0);
+    }
+
+    fn update(dt: number) {
+        this.message_time = max(0.0, this.message_time - dt);
+        if Game.won > 0.0 { return; }
+        Game.time += dt;
+        this.pad_cool = max(0.0, this.pad_cool - dt);
+        if this.frozen > 0.0 {
+            this.frozen -= dt;
+            this.look.transform.scale.y = 1.0 - 0.25 * sin(this.frozen * 30.0) * this.frozen;
+            return;
+        }
+        this.look.transform.scale.y = 1.0;
+
+        var pos = Vec2(this.transform.position.x, this.transform.position.y);
+        if pos.distance(this.placed) > 1.0 {
+            // Moved from outside (an editor or a test): start falling from there.
+            this.grounded = false;
+            this.vel = Vec2(0.0, 0.0);
+        }
+        var centre = Vec2(0.0, 0.0);
+        var radius = 0.0;
+        var nearest: Entity = null;
+        var gap = 1000000.0;
+        for planet in World.with_tag("planet") {
+            let c = Vec2(planet.transform.position.x, planet.transform.position.y);
+            let r = planet.transform.scale.x * 0.5;
+            let g = pos.distance(c) - r;
+            if g < gap {
+                gap = g;
+                nearest = planet;
+                centre = c;
+                radius = r;
+            }
+        }
+
+        // Pulled by the nearest world, or drifting in empty space.
+        let pulled = nearest != null && gap < this.field;
+        if pulled {
+            this.adrift = 0.0;
+            this.up = (pos - centre).normalized;
+            if nearest != this.home { this.grounded = false; }
+            this.home = nearest;
+            this.vel = this.vel - this.up * (this.gravity * dt);
+        } else {
+            this.grounded = false;
+            this.adrift += dt;
+            if this.adrift > this.lost_time {
+                fall("Lost in space! Back you go");
+                return;
+            }
+        }
+
+        let right = Vec2(this.up.y, -this.up.x);
+        let move = read_move();
+        if move != 0.0 { this.facing = sign(move); }
+        let jump = read_jump();
+
+        var along = this.vel.dot(right);
+        var rise = this.vel.dot(this.up);
+        if this.grounded {
+            along = approach(along, move * this.run_speed, 14.0, dt);
+            rise = 0.0;
+            if jump {
+                rise = this.jump_speed;
+                this.grounded = false;
+            }
+        } else if pulled {
+            along = approach(along, move * this.run_speed, 3.0, dt);
+        }
+        if pulled { this.vel = right * along + this.up * rise; }
+        pos = pos + this.vel * dt;
+
+        // Stand on whichever world was reached; a surface is solid from every side.
+        for planet in World.with_tag("planet") {
+            let c = Vec2(planet.transform.position.x, planet.transform.position.y);
+            let floor_at = planet.transform.scale.x * 0.5 + this.half_height;
+            let d = pos.distance(c);
+            if d < floor_at {
+                let normal = (pos - c).normalized;
+                pos = c + normal * floor_at;
+                let falling = this.vel.dot(normal);
+                if falling < 0.0 { this.vel = this.vel - normal * falling; }
+                if planet == this.home && !this.grounded && falling <= 0.5 {
+                    land(pos);
+                }
+            }
+        }
+        // Stay glued to the ground over a curved surface.
+        if this.grounded {
+            pos = centre + (pos - centre).normalized * (radius + this.half_height);
+        }
+        this.transform.position.x = pos.x;
+        this.transform.position.y = pos.y;
+        this.placed = pos;
+
+        touch_things(pos);
+        draw(dt, move);
+    }
+
+    fn read_move() -> number {
+        var move = Input.axis("A", "D") + Input.axis("ArrowLeft", "ArrowRight");
+        if Ui.is_held(this.left_button) { move -= 1.0; }
+        if Ui.is_held(this.right_button) { move += 1.0; }
+        return clamp(move, -1.0, 1.0);
+    }
+
+    fn read_jump() -> bool {
+        let held = Ui.is_held(this.jump_button);
+        let tapped = held && !this.jump_was_held;
+        this.jump_was_held = held;
+        return tapped || Input.just_pressed("Space") || Input.just_pressed("W")
+            || Input.just_pressed("ArrowUp");
+    }
+
+    fn land(pos: Vec2) {
+        this.grounded = true;
+        // A landing away from spikes is where Pip comes back to.
+        if World.within_radius("hazard", Vec3(pos.x, pos.y, 0.0), 1.6).length == 0 {
+            this.checkpoint = pos;
+        }
+    }
+
+    fn touch_things(pos: Vec2) {
+        let here = Vec3(pos.x, pos.y, 0.0);
+        for star in World.within_radius("star", here, 0.75) {
+            World.set_active(star, false);
+            Game.stars += 1.0;
+            Camera.impact(0.15);
+            let left = Game.total - Game.stars;
+            if left > 0.0 { say(left + " to go", 1.5); }
+            else { say("All stars! Get to the rocket", 3.0); }
+        }
+        if World.within_radius("hazard", here, 0.6).length > 0 {
+            fall("Ouch! Spikes");
+            return;
+        }
+        if this.grounded && this.pad_cool <= 0.0
+            && World.within_radius("pad", here, 0.75).length > 0 {
+            this.vel = this.vel + this.up * this.pad_speed;
+            this.grounded = false;
+            this.pad_cool = 0.5;
+            Camera.impact(0.25);
+        }
+        if World.within_radius("rocket", here, 1.3).length > 0 {
+            let left = Game.total - Game.stars;
+            if left > 0.0 {
+                say("The rocket needs " + left + " more", 0.5);
+            } else {
+                Game.won = 1.0;
+                World.set_active(this.look, false);
+                say("", 0.0);
+            }
+        }
+    }
+
+    fn fall(why: String) {
+        Game.falls += 1.0;
+        Camera.impact(0.6);
+        this.transform.position.x = this.checkpoint.x;
+        this.transform.position.y = this.checkpoint.y;
+        this.placed = this.checkpoint;
+        this.vel = Vec2(0.0, 0.0);
+        this.grounded = false;
+        this.adrift = 0.0;
+        this.frozen = 0.6;
+        say(why, 2.0);
+    }
+
+    fn say(text: String, seconds: number) {
+        this.message = text;
+        this.message_time = seconds;
+    }
+
+    fn draw(dt: number, move: number) {
+        // Feet point down at the planet; turn smoothly when the pull changes hands.
+        let target = atan2(this.up.y, this.up.x) - PI * 0.5;
+        this.angle += wrap_angle(target - this.angle) * min(1.0, 12.0 * dt);
+        this.transform.rotation_z = this.angle;
+        this.look.transform.scale.x = this.facing;
+        if this.grounded && move != 0.0 { this.stride += dt * 14.0; }
+        else { this.stride = 0.0; }
+        this.look.transform.position.y = abs(sin(this.stride)) * 0.08;
+    }
+}

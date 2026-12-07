@@ -1,0 +1,18 @@
+// What the whole game shares: the score, the clock and whether the rocket has left.
+state Game {
+    var stars: number = 0.0;
+    var total: number = 0.0;
+    var time: number = 0.0;
+    var falls: number = 0.0;
+    var won: number = 0.0;
+}
+
+// An angle brought into -PI..PI, so turning towards it takes the short way round.
+shared fn wrap_angle(a: number) -> number {
+    return a - TAU * floor((a + PI) / TAU);
+}
+
+// Eases `from` towards `to` at `rate` per second, the same at any frame rate.
+shared fn approach(from: number, to: number, rate: number, dt: number) -> number {
+    return lerp(from, to, 1.0 - exp(-rate * dt));
+}

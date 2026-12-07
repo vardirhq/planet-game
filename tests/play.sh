@@ -44,6 +44,11 @@ run "lost in space" level-1.scene \
 run "sun" level-5.scene \
     "wait:0.3 place:hero=2.216,0.391 wait:0.4 key:Space wait:0.2 key:Space wait:1.5 expect:falls=1 expect:won=0"
 
+# A rocket that lands on a world with no launcher comes back to its pad
+# rather than leaving Pip stranded there.
+run "dead end" level-2.scene \
+    "wait:0.3 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 key:Space wait:2.5 expect:falls=1 expect:launches=1 expect:won=0 shot"
+
 # An asteroid smashes a rocket that flies into it, and the rocket comes back.
 run "asteroid" level-8.scene \
     "wait:0.3 place:hero=2.250,0.000 wait:0.4 key:Space wait:0.2 key:Space wait:1.5 expect:falls=1 expect:launches=1 expect:won=0 shot"

@@ -4,6 +4,8 @@
 // so Pip can walk all the way round a world. Pip's feet turn to face it.
 //
 // Asteroids have no pull, but a rocket that touches one is smashed.
+// A rocket that lands on a world with no rocket left to launch would strand
+// Pip there, so it counts as a fall too and goes back to its pad.
 //
 // Flying: on a launcher, Space boards, A and D aim, Space launches. Some
 // launchers are adjustable: Q and E set how hard they throw. Every
@@ -355,6 +357,10 @@ script Hero {
             fail("Back where you started. Try another aim");
             return;
         }
+        if !Body.on(planet).home && !can_launch_from(planet) {
+            fail("Nowhere to launch from there. Try another aim");
+            return;
+        }
         let c = body_pos(planet, this.flight.t);
         let n = (this.flight.pos - c).normalized;
         let r = body_radius(planet);
@@ -480,6 +486,16 @@ fn smashed(f: Flight, rocks: List<Entity>) -> Entity {
         }
     }
     return null;
+}
+
+// Whether a world has a launcher with its rocket still on it. Landing on one
+// without would leave Pip nowhere to go, so the flight counts as a fall.
+fn can_launch_from(planet: Entity) -> bool {
+    for pad in World.with_tag("launcher") {
+        let l = Launcher.on(pad);
+        if l.planet == planet && !l.used { return true; }
+    }
+    return false;
 }
 
 // Whether a launcher's power can be set.

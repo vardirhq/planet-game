@@ -1,4 +1,4 @@
-"""The six levels, as data. tools/level.py turns each into a scene.
+"""The levels, as data. tools/level.py turns each into a scene.
 
 A level is planets (`bodies`), launchers on them, the planet Pip starts on
 and the home planet to reach. Every launcher carries one rocket.
@@ -7,6 +7,9 @@ and the home planet to reach. Every launcher carries one rocket.
 launches, each (launcher index, aim in frames of D held (A if negative),
 seconds after the level starts). Space stars are placed on the solution's own
 flight path, at the fractions given, so every star can be had.
+
+`belts` are rings of asteroids circling a point. They have no pull, but a
+rocket that touches one is smashed, so a belt is crossed through its gaps.
 """
 
 # A body: x, y, r, colour; "density" makes it heavier; "sun" burns;
@@ -22,6 +25,30 @@ SUN = ((1.0, 0.80, 0.25), (1.0, 0.55, 0.15))
 
 def body(x, y, r, look, **extra):
     return dict(x=x, y=y, r=r, fill=look[0], stroke=look[1], **extra)
+
+
+def belt(x, y, radius, speed, count, gaps, phase=0.0, size=0.5):
+    """`count` rock slots round (x, y), the slots in `gaps` left empty.
+
+    `speed` is in radians a second, positive anticlockwise.
+    """
+    return dict(x=x, y=y, radius=radius, speed=speed, count=count, gaps=gaps,
+                phase=phase, size=size)
+
+
+def rocks(level):
+    """Every asteroid in a level: its orbit and its size."""
+    out = []
+    for b in level.get("belts", []):
+        for k in range(b["count"]):
+            if k in b["gaps"]:
+                continue
+            # Sizes vary a little, the same way every time.
+            size = b["size"] * (0.85 + 0.3 * ((k * 0.618) % 1.0))
+            phase = b["phase"] + k * 6.283185307179586 / b["count"]
+            out.append(dict(orbit=(b["x"], b["y"], b["radius"], b["speed"], phase),
+                            size=round(size, 3)))
+    return out
 
 
 LEVELS = [
@@ -94,5 +121,43 @@ LEVELS = [
         walk_stars=[(0, 200)],
         solution=[(0, -6, 4.5)],
         space_stars=[(0, 0.35), (0, 0.65)],
+    ),
+    dict(
+        title="Rock Ring",
+        hint="Rocks circle home. Launch when a gap comes round",
+        bodies=[body(0, 0, 2.0, GREEN), body(12, 1, 1.8, HOME)],
+        belts=[belt(12, 1, 4.0, 0.6, 16, [0, 1, 8, 9], phase=1.2)],
+        start=(0, 90),
+        home=1,
+        launchers=[dict(body=0, deg=15, power=8.5, preview=1.2)],
+        walk_stars=[(0, 200)],
+        solution=[(0, 5, 7.0)],
+        space_stars=[(0, 0.3), (0, 0.62)],
+    ),
+    dict(
+        title="Two Rings",
+        hint="Both belts have gaps. Wait until they line up",
+        bodies=[body(0, 0, 1.8, GREEN), body(15, -1, 1.8, HOME)],
+        belts=[belt(0, 0, 4.2, -0.5, 16, [0, 1, 8, 9], phase=2.4),
+               belt(15, -1, 4.0, 0.6, 16, [0, 1, 8, 9], phase=1.047)],
+        start=(0, 90),
+        home=1,
+        launchers=[dict(body=0, deg=0, power=8.5, preview=1.0)],
+        walk_stars=[(0, 180)],
+        solution=[(0, -5, 11.6)],
+        space_stars=[(0, 0.4), (0, 0.7)],
+    ),
+    dict(
+        title="Gauntlet",
+        hint="Swing round the big world and through the rocks",
+        bodies=[body(0, 0, 1.8, GREEN), body(9, 1, 2.6, BLUE, density=2.5),
+                body(6, -7, 1.6, HOME)],
+        belts=[belt(6, -7, 3.4, 0.9, 14, [0, 7])],
+        start=(0, 90),
+        home=2,
+        launchers=[dict(body=0, deg=60, power=6.5, preview=1.0)],
+        walk_stars=[(0, 200)],
+        solution=[(0, 7, 4.8)],
+        space_stars=[(0, 0.3), (0, 0.6)],
     ),
 ]

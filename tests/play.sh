@@ -30,7 +30,7 @@ run() {
 
 # The level select opens, and a level button starts its level.
 run "title" title.scene \
-    "wait:0.5 shot expect:scene=title.scene click:level-1 wait:0.5 expect:scene=level-1.scene"
+    "wait:0.5 shot expect:scene=title.scene key:Digit7 wait:0.3 expect:scene=title.scene click:level-1 wait:0.5 expect:scene=level-1.scene"
 
 # Pip walks round a planet.
 run "walk" level-1.scene \
@@ -43,6 +43,10 @@ run "lost in space" level-1.scene \
 # The sun burns a rocket aimed straight at it.
 run "sun" level-5.scene \
     "wait:0.3 place:hero=2.216,0.391 wait:0.4 key:Space wait:0.2 key:Space wait:1.5 expect:falls=1 expect:won=0"
+
+# An asteroid smashes a rocket that flies into it, and the rocket comes back.
+run "asteroid" level-8.scene \
+    "wait:0.3 place:hero=2.250,0.000 wait:0.4 key:Space wait:0.2 key:Space wait:1.5 expect:falls=1 expect:launches=1 expect:won=0 shot"
 
 # Finishing a level leads on to the next.
 run "next level" level-1.scene \

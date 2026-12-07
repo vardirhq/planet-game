@@ -12,3 +12,9 @@ run "level 5: Sun Dance" level-5.scene \
     "wait:0.3 place:hero=-1.543,-1.839 wait:0.4 place:hero=2.216,0.391 wait:0.4 key:Space wait:0.2 hold:D wait:0.9333 release:D key:Space wait:2.20 expect:won=1 expect:stars=3 wait:1.5 shot"
 run "level 6: Moving Target" level-6.scene \
     "wait:0.3 place:hero=-2.443,-0.889 wait:0.4 place:hero=2.302,0.838 wait:0.4 key:Space wait:0.2 hold:A wait:0.1000 release:A wait:3.050 key:Space wait:2.17 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 7: Rock Ring" level-7.scene \
+    "wait:0.3 place:hero=-2.443,-0.889 wait:0.4 place:hero=2.367,0.634 wait:0.4 key:Space wait:0.2 hold:D wait:0.0833 release:D wait:5.567 key:Space wait:1.55 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 8: Two Rings" level-8.scene \
+    "wait:0.3 place:hero=-2.400,0.000 wait:0.4 place:hero=2.250,0.000 wait:0.4 key:Space wait:0.2 hold:A wait:0.0833 release:A wait:10.167 key:Space wait:1.98 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 9: Gauntlet" level-9.scene \
+    "wait:0.3 place:hero=-2.255,-0.821 wait:0.4 place:hero=1.125,1.949 wait:0.4 key:Space wait:0.2 hold:D wait:0.1167 release:D wait:3.333 key:Space wait:3.83 expect:won=1 expect:stars=3 wait:1.5 shot"

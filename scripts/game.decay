@@ -49,23 +49,46 @@ shared fn body_radius(planet: Entity) -> number {
     return planet.transform.scale.x * 0.5;
 }
 
+// Radians round a planet of a point that stood `deg` degrees round it when
+// the level began: a spinning planet carries its launchers, switches and Pip.
+shared fn surface_angle(planet: Entity, deg: number, t: number) -> number {
+    return deg * PI / 180.0 + Body.on(planet).spin * t;
+}
+
 shared fn body_mass(planet: Entity) -> number {
     let r = body_radius(planet);
     return r * r * Body.on(planet).density;
 }
 
 // A planet: how heavy it is for its size, whether it burns, and its orbit.
+// It may spin, be icy underfoot, or have a pull a switch turns on and off.
 script Body {
     @export let density: number = 1.0;
     @export let sun: bool = false;
     @export let home: bool = false;
+    // Radians a second, anticlockwise.
+    @export let spin: number = 0.0;
+    @export let ice: bool = false;
+    @export let starts_off: bool = false;
+    // The ring that shows a switchable pull, when it has one.
+    @export let field_name: String = "";
     @export let orbit_x: number = 0.0;
     @export let orbit_y: number = 0.0;
     @export let orbit_radius: number = 0.0;
     @export let orbit_speed: number = 0.0;
     @export let orbit_phase: number = 0.0;
+    // Whether its pull on rockets is switched off. It is still solid.
+    var off: bool = false;
+    var field: Entity = null;
+
+    fn start() {
+        this.off = this.starts_off;
+        if this.field_name != "" { this.field = World.find(this.field_name); }
+    }
 
     fn update(dt: number) {
+        if this.field != null { World.set_active(this.field, !this.off); }
+        if this.spin != 0.0 { this.transform.rotation_z = this.spin * Game.time; }
         if this.orbit_radius <= 0.0 { return; }
         // The same orbit body_pos works out for everyone else.
         let a = this.orbit_phase + this.orbit_speed * Game.time;

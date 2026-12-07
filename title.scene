@@ -5017,13 +5017,13 @@
    }
   },
   {
-   "id": "title-planet-air",
+   "id": "title-planet-air-1",
    "name": "Title Planet Air",
    "transform_3d": {
     "position": [
      0,
      0,
-     0.0
+     0
     ],
     "rotation": [
      0.0,
@@ -5059,13 +5059,295 @@
    "parent": "title-planet"
   },
   {
-   "id": "title-planet-spot-0",
-   "name": "Title Planet Spot",
+   "id": "title-planet-land-2",
+   "name": "Title Planet Land",
    "transform_3d": {
     "position": [
-     -0.2464,
-     0.0142,
-     0.0
+     -0.2216,
+     0.0128,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.663507,
+     -0.74817
+    ],
+    "scale": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.0641,
+      0.3284,
+      0.0877,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "points": [
+      [
+       0.1364,
+       0.0
+      ],
+      [
+       0.0914,
+       0.0767
+      ],
+      [
+       0.0192,
+       0.1087
+      ],
+      [
+       -0.0472,
+       0.0817
+      ],
+      [
+       -0.1485,
+       0.054
+      ],
+      [
+       -0.0895,
+       -0.0326
+      ],
+      [
+       -0.0763,
+       -0.1321
+      ],
+      [
+       0.0233,
+       -0.1321
+      ],
+      [
+       0.132,
+       -0.1108
+      ]
+     ]
+    }
+   },
+   "parent": "title-planet"
+  },
+  {
+   "id": "title-planet-land-3",
+   "name": "Title Planet Land",
+   "transform_3d": {
+    "position": [
+     0.0165,
+     -0.2362,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.416073,
+     0.909331
+    ],
+    "scale": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.0641,
+      0.3284,
+      0.0877,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "points": [
+      [
+       0.13,
+       0.0
+      ],
+      [
+       0.1046,
+       0.0878
+      ],
+      [
+       0.0196,
+       0.1111
+      ],
+      [
+       -0.0651,
+       0.1128
+      ],
+      [
+       -0.1099,
+       0.04
+      ],
+      [
+       -0.1246,
+       -0.0453
+      ],
+      [
+       -0.0423,
+       -0.0732
+      ],
+      [
+       0.0217,
+       -0.1229
+      ],
+      [
+       0.0961,
+       -0.0806
+      ]
+     ]
+    }
+   },
+   "parent": "title-planet"
+  },
+  {
+   "id": "title-planet-land-4",
+   "name": "Title Planet Land",
+   "transform_3d": {
+    "position": [
+     -0.0512,
+     0.1428,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.629921,
+     -0.776659
+    ],
+    "scale": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.0641,
+      0.3284,
+      0.0877,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "points": [
+      [
+       0.1467,
+       0.0
+      ],
+      [
+       0.099,
+       0.0831
+      ],
+      [
+       0.0249,
+       0.1413
+      ],
+      [
+       -0.0594,
+       0.1029
+      ],
+      [
+       -0.0968,
+       0.0352
+      ],
+      [
+       -0.0797,
+       -0.029
+      ],
+      [
+       -0.0549,
+       -0.0951
+      ],
+      [
+       0.0241,
+       -0.1368
+      ],
+      [
+       0.1262,
+       -0.1059
+      ]
+     ]
+    }
+   },
+   "parent": "title-planet"
+  },
+  {
+   "id": "title-planet-lake-5",
+   "name": "Title Planet Lake",
+   "transform_3d": {
+    "position": [
+     0.0855,
+     -0.1569,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.995929,
+     0.090147
+    ],
+    "scale": [
+     0.16,
+     0.11,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.1005,
+      0.3801,
+      0.89,
+      1.0
+     ],
+     "stroke": [
+      0.0331,
+      0.1329,
+      0.448,
+      1.0
+     ],
+     "stroke_width": 0.1,
+     "layer": 3
+    }
+   },
+   "parent": "title-planet"
+  },
+  {
+   "id": "title-planet-light-6",
+   "name": "Title Planet Light",
+   "transform_3d": {
+    "position": [
+     -0.1,
+     0.12,
+     0
     ],
     "rotation": [
      0.0,
@@ -5074,8 +5356,8 @@
      1.0
     ],
     "scale": [
-     0.1923,
-     0.1758,
+     0.62,
+     0.62,
      1.0
     ]
    },
@@ -5083,9 +5365,51 @@
     "sindri.shape": {
      "kind": "ellipse",
      "fill": [
-      0.0709,
-      0.3667,
-      0.0972,
+      1.0,
+      1.0,
+      1.0,
+      0.12
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "title-planet"
+  },
+  {
+   "id": "title-planet-trunk-7",
+   "name": "Title Planet Trunk",
+   "transform_3d": {
+    "position": [
+     0.5154,
+     -0.0048,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.710359,
+     0.703839
+    ],
+    "scale": [
+     0.0092,
+     0.0385,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      0.1706,
+      0.0732,
+      0.0331,
       1.0
      ],
      "stroke": [
@@ -5101,23 +5425,23 @@
    "parent": "title-planet"
   },
   {
-   "id": "title-planet-spot-1",
-   "name": "Title Planet Spot",
+   "id": "title-planet-leaves-8",
+   "name": "Title Planet Leaves",
    "transform_3d": {
     "position": [
-     -0.0857,
-     0.0772,
+     0.5481,
+     -0.0051,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.0,
-     1.0
+     -0.710359,
+     0.703839
     ],
     "scale": [
-     0.113,
-     0.1086,
+     0.0462,
+     0.0423,
      1.0
     ]
    },
@@ -5125,490 +5449,19 @@
     "sindri.shape": {
      "kind": "ellipse",
      "fill": [
-      0.0709,
-      0.3667,
-      0.0972,
+      0.0517,
+      0.2591,
+      0.0703,
       1.0
      ],
      "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 3
-    }
-   },
-   "parent": "title-planet"
-  },
-  {
-   "id": "title-planet-spot-2",
-   "name": "Title Planet Spot",
-   "transform_3d": {
-    "position": [
-     0.1636,
-     0.1499,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.1654,
-     0.1643,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.0709,
-      0.3667,
-      0.0972,
+      0.0225,
+      0.1011,
+      0.0298,
       1.0
      ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 3
-    }
-   },
-   "parent": "title-planet"
-  },
-  {
-   "id": "title-planet-spot-3",
-   "name": "Title Planet Spot",
-   "transform_3d": {
-    "position": [
-     0.019,
-     -0.2732,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.1164,
-     0.1048,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.0709,
-      0.3667,
-      0.0972,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 3
-    }
-   },
-   "parent": "title-planet"
-  },
-  {
-   "id": "title-planet-tuft-0",
-   "name": "Title Planet Tuft",
-   "transform_3d": {
-    "position": [
-     0.5038,
-     0.0073,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     -0.701956,
-     0.71222
-    ],
-    "scale": [
-     0.0138,
-     0.0154,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "polygon",
-     "fill": [
-      0.1706,
-      0.9441,
-      0.2379,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
-    }
-   },
-   "parent": "title-planet"
-  },
-  {
-   "id": "title-planet-tuft-1",
-   "name": "Title Planet Tuft",
-   "transform_3d": {
-    "position": [
-     0.4975,
-     0.0796,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     -0.64887,
-     0.760899
-    ],
-    "scale": [
-     0.0138,
-     0.0154,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "polygon",
-     "fill": [
-      0.1706,
-      0.9441,
-      0.2379,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
-    }
-   },
-   "parent": "title-planet"
-  },
-  {
-   "id": "title-planet-tuft-2",
-   "name": "Title Planet Tuft",
-   "transform_3d": {
-    "position": [
-     0.4654,
-     0.1931,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     -0.555318,
-     0.831638
-    ],
-    "scale": [
-     0.0138,
-     0.0154,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "polygon",
-     "fill": [
-      0.1706,
-      0.9441,
-      0.2379,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
-    }
-   },
-   "parent": "title-planet"
-  },
-  {
-   "id": "title-planet-tuft-3",
-   "name": "Title Planet Tuft",
-   "transform_3d": {
-    "position": [
-     0.4268,
-     0.2678,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     -0.483975,
-     0.875082
-    ],
-    "scale": [
-     0.0138,
-     0.0154,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "polygon",
-     "fill": [
-      0.1706,
-      0.9441,
-      0.2379,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
-    }
-   },
-   "parent": "title-planet"
-  },
-  {
-   "id": "title-planet-tuft-4",
-   "name": "Title Planet Tuft",
-   "transform_3d": {
-    "position": [
-     0.3542,
-     0.3583,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     -0.380059,
-     0.924962
-    ],
-    "scale": [
-     0.0138,
-     0.0154,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "polygon",
-     "fill": [
-      0.1706,
-      0.9441,
-      0.2379,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
-    }
-   },
-   "parent": "title-planet"
-  },
-  {
-   "id": "title-planet-tuft-5",
-   "name": "Title Planet Tuft",
-   "transform_3d": {
-    "position": [
-     0.3203,
-     0.3889,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     -0.337669,
-     0.941265
-    ],
-    "scale": [
-     0.0138,
-     0.0154,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "polygon",
-     "fill": [
-      0.1706,
-      0.9441,
-      0.2379,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
-    }
-   },
-   "parent": "title-planet"
-  },
-  {
-   "id": "title-planet-tuft-6",
-   "name": "Title Planet Tuft",
-   "transform_3d": {
-    "position": [
-     0.1982,
-     0.4632,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     -0.200745,
-     0.979644
-    ],
-    "scale": [
-     0.0138,
-     0.0154,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "polygon",
-     "fill": [
-      0.1706,
-      0.9441,
-      0.2379,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
-    }
-   },
-   "parent": "title-planet"
-  },
-  {
-   "id": "title-planet-tuft-7",
-   "name": "Title Planet Tuft",
-   "transform_3d": {
-    "position": [
-     0.1033,
-     0.4931,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     -0.103036,
-     0.994678
-    ],
-    "scale": [
-     0.0138,
-     0.0154,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "polygon",
-     "fill": [
-      0.1706,
-      0.9441,
-      0.2379,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
-    }
-   },
-   "parent": "title-planet"
-  },
-  {
-   "id": "title-planet-tuft-8",
-   "name": "Title Planet Tuft",
-   "transform_3d": {
-    "position": [
-     0.0197,
-     0.5035,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     -0.019519,
-     0.999809
-    ],
-    "scale": [
-     0.0138,
-     0.0154,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "polygon",
-     "fill": [
-      0.1706,
-      0.9441,
-      0.2379,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
+     "stroke_width": 0.08,
+     "layer": 4
     }
    },
    "parent": "title-planet"
@@ -5618,19 +5471,19 @@
    "name": "Title Planet Tuft",
    "transform_3d": {
     "position": [
-     -0.0883,
-     0.496,
+     0.4838,
+     0.1614,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.088001,
-     0.99612
+     -0.584624,
+     0.811304
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0185,
+     0.02,
      1.0
     ]
    },
@@ -5661,19 +5514,19 @@
    "name": "Title Planet Tuft",
    "transform_3d": {
     "position": [
-     -0.2188,
-     0.4538,
+     0.4567,
+     0.2271,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.222773,
-     0.97487
+     -0.526655,
+     0.850079
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0185,
+     0.02,
      1.0
     ]
    },
@@ -5700,33 +5553,33 @@
    "parent": "title-planet"
   },
   {
-   "id": "title-planet-tuft-11",
-   "name": "Title Planet Tuft",
+   "id": "title-planet-trunk-11",
+   "name": "Title Planet Trunk",
    "transform_3d": {
     "position": [
-     -0.2951,
-     0.4084,
+     0.3651,
+     0.3638,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.307786,
-     0.951455
+     -0.38347,
+     0.923553
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0092,
+     0.0385,
      1.0
     ]
    },
    "components": {
     "sindri.shape": {
-     "kind": "polygon",
+     "kind": "rect",
      "fill": [
       0.1706,
-      0.9441,
-      0.2379,
+      0.0732,
+      0.0331,
       1.0
      ],
      "stroke": [
@@ -5736,51 +5589,49 @@
       0
      ],
      "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
+     "layer": 3
     }
    },
    "parent": "title-planet"
   },
   {
-   "id": "title-planet-tuft-12",
-   "name": "Title Planet Tuft",
+   "id": "title-planet-leaves-12",
+   "name": "Title Planet Leaves",
    "transform_3d": {
     "position": [
-     -0.3557,
-     0.3568,
+     0.3882,
+     0.3869,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.381972,
-     0.924174
+     -0.38347,
+     0.923553
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0462,
+     0.0423,
      1.0
     ]
    },
    "components": {
     "sindri.shape": {
-     "kind": "polygon",
+     "kind": "ellipse",
      "fill": [
-      0.1706,
-      0.9441,
-      0.2379,
+      0.0517,
+      0.2591,
+      0.0703,
       1.0
      ],
      "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
+      0.0225,
+      0.1011,
+      0.0298,
+      1.0
      ],
-     "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
+     "stroke_width": 0.08,
+     "layer": 4
     }
    },
    "parent": "title-planet"
@@ -5790,19 +5641,19 @@
    "name": "Title Planet Tuft",
    "transform_3d": {
     "position": [
-     -0.427,
-     0.2674,
+     0.2387,
+     0.4507,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.484368,
-     0.874864
+     -0.241164,
+     0.970484
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0185,
+     0.02,
      1.0
     ]
    },
@@ -5833,19 +5684,19 @@
    "name": "Title Planet Tuft",
    "transform_3d": {
     "position": [
-     -0.4606,
-     0.2042,
+     0.2029,
+     0.4679,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.545348,
-     0.83821
+     -0.203181,
+     0.979141
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0185,
+     0.02,
      1.0
     ]
    },
@@ -5872,33 +5723,33 @@
    "parent": "title-planet"
   },
   {
-   "id": "title-planet-tuft-15",
-   "name": "Title Planet Tuft",
+   "id": "title-planet-trunk-15",
+   "name": "Title Planet Trunk",
    "transform_3d": {
     "position": [
-     -0.4875,
-     0.1274,
+     0.1024,
+     0.5051,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.611231,
-     0.791452
+     -0.099811,
+     0.995006
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0092,
+     0.0385,
      1.0
     ]
    },
    "components": {
     "sindri.shape": {
-     "kind": "polygon",
+     "kind": "rect",
      "fill": [
       0.1706,
-      0.9441,
-      0.2379,
+      0.0732,
+      0.0331,
       1.0
      ],
      "stroke": [
@@ -5908,51 +5759,49 @@
       0
      ],
      "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
+     "layer": 3
     }
    },
    "parent": "title-planet"
   },
   {
-   "id": "title-planet-tuft-16",
-   "name": "Title Planet Tuft",
+   "id": "title-planet-leaves-16",
+   "name": "Title Planet Leaves",
    "transform_3d": {
     "position": [
-     -0.5014,
-     0.0499,
+     0.1089,
+     0.5372,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.67117,
-     0.741304
+     -0.099811,
+     0.995006
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0462,
+     0.0423,
      1.0
     ]
    },
    "components": {
     "sindri.shape": {
-     "kind": "polygon",
+     "kind": "ellipse",
      "fill": [
-      0.1706,
-      0.9441,
-      0.2379,
+      0.0517,
+      0.2591,
+      0.0703,
       1.0
      ],
      "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
+      0.0225,
+      0.1011,
+      0.0298,
+      1.0
      ],
-     "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
+     "stroke_width": 0.08,
+     "layer": 4
     }
    },
    "parent": "title-planet"
@@ -5962,19 +5811,19 @@
    "name": "Title Planet Tuft",
    "transform_3d": {
     "position": [
-     -0.498,
-     -0.0762,
+     -0.076,
+     0.5043,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.758713,
-     0.651425
+     0.07475,
+     0.997202
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0185,
+     0.02,
      1.0
     ]
    },
@@ -6005,19 +5854,19 @@
    "name": "Title Planet Tuft",
    "transform_3d": {
     "position": [
-     -0.4616,
-     -0.2019,
+     -0.1844,
+     0.4755,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.836883,
-     0.547382
+     0.183908,
+     0.982944
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0185,
+     0.02,
      1.0
     ]
    },
@@ -6044,33 +5893,33 @@
    "parent": "title-planet"
   },
   {
-   "id": "title-planet-tuft-19",
-   "name": "Title Planet Tuft",
+   "id": "title-planet-trunk-19",
+   "name": "Title Planet Trunk",
    "transform_3d": {
     "position": [
-     -0.3964,
-     -0.3111,
+     -0.2783,
+     0.4338,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.899266,
-     0.437402
+     0.281356,
+     0.959603
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0092,
+     0.0385,
      1.0
     ]
    },
    "components": {
     "sindri.shape": {
-     "kind": "polygon",
+     "kind": "rect",
      "fill": [
       0.1706,
-      0.9441,
-      0.2379,
+      0.0732,
+      0.0331,
       1.0
      ],
      "stroke": [
@@ -6080,51 +5929,49 @@
       0
      ],
      "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
+     "layer": 3
     }
    },
    "parent": "title-planet"
   },
   {
-   "id": "title-planet-tuft-20",
-   "name": "Title Planet Tuft",
+   "id": "title-planet-leaves-20",
+   "name": "Title Planet Leaves",
    "transform_3d": {
     "position": [
-     -0.332,
-     -0.379,
+     -0.296,
+     0.4613,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.935982,
-     0.352047
+     0.281356,
+     0.959603
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0462,
+     0.0423,
      1.0
     ]
    },
    "components": {
     "sindri.shape": {
-     "kind": "polygon",
+     "kind": "ellipse",
      "fill": [
-      0.1706,
-      0.9441,
-      0.2379,
+      0.0517,
+      0.2591,
+      0.0703,
       1.0
      ],
      "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
+      0.0225,
+      0.1011,
+      0.0298,
+      1.0
      ],
-     "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
+     "stroke_width": 0.08,
+     "layer": 4
     }
    },
    "parent": "title-planet"
@@ -6134,19 +5981,19 @@
    "name": "Title Planet Tuft",
    "transform_3d": {
     "position": [
-     -0.279,
-     -0.4195,
+     -0.3388,
+     0.3812,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.957258,
-     0.289236
+     0.355388,
+     0.934719
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0185,
+     0.02,
      1.0
     ]
    },
@@ -6177,19 +6024,19 @@
    "name": "Title Planet Tuft",
    "transform_3d": {
     "position": [
-     -0.1466,
-     -0.482,
+     -0.4451,
+     0.2489,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.98912,
-     0.147112
+     0.50591,
+     0.862586
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0185,
+     0.02,
      1.0
     ]
    },
@@ -6216,33 +6063,33 @@
    "parent": "title-planet"
   },
   {
-   "id": "title-planet-tuft-23",
-   "name": "Title Planet Tuft",
+   "id": "title-planet-trunk-23",
+   "name": "Title Planet Trunk",
    "transform_3d": {
     "position": [
-     -0.1021,
-     -0.4934,
+     -0.4981,
+     0.1322,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.994801,
-     0.10184
+     0.609692,
+     0.792638
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0092,
+     0.0385,
      1.0
     ]
    },
    "components": {
     "sindri.shape": {
-     "kind": "polygon",
+     "kind": "rect",
      "fill": [
       0.1706,
-      0.9441,
-      0.2379,
+      0.0732,
+      0.0331,
       1.0
      ],
      "stroke": [
@@ -6252,51 +6099,49 @@
       0
      ],
      "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
+     "layer": 3
     }
    },
    "parent": "title-planet"
   },
   {
-   "id": "title-planet-tuft-24",
-   "name": "Title Planet Tuft",
+   "id": "title-planet-leaves-24",
+   "name": "Title Planet Leaves",
    "transform_3d": {
     "position": [
-     0.0337,
-     -0.5027,
+     -0.5297,
+     0.1406,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.99944,
-     -0.033453
+     0.609692,
+     0.792638
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0462,
+     0.0423,
      1.0
     ]
    },
    "components": {
     "sindri.shape": {
-     "kind": "polygon",
+     "kind": "ellipse",
      "fill": [
-      0.1706,
-      0.9441,
-      0.2379,
+      0.0517,
+      0.2591,
+      0.0703,
       1.0
      ],
      "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
+      0.0225,
+      0.1011,
+      0.0298,
+      1.0
      ],
-     "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
+     "stroke_width": 0.08,
+     "layer": 4
     }
    },
    "parent": "title-planet"
@@ -6306,19 +6151,19 @@
    "name": "Title Planet Tuft",
    "transform_3d": {
     "position": [
-     0.0893,
-     -0.4959,
+     -0.5099,
+     0.0116,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.996036,
-     -0.088954
+     0.699022,
+     0.715101
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0185,
+     0.02,
      1.0
     ]
    },
@@ -6349,19 +6194,19 @@
    "name": "Title Planet Tuft",
    "transform_3d": {
     "position": [
-     0.2153,
-     -0.4555,
+     -0.4828,
+     -0.1645,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.97572,
-     -0.219023
+     0.81317,
+     0.582026
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0185,
+     0.02,
      1.0
     ]
    },
@@ -6388,33 +6233,33 @@
    "parent": "title-planet"
   },
   {
-   "id": "title-planet-tuft-27",
-   "name": "Title Planet Tuft",
+   "id": "title-planet-trunk-27",
+   "name": "Title Planet Trunk",
    "transform_3d": {
     "position": [
-     0.3194,
-     -0.3897,
+     -0.4514,
+     -0.2487,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.941655,
-     -0.336581
+     0.860979,
+     0.508641
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0092,
+     0.0385,
      1.0
     ]
    },
    "components": {
     "sindri.shape": {
-     "kind": "polygon",
+     "kind": "rect",
      "fill": [
       0.1706,
-      0.9441,
-      0.2379,
+      0.0732,
+      0.0331,
       1.0
      ],
      "stroke": [
@@ -6424,51 +6269,49 @@
       0
      ],
      "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
+     "layer": 3
     }
    },
    "parent": "title-planet"
   },
   {
-   "id": "title-planet-tuft-28",
-   "name": "Title Planet Tuft",
+   "id": "title-planet-leaves-28",
+   "name": "Title Planet Leaves",
    "transform_3d": {
     "position": [
-     0.3421,
-     -0.3699,
+     -0.48,
+     -0.2645,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.931153,
-     -0.364628
+     0.860979,
+     0.508641
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0462,
+     0.0423,
      1.0
     ]
    },
    "components": {
     "sindri.shape": {
-     "kind": "polygon",
+     "kind": "ellipse",
      "fill": [
-      0.1706,
-      0.9441,
-      0.2379,
+      0.0517,
+      0.2591,
+      0.0703,
       1.0
      ],
      "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
+      0.0225,
+      0.1011,
+      0.0298,
+      1.0
      ],
-     "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
+     "stroke_width": 0.08,
+     "layer": 4
     }
    },
    "parent": "title-planet"
@@ -6478,19 +6321,19 @@
    "name": "Title Planet Tuft",
    "transform_3d": {
     "position": [
-     0.3996,
-     -0.3069,
+     -0.3622,
+     -0.3591,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.896981,
-     -0.44207
+     0.923055,
+     0.384667
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0185,
+     0.02,
      1.0
     ]
    },
@@ -6521,19 +6364,19 @@
    "name": "Title Planet Tuft",
    "transform_3d": {
     "position": [
-     0.47,
-     -0.1816,
+     -0.2484,
+     -0.4454,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.824741,
-     -0.56551
+     0.967833,
+     0.251594
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0185,
+     0.02,
      1.0
     ]
    },
@@ -6560,23 +6403,107 @@
    "parent": "title-planet"
   },
   {
-   "id": "title-planet-tuft-31",
-   "name": "Title Planet Tuft",
+   "id": "title-planet-trunk-31",
+   "name": "Title Planet Trunk",
    "transform_3d": {
     "position": [
-     0.4948,
-     -0.0952,
+     -0.1537,
+     -0.4919,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.771043,
-     -0.636783
+     0.988562,
+     0.150815
     ],
     "scale": [
-     0.0138,
-     0.0154,
+     0.0092,
+     0.0385,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      0.1706,
+      0.0732,
+      0.0331,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "title-planet"
+  },
+  {
+   "id": "title-planet-leaves-32",
+   "name": "Title Planet Leaves",
+   "transform_3d": {
+    "position": [
+     -0.1634,
+     -0.5231,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.988562,
+     0.150815
+    ],
+    "scale": [
+     0.0462,
+     0.0423,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.0517,
+      0.2591,
+      0.0703,
+      1.0
+     ],
+     "stroke": [
+      0.0225,
+      0.1011,
+      0.0298,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 4
+    }
+   },
+   "parent": "title-planet"
+  },
+  {
+   "id": "title-planet-tuft-33",
+   "name": "Title Planet Tuft",
+   "transform_3d": {
+    "position": [
+     -0.0624,
+     -0.5062,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.998122,
+     0.061253
+    ],
+    "scale": [
+     0.0185,
+     0.02,
      1.0
     ]
    },
@@ -6598,6 +6525,598 @@
      "stroke_width": 0.0,
      "layer": 3,
      "count": 3.0
+    }
+   },
+   "parent": "title-planet"
+  },
+  {
+   "id": "title-planet-tuft-34",
+   "name": "Title Planet Tuft",
+   "transform_3d": {
+    "position": [
+     0.0912,
+     -0.5018,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.995961,
+     -0.089786
+    ],
+    "scale": [
+     0.0185,
+     0.02,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.1706,
+      0.9441,
+      0.2379,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "count": 3.0
+    }
+   },
+   "parent": "title-planet"
+  },
+  {
+   "id": "title-planet-trunk-35",
+   "name": "Title Planet Trunk",
+   "transform_3d": {
+    "position": [
+     0.1989,
+     -0.4755,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.980445,
+     -0.196795
+    ],
+    "scale": [
+     0.0092,
+     0.0385,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      0.1706,
+      0.0732,
+      0.0331,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "title-planet"
+  },
+  {
+   "id": "title-planet-leaves-36",
+   "name": "Title Planet Leaves",
+   "transform_3d": {
+    "position": [
+     0.2115,
+     -0.5056,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.980445,
+     -0.196795
+    ],
+    "scale": [
+     0.0462,
+     0.0423,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.0517,
+      0.2591,
+      0.0703,
+      1.0
+     ],
+     "stroke": [
+      0.0225,
+      0.1011,
+      0.0298,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 4
+    }
+   },
+   "parent": "title-planet"
+  },
+  {
+   "id": "title-planet-tuft-37",
+   "name": "Title Planet Tuft",
+   "transform_3d": {
+    "position": [
+     0.3045,
+     -0.4091,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.949259,
+     -0.314496
+    ],
+    "scale": [
+     0.0185,
+     0.02,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.1706,
+      0.9441,
+      0.2379,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "count": 3.0
+    }
+   },
+   "parent": "title-planet"
+  },
+  {
+   "id": "title-planet-tuft-38",
+   "name": "Title Planet Tuft",
+   "transform_3d": {
+    "position": [
+     0.3921,
+     -0.3262,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.905403,
+     -0.424553
+    ],
+    "scale": [
+     0.0185,
+     0.02,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.1706,
+      0.9441,
+      0.2379,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "count": 3.0
+    }
+   },
+   "parent": "title-planet"
+  },
+  {
+   "id": "title-planet-trunk-39",
+   "name": "Title Planet Trunk",
+   "transform_3d": {
+    "position": [
+     0.4509,
+     -0.2496,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.861501,
+     -0.507755
+    ],
+    "scale": [
+     0.0092,
+     0.0385,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      0.1706,
+      0.0732,
+      0.0331,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "title-planet"
+  },
+  {
+   "id": "title-planet-leaves-40",
+   "name": "Title Planet Leaves",
+   "transform_3d": {
+    "position": [
+     0.4795,
+     -0.2655,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.861501,
+     -0.507755
+    ],
+    "scale": [
+     0.0462,
+     0.0423,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.0517,
+      0.2591,
+      0.0703,
+      1.0
+     ],
+     "stroke": [
+      0.0225,
+      0.1011,
+      0.0298,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 4
+    }
+   },
+   "parent": "title-planet"
+  },
+  {
+   "id": "title-planet-tuft-41",
+   "name": "Title Planet Tuft",
+   "transform_3d": {
+    "position": [
+     0.4987,
+     -0.1066,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.777523,
+     -0.628855
+    ],
+    "scale": [
+     0.0185,
+     0.02,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.1706,
+      0.9441,
+      0.2379,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "count": 3.0
+    }
+   },
+   "parent": "title-planet"
+  },
+  {
+   "id": "title-planet-cloud-42",
+   "name": "Title Planet Cloud",
+   "transform_3d": {
+    "position": [
+     -0.2509,
+     -0.2019,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.075,
+     0.06,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.35
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 4
+    }
+   },
+   "parent": "title-planet"
+  },
+  {
+   "id": "title-planet-cloud-43",
+   "name": "Title Planet Cloud",
+   "transform_3d": {
+    "position": [
+     -0.1809,
+     -0.1869,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1,
+     0.08,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.35
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 4
+    }
+   },
+   "parent": "title-planet"
+  },
+  {
+   "id": "title-planet-cloud-44",
+   "name": "Title Planet Cloud",
+   "transform_3d": {
+    "position": [
+     -0.1109,
+     -0.2019,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.075,
+     0.06,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.35
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 4
+    }
+   },
+   "parent": "title-planet"
+  },
+  {
+   "id": "title-planet-cloud-45",
+   "name": "Title Planet Cloud",
+   "transform_3d": {
+    "position": [
+     -0.0178,
+     -0.2522,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.075,
+     0.06,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.35
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 4
+    }
+   },
+   "parent": "title-planet"
+  },
+  {
+   "id": "title-planet-cloud-46",
+   "name": "Title Planet Cloud",
+   "transform_3d": {
+    "position": [
+     0.0522,
+     -0.2372,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1,
+     0.08,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.35
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 4
+    }
+   },
+   "parent": "title-planet"
+  },
+  {
+   "id": "title-planet-cloud-47",
+   "name": "Title Planet Cloud",
+   "transform_3d": {
+    "position": [
+     0.1222,
+     -0.2522,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.075,
+     0.06,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.35
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 4
     }
    },
    "parent": "title-planet"
@@ -6644,13 +7163,13 @@
    }
   },
   {
-   "id": "title-moon-air",
+   "id": "title-moon-air-1",
    "name": "Title Moon Air",
    "transform_3d": {
     "position": [
      0,
      0,
-     0.0
+     0
     ],
     "rotation": [
      0.0,
@@ -6686,33 +7205,357 @@
    "parent": "title-moon"
   },
   {
-   "id": "title-moon-spot-0",
-   "name": "Title Moon Spot",
+   "id": "title-moon-land-2",
+   "name": "Title Moon Land",
    "transform_3d": {
     "position": [
+     0.0238,
+     -0.2154,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.945614,
+     -0.325291
+    ],
+    "scale": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.5086,
+      0.0641,
+      0.0877,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "points": [
+      [
+       0.1163,
+       0.0
+      ],
+      [
+       0.0832,
+       0.0698
+      ],
+      [
+       0.0259,
+       0.1467
+      ],
+      [
+       -0.082,
+       0.1421
+      ],
+      [
+       -0.1259,
+       0.0458
+      ],
+      [
+       -0.0924,
+       -0.0336
+      ],
+      [
+       -0.0802,
+       -0.1388
+      ],
+      [
+       0.0223,
+       -0.1266
+      ],
+      [
+       0.0973,
+       -0.0816
+      ]
+     ]
+    }
+   },
+   "parent": "title-moon"
+  },
+  {
+   "id": "title-moon-land-3",
+   "name": "Title Moon Land",
+   "transform_3d": {
+    "position": [
+     0.1645,
+     0.0482,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.718678,
+     -0.695343
+    ],
+    "scale": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.5086,
+      0.0641,
+      0.0877,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "points": [
+      [
+       0.123,
+       0.0
+      ],
+      [
+       0.0895,
+       0.0751
+      ],
+      [
+       0.0251,
+       0.1421
+      ],
+      [
+       -0.0431,
+       0.0747
+      ],
+      [
+       -0.1228,
+       0.0447
+      ],
+      [
+       -0.1603,
+       -0.0583
+      ],
+      [
+       -0.0737,
+       -0.1276
+      ],
+      [
+       0.021,
+       -0.1192
+      ],
+      [
+       0.1128,
+       -0.0946
+      ]
+     ]
+    }
+   },
+   "parent": "title-moon"
+  },
+  {
+   "id": "title-moon-land-4",
+   "name": "Title Moon Land",
+   "transform_3d": {
+    "position": [
+     -0.0867,
+     -0.0672,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.607203,
+     0.794547
+    ],
+    "scale": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.5086,
+      0.0641,
+      0.0877,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "points": [
+      [
+       0.1651,
+       0.0
+      ],
+      [
+       0.0835,
+       0.0701
+      ],
+      [
+       0.0159,
+       0.0899
+      ],
+      [
+       -0.08,
+       0.1386
+      ],
+      [
+       -0.1241,
+       0.0452
+      ],
+      [
+       -0.1109,
+       -0.0404
+      ],
+      [
+       -0.0655,
+       -0.1135
+      ],
+      [
+       0.0263,
+       -0.1492
+      ],
+      [
+       0.0765,
+       -0.0642
+      ]
+     ]
+    }
+   },
+   "parent": "title-moon"
+  },
+  {
+   "id": "title-moon-lake-5",
+   "name": "Title Moon Lake",
+   "transform_3d": {
+    "position": [
+     -0.1208,
+     -0.1732,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.939957,
+     0.341292
+    ],
+    "scale": [
+     0.16,
+     0.11,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.1005,
+      0.3801,
+      0.89,
+      1.0
+     ],
+     "stroke": [
+      0.0331,
+      0.1329,
+      0.448,
+      1.0
+     ],
+     "stroke_width": 0.1,
+     "layer": 3
+    }
+   },
+   "parent": "title-moon"
+  },
+  {
+   "id": "title-moon-light-6",
+   "name": "Title Moon Light",
+   "transform_3d": {
+    "position": [
+     -0.1,
+     0.12,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.62,
+     0.62,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.12
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "title-moon"
+  },
+  {
+   "id": "title-moon-trunk-7",
+   "name": "Title Moon Trunk",
+   "transform_3d": {
+    "position": [
+     0.5824,
      -0.0322,
-     0.0393,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.0,
-     1.0
+     -0.726371,
+     0.687303
     ],
     "scale": [
-     0.1467,
-     0.1299,
+     0.05,
+     0.2083,
      1.0
     ]
    },
    "components": {
     "sindri.shape": {
-     "kind": "ellipse",
+     "kind": "rect",
      "fill": [
-      0.5688,
-      0.0709,
-      0.0972,
+      0.1706,
+      0.0732,
+      0.0331,
       1.0
      ],
      "stroke": [
@@ -6728,23 +7571,23 @@
    "parent": "title-moon"
   },
   {
-   "id": "title-moon-spot-1",
-   "name": "Title Moon Spot",
+   "id": "title-moon-leaves-8",
+   "name": "Title Moon Leaves",
    "transform_3d": {
     "position": [
-     -0.2054,
-     0.1391,
+     0.7593,
+     -0.042,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.0,
-     1.0
+     -0.726371,
+     0.687303
     ],
     "scale": [
-     0.1701,
-     0.1611,
+     0.25,
+     0.2292,
      1.0
     ]
    },
@@ -6752,9 +7595,137 @@
     "sindri.shape": {
      "kind": "ellipse",
      "fill": [
-      0.5688,
-      0.0709,
-      0.0972,
+      0.3998,
+      0.0517,
+      0.0703,
+      1.0
+     ],
+     "stroke": [
+      0.153,
+      0.0225,
+      0.0298,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 4
+    }
+   },
+   "parent": "title-moon"
+  },
+  {
+   "id": "title-moon-tuft-9",
+   "name": "Title Moon Tuft",
+   "transform_3d": {
+    "position": [
+     0.2644,
+     0.487,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.246085,
+     0.969248
+    ],
+    "scale": [
+     0.1,
+     0.1083,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      1.0,
+      0.1706,
+      0.2379,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "count": 3.0
+    }
+   },
+   "parent": "title-moon"
+  },
+  {
+   "id": "title-moon-tuft-10",
+   "name": "Title Moon Tuft",
+   "transform_3d": {
+    "position": [
+     -0.2457,
+     0.4967,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.22764,
+     0.973745
+    ],
+    "scale": [
+     0.1,
+     0.1083,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      1.0,
+      0.1706,
+      0.2379,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "count": 3.0
+    }
+   },
+   "parent": "title-moon"
+  },
+  {
+   "id": "title-moon-trunk-11",
+   "name": "Title Moon Trunk",
+   "transform_3d": {
+    "position": [
+     -0.5833,
+     -0.0085,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.712268,
+     0.701908
+    ],
+    "scale": [
+     0.05,
+     0.2083,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      0.1706,
+      0.0732,
+      0.0331,
       1.0
      ],
      "stroke": [
@@ -6770,23 +7741,23 @@
    "parent": "title-moon"
   },
   {
-   "id": "title-moon-spot-2",
-   "name": "Title Moon Spot",
+   "id": "title-moon-leaves-12",
+   "name": "Title Moon Leaves",
    "transform_3d": {
     "position": [
-     0.178,
-     -0.133,
+     -0.7603,
+     -0.0111,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.0,
-     1.0
+     0.712268,
+     0.701908
     ],
     "scale": [
-     0.1591,
-     0.151,
+     0.25,
+     0.2292,
      1.0
     ]
    },
@@ -6794,9 +7765,51 @@
     "sindri.shape": {
      "kind": "ellipse",
      "fill": [
-      0.5688,
-      0.0709,
-      0.0972,
+      0.3998,
+      0.0517,
+      0.0703,
+      1.0
+     ],
+     "stroke": [
+      0.153,
+      0.0225,
+      0.0298,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 4
+    }
+   },
+   "parent": "title-moon"
+  },
+  {
+   "id": "title-moon-tuft-13",
+   "name": "Title Moon Tuft",
+   "transform_3d": {
+    "position": [
+     -0.3139,
+     -0.4567,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.955006,
+     0.296586
+    ],
+    "scale": [
+     0.1,
+     0.1083,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      1.0,
+      0.1706,
+      0.2379,
       1.0
      ],
      "stroke": [
@@ -6806,19 +7819,63 @@
       0
      ],
      "stroke_width": 0.0,
-     "layer": 3
+     "layer": 3,
+     "count": 3.0
     }
    },
    "parent": "title-moon"
   },
   {
-   "id": "title-moon-spot-3",
-   "name": "Title Moon Spot",
+   "id": "title-moon-tuft-14",
+   "name": "Title Moon Tuft",
    "transform_3d": {
     "position": [
-     -0.1266,
-     -0.1538,
+     0.3098,
+     -0.4595,
      0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.956344,
+     -0.292243
+    ],
+    "scale": [
+     0.1,
+     0.1083,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      1.0,
+      0.1706,
+      0.2379,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "count": 3.0
+    }
+   },
+   "parent": "title-moon"
+  },
+  {
+   "id": "title-moon-cloud-15",
+   "name": "Title Moon Cloud",
+   "transform_3d": {
+    "position": [
+     0.0376,
+     -0.1194,
+     0
     ],
     "rotation": [
      0.0,
@@ -6827,8 +7884,8 @@
      1.0
     ],
     "scale": [
-     0.1756,
-     0.1547,
+     0.075,
+     0.06,
      1.0
     ]
    },
@@ -6836,10 +7893,10 @@
     "sindri.shape": {
      "kind": "ellipse",
      "fill": [
-      0.5688,
-      0.0709,
-      0.0972,
-      1.0
+      1.0,
+      1.0,
+      1.0,
+      0.35
      ],
      "stroke": [
       0.0,
@@ -6848,40 +7905,40 @@
       0
      ],
      "stroke_width": 0.0,
-     "layer": 3
+     "layer": 4
     }
    },
    "parent": "title-moon"
   },
   {
-   "id": "title-moon-tuft-0",
-   "name": "Title Moon Tuft",
+   "id": "title-moon-cloud-16",
+   "name": "Title Moon Cloud",
    "transform_3d": {
     "position": [
-     0.5207,
-     0.0135,
-     0.0
+     0.1076,
+     -0.1044,
+     0
     ],
     "rotation": [
      0.0,
      0.0,
-     -0.697908,
-     0.716188
+     0.0,
+     1.0
     ],
     "scale": [
-     0.075,
-     0.0833,
+     0.1,
+     0.08,
      1.0
     ]
    },
    "components": {
     "sindri.shape": {
-     "kind": "polygon",
+     "kind": "ellipse",
      "fill": [
       1.0,
-      0.1706,
-      0.2379,
-      1.0
+      1.0,
+      1.0,
+      0.35
      ],
      "stroke": [
       0.0,
@@ -6890,41 +7947,40 @@
       0
      ],
      "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
+     "layer": 4
     }
    },
    "parent": "title-moon"
   },
   {
-   "id": "title-moon-tuft-1",
-   "name": "Title Moon Tuft",
+   "id": "title-moon-cloud-17",
+   "name": "Title Moon Cloud",
    "transform_3d": {
     "position": [
-     0.2483,
-     0.4579,
-     0.0
+     0.1776,
+     -0.1194,
+     0
     ],
     "rotation": [
      0.0,
      0.0,
-     -0.245879,
-     0.969301
+     0.0,
+     1.0
     ],
     "scale": [
      0.075,
-     0.0833,
+     0.06,
      1.0
     ]
    },
    "components": {
     "sindri.shape": {
-     "kind": "polygon",
+     "kind": "ellipse",
      "fill": [
       1.0,
-      0.1706,
-      0.2379,
-      1.0
+      1.0,
+      1.0,
+      0.35
      ],
      "stroke": [
       0.0,
@@ -6933,41 +7989,40 @@
       0
      ],
      "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
+     "layer": 4
     }
    },
    "parent": "title-moon"
   },
   {
-   "id": "title-moon-tuft-2",
-   "name": "Title Moon Tuft",
+   "id": "title-moon-cloud-18",
+   "name": "Title Moon Cloud",
    "transform_3d": {
     "position": [
-     -0.2988,
-     0.4266,
-     0.0
+     -0.0224,
+     0.2707,
+     0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.300781,
-     0.953693
+     0.0,
+     1.0
     ],
     "scale": [
      0.075,
-     0.0833,
+     0.06,
      1.0
     ]
    },
    "components": {
     "sindri.shape": {
-     "kind": "polygon",
+     "kind": "ellipse",
      "fill": [
       1.0,
-      0.1706,
-      0.2379,
-      1.0
+      1.0,
+      1.0,
+      0.35
      ],
      "stroke": [
       0.0,
@@ -6976,41 +8031,40 @@
       0
      ],
      "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
+     "layer": 4
     }
    },
    "parent": "title-moon"
   },
   {
-   "id": "title-moon-tuft-3",
-   "name": "Title Moon Tuft",
+   "id": "title-moon-cloud-19",
+   "name": "Title Moon Cloud",
    "transform_3d": {
     "position": [
-     -0.52,
-     -0.0294,
-     0.0
+     0.0476,
+     0.2857,
+     0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.726796,
-     0.686853
+     0.0,
+     1.0
     ],
     "scale": [
-     0.075,
-     0.0833,
+     0.1,
+     0.08,
      1.0
     ]
    },
    "components": {
     "sindri.shape": {
-     "kind": "polygon",
+     "kind": "ellipse",
      "fill": [
       1.0,
-      0.1706,
-      0.2379,
-      1.0
+      1.0,
+      1.0,
+      0.35
      ],
      "stroke": [
       0.0,
@@ -7019,41 +8073,40 @@
       0
      ],
      "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
+     "layer": 4
     }
    },
    "parent": "title-moon"
   },
   {
-   "id": "title-moon-tuft-4",
-   "name": "Title Moon Tuft",
+   "id": "title-moon-cloud-20",
+   "name": "Title Moon Cloud",
    "transform_3d": {
     "position": [
-     -0.2286,
-     -0.468,
-     0.0
+     0.1176,
+     0.2707,
+     0
     ],
     "rotation": [
      0.0,
      0.0,
-     0.974307,
-     0.225224
+     0.0,
+     1.0
     ],
     "scale": [
      0.075,
-     0.0833,
+     0.06,
      1.0
     ]
    },
    "components": {
     "sindri.shape": {
-     "kind": "polygon",
+     "kind": "ellipse",
      "fill": [
       1.0,
-      0.1706,
-      0.2379,
-      1.0
+      1.0,
+      1.0,
+      0.35
      ],
      "stroke": [
       0.0,
@@ -7062,51 +8115,7 @@
       0
      ],
      "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
-    }
-   },
-   "parent": "title-moon"
-  },
-  {
-   "id": "title-moon-tuft-5",
-   "name": "Title Moon Tuft",
-   "transform_3d": {
-    "position": [
-     0.2842,
-     -0.4365,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.958658,
-     -0.284562
-    ],
-    "scale": [
-     0.075,
-     0.0833,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "polygon",
-     "fill": [
-      1.0,
-      0.1706,
-      0.2379,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 3,
-     "count": 3.0
+     "layer": 4
     }
    },
    "parent": "title-moon"
@@ -7202,8 +8211,8 @@
    "name": "Level 1",
    "transform_3d": {
     "position": [
-     -0.36,
-     0.3,
+     -0.405,
+     0.32,
      0
     ],
     "rotation": [
@@ -7213,8 +8222,8 @@
      1.0
     ],
     "scale": [
-     0.33,
-     0.22,
+     0.25,
+     0.18,
      1.0
     ]
    },
@@ -7241,8 +8250,8 @@
    "name": "Level 1 Number",
    "transform_3d": {
     "position": [
-     -0.36,
-     0.355,
+     -0.405,
+     0.365,
      0
     ],
     "rotation": [
@@ -7261,8 +8270,8 @@
     "sindri.ui.text": {
      "text": "1",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.07,
-     "line_height": 0.084,
+     "font_size": 0.055,
+     "line_height": 0.066,
      "anchor": "center",
      "color": [
       1.0,
@@ -7279,8 +8288,8 @@
    "name": "Level 1 Name",
    "transform_3d": {
     "position": [
-     -0.36,
-     0.275,
+     -0.405,
+     0.3,
      0
     ],
     "rotation": [
@@ -7297,10 +8306,10 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "First Flight",
+     "text": "Small Steps",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.028,
+     "line_height": 0.0336,
      "anchor": "center",
      "color": [
       1.0,
@@ -7317,8 +8326,8 @@
    "name": "Level 1 Stars",
    "transform_3d": {
     "position": [
-     -0.36,
-     0.23,
+     -0.405,
+     0.262,
      0
     ],
     "rotation": [
@@ -7337,8 +8346,8 @@
     "sindri.ui.text": {
      "text": "new",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.026,
+     "line_height": 0.0312,
      "anchor": "center",
      "color": [
       0.448,
@@ -7355,8 +8364,8 @@
    "name": "Level 2",
    "transform_3d": {
     "position": [
-     0.0,
-     0.3,
+     -0.135,
+     0.32,
      0
     ],
     "rotation": [
@@ -7366,8 +8375,8 @@
      1.0
     ],
     "scale": [
-     0.33,
-     0.22,
+     0.25,
+     0.18,
      1.0
     ]
    },
@@ -7394,8 +8403,8 @@
    "name": "Level 2 Number",
    "transform_3d": {
     "position": [
-     0.0,
-     0.355,
+     -0.135,
+     0.365,
      0
     ],
     "rotation": [
@@ -7414,8 +8423,8 @@
     "sindri.ui.text": {
      "text": "2",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.07,
-     "line_height": 0.084,
+     "font_size": 0.055,
+     "line_height": 0.066,
      "anchor": "center",
      "color": [
       1.0,
@@ -7432,8 +8441,8 @@
    "name": "Level 2 Name",
    "transform_3d": {
     "position": [
-     0.0,
-     0.275,
+     -0.135,
+     0.3,
      0
     ],
     "rotation": [
@@ -7450,10 +8459,10 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "In the Way",
+     "text": "First Flight",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.028,
+     "line_height": 0.0336,
      "anchor": "center",
      "color": [
       1.0,
@@ -7470,8 +8479,8 @@
    "name": "Level 2 Stars",
    "transform_3d": {
     "position": [
-     0.0,
-     0.23,
+     -0.135,
+     0.262,
      0
     ],
     "rotation": [
@@ -7490,8 +8499,8 @@
     "sindri.ui.text": {
      "text": "new",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.026,
+     "line_height": 0.0312,
      "anchor": "center",
      "color": [
       0.448,
@@ -7508,8 +8517,8 @@
    "name": "Level 3",
    "transform_3d": {
     "position": [
-     0.36,
-     0.3,
+     0.135,
+     0.32,
      0
     ],
     "rotation": [
@@ -7519,8 +8528,8 @@
      1.0
     ],
     "scale": [
-     0.33,
-     0.22,
+     0.25,
+     0.18,
      1.0
     ]
    },
@@ -7547,8 +8556,8 @@
    "name": "Level 3 Number",
    "transform_3d": {
     "position": [
-     0.36,
-     0.355,
+     0.135,
+     0.365,
      0
     ],
     "rotation": [
@@ -7567,8 +8576,8 @@
     "sindri.ui.text": {
      "text": "3",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.07,
-     "line_height": 0.084,
+     "font_size": 0.055,
+     "line_height": 0.066,
      "anchor": "center",
      "color": [
       1.0,
@@ -7585,8 +8594,8 @@
    "name": "Level 3 Name",
    "transform_3d": {
     "position": [
-     0.36,
-     0.275,
+     0.135,
+     0.3,
      0
     ],
     "rotation": [
@@ -7603,10 +8612,10 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "Stepping Stones",
+     "text": "In the Way",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.028,
+     "line_height": 0.0336,
      "anchor": "center",
      "color": [
       1.0,
@@ -7623,8 +8632,8 @@
    "name": "Level 3 Stars",
    "transform_3d": {
     "position": [
-     0.36,
-     0.23,
+     0.135,
+     0.262,
      0
     ],
     "rotation": [
@@ -7643,8 +8652,8 @@
     "sindri.ui.text": {
      "text": "new",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.026,
+     "line_height": 0.0312,
      "anchor": "center",
      "color": [
       0.448,
@@ -7661,8 +8670,8 @@
    "name": "Level 4",
    "transform_3d": {
     "position": [
-     -0.36,
-     0.05,
+     0.405,
+     0.32,
      0
     ],
     "rotation": [
@@ -7672,8 +8681,8 @@
      1.0
     ],
     "scale": [
-     0.33,
-     0.22,
+     0.25,
+     0.18,
      1.0
     ]
    },
@@ -7700,8 +8709,8 @@
    "name": "Level 4 Number",
    "transform_3d": {
     "position": [
-     -0.36,
-     0.105,
+     0.405,
+     0.365,
      0
     ],
     "rotation": [
@@ -7720,8 +8729,8 @@
     "sindri.ui.text": {
      "text": "4",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.07,
-     "line_height": 0.084,
+     "font_size": 0.055,
+     "line_height": 0.066,
      "anchor": "center",
      "color": [
       1.0,
@@ -7738,8 +8747,8 @@
    "name": "Level 4 Name",
    "transform_3d": {
     "position": [
-     -0.36,
-     0.025,
+     0.405,
+     0.3,
      0
     ],
     "rotation": [
@@ -7756,10 +8765,10 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "Slingshot",
+     "text": "Stepping Stones",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.028,
+     "line_height": 0.0336,
      "anchor": "center",
      "color": [
       1.0,
@@ -7776,8 +8785,8 @@
    "name": "Level 4 Stars",
    "transform_3d": {
     "position": [
-     -0.36,
-     -0.02,
+     0.405,
+     0.262,
      0
     ],
     "rotation": [
@@ -7796,8 +8805,8 @@
     "sindri.ui.text": {
      "text": "new",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.026,
+     "line_height": 0.0312,
      "anchor": "center",
      "color": [
       0.448,
@@ -7814,8 +8823,8 @@
    "name": "Level 5",
    "transform_3d": {
     "position": [
-     0.0,
-     0.05,
+     -0.405,
+     0.12,
      0
     ],
     "rotation": [
@@ -7825,8 +8834,8 @@
      1.0
     ],
     "scale": [
-     0.33,
-     0.22,
+     0.25,
+     0.18,
      1.0
     ]
    },
@@ -7853,8 +8862,8 @@
    "name": "Level 5 Number",
    "transform_3d": {
     "position": [
-     0.0,
-     0.105,
+     -0.405,
+     0.165,
      0
     ],
     "rotation": [
@@ -7873,8 +8882,8 @@
     "sindri.ui.text": {
      "text": "5",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.07,
-     "line_height": 0.084,
+     "font_size": 0.055,
+     "line_height": 0.066,
      "anchor": "center",
      "color": [
       1.0,
@@ -7891,8 +8900,8 @@
    "name": "Level 5 Name",
    "transform_3d": {
     "position": [
-     0.0,
-     0.025,
+     -0.405,
+     0.1,
      0
     ],
     "rotation": [
@@ -7909,10 +8918,10 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "Sun Dance",
+     "text": "Slingshot",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.028,
+     "line_height": 0.0336,
      "anchor": "center",
      "color": [
       1.0,
@@ -7929,8 +8938,8 @@
    "name": "Level 5 Stars",
    "transform_3d": {
     "position": [
-     0.0,
-     -0.02,
+     -0.405,
+     0.062,
      0
     ],
     "rotation": [
@@ -7949,8 +8958,8 @@
     "sindri.ui.text": {
      "text": "new",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.026,
+     "line_height": 0.0312,
      "anchor": "center",
      "color": [
       0.448,
@@ -7967,8 +8976,8 @@
    "name": "Level 6",
    "transform_3d": {
     "position": [
-     0.36,
-     0.05,
+     -0.135,
+     0.12,
      0
     ],
     "rotation": [
@@ -7978,8 +8987,8 @@
      1.0
     ],
     "scale": [
-     0.33,
-     0.22,
+     0.25,
+     0.18,
      1.0
     ]
    },
@@ -8006,8 +9015,8 @@
    "name": "Level 6 Number",
    "transform_3d": {
     "position": [
-     0.36,
-     0.105,
+     -0.135,
+     0.165,
      0
     ],
     "rotation": [
@@ -8026,8 +9035,8 @@
     "sindri.ui.text": {
      "text": "6",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.07,
-     "line_height": 0.084,
+     "font_size": 0.055,
+     "line_height": 0.066,
      "anchor": "center",
      "color": [
       1.0,
@@ -8044,8 +9053,8 @@
    "name": "Level 6 Name",
    "transform_3d": {
     "position": [
-     0.36,
-     0.025,
+     -0.135,
+     0.1,
      0
     ],
     "rotation": [
@@ -8062,10 +9071,10 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "Moving Target",
+     "text": "Sun Dance",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.028,
+     "line_height": 0.0336,
      "anchor": "center",
      "color": [
       1.0,
@@ -8082,8 +9091,8 @@
    "name": "Level 6 Stars",
    "transform_3d": {
     "position": [
-     0.36,
-     -0.02,
+     -0.135,
+     0.062,
      0
     ],
     "rotation": [
@@ -8102,8 +9111,8 @@
     "sindri.ui.text": {
      "text": "new",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.026,
+     "line_height": 0.0312,
      "anchor": "center",
      "color": [
       0.448,
@@ -8120,8 +9129,8 @@
    "name": "Level 7",
    "transform_3d": {
     "position": [
-     -0.36,
-     -0.2,
+     0.135,
+     0.12,
      0
     ],
     "rotation": [
@@ -8131,8 +9140,8 @@
      1.0
     ],
     "scale": [
-     0.33,
-     0.22,
+     0.25,
+     0.18,
      1.0
     ]
    },
@@ -8159,8 +9168,8 @@
    "name": "Level 7 Number",
    "transform_3d": {
     "position": [
-     -0.36,
-     -0.145,
+     0.135,
+     0.165,
      0
     ],
     "rotation": [
@@ -8179,8 +9188,8 @@
     "sindri.ui.text": {
      "text": "7",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.07,
-     "line_height": 0.084,
+     "font_size": 0.055,
+     "line_height": 0.066,
      "anchor": "center",
      "color": [
       1.0,
@@ -8197,8 +9206,8 @@
    "name": "Level 7 Name",
    "transform_3d": {
     "position": [
-     -0.36,
-     -0.225,
+     0.135,
+     0.1,
      0
     ],
     "rotation": [
@@ -8215,10 +9224,10 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "Rock Ring",
+     "text": "Moving Target",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.028,
+     "line_height": 0.0336,
      "anchor": "center",
      "color": [
       1.0,
@@ -8235,8 +9244,8 @@
    "name": "Level 7 Stars",
    "transform_3d": {
     "position": [
-     -0.36,
-     -0.27,
+     0.135,
+     0.062,
      0
     ],
     "rotation": [
@@ -8255,8 +9264,8 @@
     "sindri.ui.text": {
      "text": "new",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.026,
+     "line_height": 0.0312,
      "anchor": "center",
      "color": [
       0.448,
@@ -8273,8 +9282,8 @@
    "name": "Level 8",
    "transform_3d": {
     "position": [
-     0.0,
-     -0.2,
+     0.405,
+     0.12,
      0
     ],
     "rotation": [
@@ -8284,8 +9293,8 @@
      1.0
     ],
     "scale": [
-     0.33,
-     0.22,
+     0.25,
+     0.18,
      1.0
     ]
    },
@@ -8312,8 +9321,8 @@
    "name": "Level 8 Number",
    "transform_3d": {
     "position": [
-     0.0,
-     -0.145,
+     0.405,
+     0.165,
      0
     ],
     "rotation": [
@@ -8332,8 +9341,8 @@
     "sindri.ui.text": {
      "text": "8",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.07,
-     "line_height": 0.084,
+     "font_size": 0.055,
+     "line_height": 0.066,
      "anchor": "center",
      "color": [
       1.0,
@@ -8350,8 +9359,8 @@
    "name": "Level 8 Name",
    "transform_3d": {
     "position": [
-     0.0,
-     -0.225,
+     0.405,
+     0.1,
      0
     ],
     "rotation": [
@@ -8368,10 +9377,10 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "Two Rings",
+     "text": "Rock Ring",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.028,
+     "line_height": 0.0336,
      "anchor": "center",
      "color": [
       1.0,
@@ -8388,8 +9397,8 @@
    "name": "Level 8 Stars",
    "transform_3d": {
     "position": [
-     0.0,
-     -0.27,
+     0.405,
+     0.062,
      0
     ],
     "rotation": [
@@ -8408,8 +9417,8 @@
     "sindri.ui.text": {
      "text": "new",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.026,
+     "line_height": 0.0312,
      "anchor": "center",
      "color": [
       0.448,
@@ -8426,8 +9435,8 @@
    "name": "Level 9",
    "transform_3d": {
     "position": [
-     0.36,
-     -0.2,
+     -0.405,
+     -0.08,
      0
     ],
     "rotation": [
@@ -8437,8 +9446,8 @@
      1.0
     ],
     "scale": [
-     0.33,
-     0.22,
+     0.25,
+     0.18,
      1.0
     ]
    },
@@ -8465,8 +9474,8 @@
    "name": "Level 9 Number",
    "transform_3d": {
     "position": [
-     0.36,
-     -0.145,
+     -0.405,
+     -0.035,
      0
     ],
     "rotation": [
@@ -8485,8 +9494,8 @@
     "sindri.ui.text": {
      "text": "9",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.07,
-     "line_height": 0.084,
+     "font_size": 0.055,
+     "line_height": 0.066,
      "anchor": "center",
      "color": [
       1.0,
@@ -8503,8 +9512,8 @@
    "name": "Level 9 Name",
    "transform_3d": {
     "position": [
-     0.36,
-     -0.225,
+     -0.405,
+     -0.1,
      0
     ],
     "rotation": [
@@ -8521,10 +9530,10 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "Gauntlet",
+     "text": "Two Rings",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.028,
+     "line_height": 0.0336,
      "anchor": "center",
      "color": [
       1.0,
@@ -8541,8 +9550,8 @@
    "name": "Level 9 Stars",
    "transform_3d": {
     "position": [
-     0.36,
-     -0.27,
+     -0.405,
+     -0.138,
      0
     ],
     "rotation": [
@@ -8561,8 +9570,8 @@
     "sindri.ui.text": {
      "text": "new",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.026,
+     "line_height": 0.0312,
      "anchor": "center",
      "color": [
       0.448,
@@ -8579,8 +9588,8 @@
    "name": "Level 10",
    "transform_3d": {
     "position": [
-     -0.36,
-     -0.45,
+     -0.135,
+     -0.08,
      0
     ],
     "rotation": [
@@ -8590,8 +9599,8 @@
      1.0
     ],
     "scale": [
-     0.33,
-     0.22,
+     0.25,
+     0.18,
      1.0
     ]
    },
@@ -8618,8 +9627,8 @@
    "name": "Level 10 Number",
    "transform_3d": {
     "position": [
-     -0.36,
-     -0.395,
+     -0.135,
+     -0.035,
      0
     ],
     "rotation": [
@@ -8638,8 +9647,8 @@
     "sindri.ui.text": {
      "text": "10",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.07,
-     "line_height": 0.084,
+     "font_size": 0.055,
+     "line_height": 0.066,
      "anchor": "center",
      "color": [
       1.0,
@@ -8656,8 +9665,8 @@
    "name": "Level 10 Name",
    "transform_3d": {
     "position": [
-     -0.36,
-     -0.475,
+     -0.135,
+     -0.1,
      0
     ],
     "rotation": [
@@ -8674,10 +9683,10 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "More Power",
+     "text": "Gauntlet",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.028,
+     "line_height": 0.0336,
      "anchor": "center",
      "color": [
       1.0,
@@ -8694,8 +9703,8 @@
    "name": "Level 10 Stars",
    "transform_3d": {
     "position": [
-     -0.36,
-     -0.52,
+     -0.135,
+     -0.138,
      0
     ],
     "rotation": [
@@ -8714,8 +9723,8 @@
     "sindri.ui.text": {
      "text": "new",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.026,
+     "line_height": 0.0312,
      "anchor": "center",
      "color": [
       0.448,
@@ -8732,8 +9741,8 @@
    "name": "Level 11",
    "transform_3d": {
     "position": [
-     0.0,
-     -0.45,
+     0.135,
+     -0.08,
      0
     ],
     "rotation": [
@@ -8743,8 +9752,8 @@
      1.0
     ],
     "scale": [
-     0.33,
-     0.22,
+     0.25,
+     0.18,
      1.0
     ]
    },
@@ -8771,8 +9780,8 @@
    "name": "Level 11 Number",
    "transform_3d": {
     "position": [
-     0.0,
-     -0.395,
+     0.135,
+     -0.035,
      0
     ],
     "rotation": [
@@ -8791,8 +9800,8 @@
     "sindri.ui.text": {
      "text": "11",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.07,
-     "line_height": 0.084,
+     "font_size": 0.055,
+     "line_height": 0.066,
      "anchor": "center",
      "color": [
       1.0,
@@ -8809,8 +9818,8 @@
    "name": "Level 11 Name",
    "transform_3d": {
     "position": [
-     0.0,
-     -0.475,
+     0.135,
+     -0.1,
      0
     ],
     "rotation": [
@@ -8827,10 +9836,10 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "Easy Does It",
+     "text": "More Power",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.028,
+     "line_height": 0.0336,
      "anchor": "center",
      "color": [
       1.0,
@@ -8847,8 +9856,8 @@
    "name": "Level 11 Stars",
    "transform_3d": {
     "position": [
-     0.0,
-     -0.52,
+     0.135,
+     -0.138,
      0
     ],
     "rotation": [
@@ -8867,8 +9876,8 @@
     "sindri.ui.text": {
      "text": "new",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.026,
+     "line_height": 0.0312,
      "anchor": "center",
      "color": [
       0.448,
@@ -8885,8 +9894,8 @@
    "name": "Level 12",
    "transform_3d": {
     "position": [
-     0.36,
-     -0.45,
+     0.405,
+     -0.08,
      0
     ],
     "rotation": [
@@ -8896,8 +9905,8 @@
      1.0
     ],
     "scale": [
-     0.33,
-     0.22,
+     0.25,
+     0.18,
      1.0
     ]
    },
@@ -8924,8 +9933,8 @@
    "name": "Level 12 Number",
    "transform_3d": {
     "position": [
-     0.36,
-     -0.395,
+     0.405,
+     -0.035,
      0
     ],
     "rotation": [
@@ -8944,8 +9953,8 @@
     "sindri.ui.text": {
      "text": "12",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.07,
-     "line_height": 0.084,
+     "font_size": 0.055,
+     "line_height": 0.066,
      "anchor": "center",
      "color": [
       1.0,
@@ -8962,8 +9971,8 @@
    "name": "Level 12 Name",
    "transform_3d": {
     "position": [
-     0.36,
-     -0.475,
+     0.405,
+     -0.1,
      0
     ],
     "rotation": [
@@ -8980,10 +9989,10 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "Last Stop",
+     "text": "Easy Does It",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.028,
+     "line_height": 0.0336,
      "anchor": "center",
      "color": [
       1.0,
@@ -9000,8 +10009,8 @@
    "name": "Level 12 Stars",
    "transform_3d": {
     "position": [
-     0.36,
-     -0.52,
+     0.405,
+     -0.138,
      0
     ],
     "rotation": [
@@ -9020,8 +10029,620 @@
     "sindri.ui.text": {
      "text": "new",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.032,
-     "line_height": 0.0384,
+     "font_size": 0.026,
+     "line_height": 0.0312,
+     "anchor": "center",
+     "color": [
+      0.448,
+      0.89,
+      0.7874,
+      1.0
+     ],
+     "layer": 121
+    }
+   }
+  },
+  {
+   "id": "level-13",
+   "name": "Level 13",
+   "transform_3d": {
+    "position": [
+     -0.405,
+     -0.28,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.25,
+     0.18,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0331,
+      0.0245,
+      0.1329,
+      0.85
+     ],
+     "layer": 110,
+     "corner_radius": 0.15,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    }
+   }
+  },
+  {
+   "id": "level-13-number",
+   "name": "Level 13 Number",
+   "transform_3d": {
+    "position": [
+     -0.405,
+     -0.235,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "13",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.055,
+     "line_height": 0.066,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   }
+  },
+  {
+   "id": "level-13-name",
+   "name": "Level 13 Name",
+   "transform_3d": {
+    "position": [
+     -0.405,
+     -0.3,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "Last Stop",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.028,
+     "line_height": 0.0336,
+     "anchor": "center",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "layer": 121
+    }
+   }
+  },
+  {
+   "id": "level-13-stars",
+   "name": "Level 13 Stars",
+   "transform_3d": {
+    "position": [
+     -0.405,
+     -0.338,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "new",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.026,
+     "line_height": 0.0312,
+     "anchor": "center",
+     "color": [
+      0.448,
+      0.89,
+      0.7874,
+      1.0
+     ],
+     "layer": 121
+    }
+   }
+  },
+  {
+   "id": "level-14",
+   "name": "Level 14",
+   "transform_3d": {
+    "position": [
+     -0.135,
+     -0.28,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.25,
+     0.18,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0331,
+      0.0245,
+      0.1329,
+      0.85
+     ],
+     "layer": 110,
+     "corner_radius": 0.15,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    }
+   }
+  },
+  {
+   "id": "level-14-number",
+   "name": "Level 14 Number",
+   "transform_3d": {
+    "position": [
+     -0.135,
+     -0.235,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "14",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.055,
+     "line_height": 0.066,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   }
+  },
+  {
+   "id": "level-14-name",
+   "name": "Level 14 Name",
+   "transform_3d": {
+    "position": [
+     -0.135,
+     -0.3,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "Turntable",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.028,
+     "line_height": 0.0336,
+     "anchor": "center",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "layer": 121
+    }
+   }
+  },
+  {
+   "id": "level-14-stars",
+   "name": "Level 14 Stars",
+   "transform_3d": {
+    "position": [
+     -0.135,
+     -0.338,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "new",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.026,
+     "line_height": 0.0312,
+     "anchor": "center",
+     "color": [
+      0.448,
+      0.89,
+      0.7874,
+      1.0
+     ],
+     "layer": 121
+    }
+   }
+  },
+  {
+   "id": "level-15",
+   "name": "Level 15",
+   "transform_3d": {
+    "position": [
+     0.135,
+     -0.28,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.25,
+     0.18,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0331,
+      0.0245,
+      0.1329,
+      0.85
+     ],
+     "layer": 110,
+     "corner_radius": 0.15,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    }
+   }
+  },
+  {
+   "id": "level-15-number",
+   "name": "Level 15 Number",
+   "transform_3d": {
+    "position": [
+     0.135,
+     -0.235,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "15",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.055,
+     "line_height": 0.066,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   }
+  },
+  {
+   "id": "level-15-name",
+   "name": "Level 15 Name",
+   "transform_3d": {
+    "position": [
+     0.135,
+     -0.3,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "Off Switch",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.028,
+     "line_height": 0.0336,
+     "anchor": "center",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "layer": 121
+    }
+   }
+  },
+  {
+   "id": "level-15-stars",
+   "name": "Level 15 Stars",
+   "transform_3d": {
+    "position": [
+     0.135,
+     -0.338,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "new",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.026,
+     "line_height": 0.0312,
+     "anchor": "center",
+     "color": [
+      0.448,
+      0.89,
+      0.7874,
+      1.0
+     ],
+     "layer": 121
+    }
+   }
+  },
+  {
+   "id": "level-16",
+   "name": "Level 16",
+   "transform_3d": {
+    "position": [
+     0.405,
+     -0.28,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.25,
+     0.18,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0331,
+      0.0245,
+      0.1329,
+      0.85
+     ],
+     "layer": 110,
+     "corner_radius": 0.15,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    }
+   }
+  },
+  {
+   "id": "level-16-number",
+   "name": "Level 16 Number",
+   "transform_3d": {
+    "position": [
+     0.405,
+     -0.235,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "16",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.055,
+     "line_height": 0.066,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   }
+  },
+  {
+   "id": "level-16-name",
+   "name": "Level 16 Name",
+   "transform_3d": {
+    "position": [
+     0.405,
+     -0.3,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "Thin Ice",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.028,
+     "line_height": 0.0336,
+     "anchor": "center",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "layer": 121
+    }
+   }
+  },
+  {
+   "id": "level-16-stars",
+   "name": "Level 16 Stars",
+   "transform_3d": {
+    "position": [
+     0.405,
+     -0.338,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "new",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.026,
+     "line_height": 0.0312,
      "anchor": "center",
      "color": [
       0.448,

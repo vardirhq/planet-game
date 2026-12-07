@@ -26,6 +26,14 @@ def body_pos(body, t):
     return body["x"], body["y"]
 
 
+def surface_angle(body, degrees, t):
+    """Radians round `body` of a point that stood at `degrees` when the level began.
+
+    A spinning planet carries its launchers, switches and Pip round with it.
+    """
+    return math.radians(degrees) + body.get("spin", 0.0) * t
+
+
 def mass(body):
     return body["r"] ** 2 * body.get("density", 1.0)
 
@@ -33,7 +41,7 @@ def mass(body):
 def launch_state(body, degrees, aim, power, t):
     """Where a rocket starts, and how fast, from a pad at `degrees` on `body`."""
     cx, cy = body_pos(body, t)
-    up = math.radians(degrees)
+    up = surface_angle(body, degrees, t)
     r = body["r"] + LAUNCH_HEIGHT
     x, y = cx + math.cos(up) * r, cy + math.sin(up) * r
     # A positive aim turns clockwise from the pad's up, as D does.
@@ -47,11 +55,13 @@ def rock_pos(rock, t):
     return ox + math.cos(a) * radius, oy + math.sin(a) * radius
 
 
-def fly(bodies, start, stars, bounds, t0, source, rocks=()):
+def fly(bodies, start, stars, bounds, t0, source, rocks=(), off=frozenset()):
     """Flies from `start` until it lands, burns, is smashed or is lost.
 
-    Returns (outcome, body or rock index or None, stars taken, path, seconds).
-    outcome is "land", "sun", "home" (back on its own planet), "rock" or "lost".
+    Bodies whose index is in `off` have had their pull switched off; they are
+    still solid. Returns (outcome, body or rock index or None, stars taken,
+    path, seconds). outcome is "land", "sun", "home"
+    (back on its own planet), "rock" or "lost".
     """
     x, y, vx, vy = start
     t = t0
@@ -60,7 +70,9 @@ def fly(bodies, start, stars, bounds, t0, source, rocks=()):
     min_x, min_y, max_x, max_y = bounds
     for n in range(int(MAX_FLIGHT / STEP)):
         ax = ay = 0.0
-        for b in bodies:
+        for k, b in enumerate(bodies):
+            if k in off:
+                continue
             bx, by = body_pos(b, t)
             dx, dy = bx - x, by - y
             d2 = dx * dx + dy * dy

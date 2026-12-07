@@ -13,23 +13,36 @@ Q and E set it between them, starting from `power`. `turns=False` locks its
 aim straight up from the pad. Space stars are placed on the solution's own
 flight path, at the fractions given, so every star can be had.
 
+A level with no launchers is crossed on foot: Pip jumps from world to world,
+and `walk_steps` is how the tests do it. Reaching home on foot wins any level.
+A walk star may give a height above the surface, for stars reached by jumping.
+
+A planet may spin (`spin`, radians a second, anticlockwise), carrying its
+launchers, switches and Pip round; be icy (`ice`), so Pip slides; or start with
+its pull off (`off`). `switches` stand on a planet's surface; flipping one
+turns its `target` planet's pull on rockets on or off. `flips` lists the
+switches the solution flips, each as (switch index, before which launch).
+
 `belts` are rings of asteroids circling a point. They have no pull, but a
 rocket that touches one is smashed, so a belt is crossed through its gaps.
 """
 
 # A body: x, y, r, colour; "density" makes it heavier; "sun" burns;
 # "orbit": (centre x, centre y, radius, radians a second, phase) moves it.
-GREEN = ((0.36, 0.78, 0.42), (0.16, 0.42, 0.22))
-ORANGE = ((0.98, 0.58, 0.26), (0.58, 0.26, 0.10))
-PURPLE = ((0.66, 0.42, 0.92), (0.34, 0.18, 0.52))
-BLUE = ((0.48, 0.72, 0.98), (0.20, 0.36, 0.62))
-HOME = ((0.95, 0.36, 0.42), (0.52, 0.14, 0.20))
-GREY = ((0.62, 0.62, 0.70), (0.32, 0.32, 0.40))
-SUN = ((1.0, 0.80, 0.25), (1.0, 0.55, 0.15))
+GREEN = ((0.36, 0.78, 0.42), (0.16, 0.42, 0.22), "meadow")
+ORANGE = ((0.98, 0.58, 0.26), (0.58, 0.26, 0.10), "desert")
+PURPLE = ((0.66, 0.42, 0.92), (0.34, 0.18, 0.52), "crystal")
+BLUE = ((0.48, 0.72, 0.98), (0.20, 0.36, 0.62), "giant")
+HOME = ((0.95, 0.36, 0.42), (0.52, 0.14, 0.20), "home")
+GREY = ((0.62, 0.62, 0.70), (0.32, 0.32, 0.40), "moon")
+SUN = ((1.0, 0.80, 0.25), (1.0, 0.55, 0.15), "sun")
+ICE = ((0.72, 0.9, 1.0), (0.32, 0.5, 0.7), "ice")
+TEAL = ((0.3, 0.8, 0.75), (0.1, 0.4, 0.38), "ocean")
 
 
 def body(x, y, r, look, **extra):
-    return dict(x=x, y=y, r=r, fill=look[0], stroke=look[1], **extra)
+    """A planet; its look is (fill, stroke, style), the style naming how tools/looks.py draws it."""
+    return dict(x=x, y=y, r=r, fill=look[0], stroke=look[1], style=look[2], **extra)
 
 
 def belt(x, y, radius, speed, count, gaps, phase=0.0, size=0.5):
@@ -57,6 +70,21 @@ def rocks(level):
 
 
 LEVELS = [
+    dict(
+        title="Small Steps",
+        hint="A and D to walk, Space to jump. Jump across to the red world",
+        bodies=[body(0, 0, 2.2, GREEN), body(5.6, 1.6, 1.2, TEAL), body(10.2, -0.4, 1.8, HOME)],
+        start=(0, 100),
+        home=2,
+        launchers=[],
+        walk_stars=[(0, 220), (0, 30, 1.4), (1, 90)],
+        # ("on", planet, degrees) puts Pip on a surface; the rest are test steps.
+        walk_steps=[("on", 0, 220), "wait:0.4", ("on", 0, 24), "wait:0.3", "key:Space",
+                    "wait:1.6", ("on", 1, 90), "wait:0.4", ("on", 1, -24), "wait:0.3",
+                    "key:Space", "wait:1.6"],
+        solution=[],
+        space_stars=[],
+    ),
     dict(
         title="First Flight",
         hint="Walk onto the launcher and press Space to board",
@@ -202,5 +230,43 @@ LEVELS = [
         walk_stars=[(0, 250)],
         solution=[(0, 0, 6.2, 66)],
         space_stars=[(0, 0.3), (0, 0.6)],
+    ),
+    dict(
+        title="Turntable",
+        hint="This world spins. Board, then launch when home comes round",
+        bodies=[body(0, 0, 2.2, GREEN, spin=0.4), body(13, 3, 2.0, HOME)],
+        start=(0, 200),
+        home=1,
+        launchers=[dict(body=0, deg=268, power=8.0, turns=False, preview=1.0)],
+        walk_stars=[(0, 120)],
+        solution=[(0, 0, 4.55)],
+        space_stars=[(0, 0.35), (0, 0.7)],
+    ),
+    dict(
+        title="Off Switch",
+        hint="The blue world pulls you off course. Flip the switch first",
+        bodies=[body(0, 0, 2.0, GREEN), body(7.5, -1.5, 1.7, BLUE, density=6.0),
+                body(15, 2, 2.0, HOME)],
+        start=(0, 90),
+        home=2,
+        launchers=[dict(body=0, deg=13, power=8.0, turns=False, preview=1.0)],
+        switches=[dict(body=0, deg=140, target=1)],
+        flips=[(0, 0)],
+        walk_stars=[(0, 230)],
+        solution=[(0, 0, 3.0)],
+        space_stars=[(0, 0.3), (0, 0.65)],
+    ),
+    dict(
+        title="Thin Ice",
+        hint="Ice is slippery. Ease onto the launcher",
+        bodies=[body(0, 0, 2.0, ORANGE), body(6.5, 2.5, 2.2, ICE, ice=True),
+                body(18, -4, 2.0, HOME)],
+        start=(0, 270),
+        home=2,
+        launchers=[dict(body=0, deg=20, power=5.0, preview=1.4),
+                   dict(body=1, deg=-40, power=8.0, preview=1.4)],
+        walk_stars=[(1, 110)],
+        solution=[(0, 0, 2.0), (1, -17, 8.0)],
+        space_stars=[(0, 0.5), (1, 0.5)],
     ),
 ]

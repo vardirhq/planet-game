@@ -15,92 +15,15 @@ from pathlib import Path
 
 import flight
 from levels import LEVELS, rocks
+from looks import paint
+from scene import Scene, colour, script, shape, text, transform, ui_shape
 
 ROOT = Path(__file__).resolve().parent.parent
-FONT = "fonts/ChakraPetch-Bold.ttf"
 HALF_HEIGHT = 0.45
 DOTS = 40
 # The solution's aim must sit this many frames inside its window, each side,
 # and launching this many frames early or late must still get there.
 MARGIN = 3
-
-
-def linear(c):
-    """Colours here are written as a paint program shows them; the engine blends in linear light."""
-    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
-
-
-def colour(rgb, a=1.0):
-    return [round(linear(c), 4) for c in rgb[:3]] + [rgb[3] if len(rgb) == 4 else a]
-
-
-def shade(rgb, k):
-    return tuple(min(1.0, c * k) for c in rgb)
-
-
-def quat_z(angle):
-    return [0.0, 0.0, round(math.sin(angle / 2), 6), round(math.cos(angle / 2), 6)]
-
-
-def transform(x, y, z=0.0, sx=1.0, sy=1.0, angle=0.0):
-    return {"position": [round(x, 4), round(y, 4), z], "rotation": quat_z(angle),
-            "scale": [round(sx, 4), round(sy, 4), 1.0]}
-
-
-def shape(kind, fill, stroke=(0, 0, 0, 0), width=0.0, layer=0, **extra):
-    data = {"kind": kind, "fill": colour(fill), "stroke": colour(stroke),
-            "stroke_width": width, "layer": layer}
-    data.update(extra)
-    return {"sindri.shape": data}
-
-
-def script(source, name, **properties):
-    data = {"source": source, "script": name}
-    if properties:
-        data["properties"] = properties
-    return {"sindri.script": data}
-
-
-def text(content, size, rgba, layer=120, anchor="center"):
-    return {"sindri.ui.text": {"text": content, "font": FONT, "font_size": size,
-                               "line_height": round(size * 1.2, 4), "anchor": anchor,
-                               "color": colour(rgba), "layer": layer}}
-
-
-def ui_shape(rgba, layer=110, radius=0.25):
-    return {"sindri.ui.shape": {"kind": "rect", "fill": colour(rgba), "layer": layer,
-                                "corner_radius": radius, "anchor": "center"}}
-
-
-class Scene:
-    def __init__(self, name):
-        self.name = name
-        self.entities = []
-
-    def add(self, id, name, tf=None, parent=None, tags=None, **components):
-        entity = {"id": id, "name": name}
-        if tf:
-            entity["transform_3d"] = tf
-        comps = {}
-        for value in components.values():
-            comps.update(value)
-        if tags:
-            comps["sindri.tags"] = {"tags": tags}
-        entity["components"] = comps
-        if parent:
-            entity["parent"] = parent
-        self.entities.append(entity)
-        return id
-
-    def button(self, id, name, x, y, w, h, label, size=0.06, fill=(1, 1, 1, 0.16)):
-        self.add(id, name, transform(x, y, 0, w, h), panel=ui_shape(fill, radius=0.4),
-                 button={"sindri.ui.button": {"label": ""}})
-        self.add(f"{id}-label", f"{name} Label", transform(x, y, 0),
-                 label=text(label, size, (1, 1, 1, 0.9), layer=121))
-
-    def write(self, path):
-        doc = {"format_version": 10, "metadata": {"name": self.name}, "entities": self.entities}
-        path.write_text(json.dumps(doc, indent=1) + "\n")
 
 
 def environment(s):
@@ -143,38 +66,12 @@ def planet(s, rng, pid, name, b, tags, body_script):
     if body_script:
         parts["body"] = body_script
     s.add(pid, name, transform(x, y, 0.0, 2 * r, 2 * r), tags=tags, **parts)
-    # Children are measured in the planet's own unit circle.
-    if b.get("sun"):
-        k = 1 + 2.4 / (2 * r)
-        s.add(f"{pid}-glow", f"{name} Glow", transform(0, 0, 0.0, k, k), parent=pid,
-              look=shape("ellipse", (1.0, 0.7, 0.2, 0.18), layer=1, blend="add"))
-    else:
-        k = 1 + 2.2 / (2 * r)
-        s.add(f"{pid}-air", f"{name} Air", transform(0, 0, 0.0, k, k), parent=pid,
-              look=shape("ellipse", (*fill, 0.10), layer=1))
-    for j in range(4):
-        a = rng.uniform(0, math.tau)
-        d = rng.uniform(0.05, 0.28)
-        k = rng.uniform(0.10, 0.22)
-        spot = (1.0, 0.95, 0.6) if b.get("sun") else shade(fill, 0.82)
-        s.add(f"{pid}-spot-{j}", f"{name} Spot",
-              transform(math.cos(a) * d, math.sin(a) * d, 0.0, k, k * rng.uniform(0.8, 1.0)),
-              parent=pid, look=shape("ellipse", spot, layer=3))
-    if b.get("sun"):
-        return
-    tufts = max(5, int(r * 5))
-    for j in range(tufts):
-        a = j / tufts * math.tau + rng.uniform(-0.1, 0.1)
-        rr = 0.5 + 0.05 / (2 * r)
-        s.add(f"{pid}-tuft-{j}", f"{name} Tuft",
-              transform(math.cos(a) * rr, math.sin(a) * rr, 0.0, 0.18 / (2 * r), 0.2 / (2 * r),
-                        a - math.pi / 2),
-              parent=pid, look=shape("polygon", shade(fill, 1.25), layer=3, count=3.0))
+    paint(s, rng, pid, name, b)
 
 
 def on_surface(b, degrees, height, t=0.0):
     x, y = flight.body_pos(b, t)
-    a = math.radians(degrees)
+    a = flight.surface_angle(b, degrees, t)
     return (x + math.cos(a) * (b["r"] + height), y + math.sin(a) * (b["r"] + height)), a - math.pi / 2
 
 
@@ -200,11 +97,20 @@ def launches(level):
     return [tuple(s) + (0,) * (4 - len(s)) for s in level["solution"]]
 
 
+def switched_off(level, k):
+    """The bodies whose pull is off when launch `k` of the solution goes."""
+    off = {i for i, b in enumerate(level["bodies"]) if b.get("off")}
+    for sw, before in level.get("flips", []):
+        if before <= k:
+            off ^= {level["switches"][sw]["target"]}
+    return frozenset(off)
+
+
 def adjustable(launcher):
     return launcher.get("max_power", 0.0) > launcher.get("min_power", 0.0)
 
 
-def window(level, launcher, frames, t0, push=0):
+def window(level, launcher, frames, t0, push=0, pull_off=frozenset()):
     """The run of aims either side of `frames` that end the same way it does."""
     bodies = level["bodies"]
     b = bodies[launcher["body"]]
@@ -213,7 +119,7 @@ def window(level, launcher, frames, t0, push=0):
         power = flight.power_after(launcher, p)
         start = flight.launch_state(b, launcher["deg"], flight.aim_after(f, launcher), power, t)
         o, i, _, path, secs = flight.fly(bodies, start, [], bounds(level), t, launcher["body"],
-                                         rocks(level))
+                                         rocks(level), pull_off)
         return (o, i), path, secs
 
     want, path, secs = outcome(frames)
@@ -250,7 +156,8 @@ def solve(n, level):
             assert launcher["min_power"] < p < launcher["max_power"], \
                 f"level {n + 1}: power {p} is at an end of its range"
         assert launcher.get("turns", True) or frames == 0, f"level {n + 1}: launcher {li} cannot turn"
-        want, path, secs, lo, hi = window(level, launcher, frames, t0, push)
+        want, path, secs, lo, hi = window(level, launcher, frames, t0, push,
+                                          switched_off(level, k))
         name = f"level {n + 1} launch {k + 1}"
         assert want == ("land", target), f"{name} ends {want}, not on body {target}"
         assert frames - lo >= MARGIN and hi - frames >= MARGIN, \
@@ -283,12 +190,22 @@ def steps_for(level, flights):
 
     for k, (li, frames, t0, push) in enumerate(launches(level)):
         launcher = level["launchers"][li]
-        for body_index, deg in [w for w in walk_stars if w[0] == launcher["body"]]:
-            (x, y), _ = on_surface(bodies[body_index], deg, 0.6)
+        for w in [w for w in walk_stars if w[0] == launcher["body"]]:
+            (x, y), _ = on_surface(bodies[w[0]], w[1], star_height(w), clock)
             go(f"place:hero={x:.3f},{y:.3f}", 1 / 60)
             go("wait:0.4", 0.4)
-            walk_stars.remove((body_index, deg))
-        (x, y), _ = on_surface(bodies[launcher["body"]], launcher["deg"], HALF_HEIGHT)
+            walk_stars.remove(w)
+        for sw, before in level.get("flips", []):
+            if before != k:
+                continue
+            switch = level["switches"][sw]
+            assert switch["body"] == launcher["body"], "a switch is flipped from the launch's planet"
+            (x, y), _ = on_surface(bodies[switch["body"]], switch["deg"], HALF_HEIGHT, clock)
+            go(f"place:hero={x:.3f},{y:.3f}", 1 / 60)
+            go("wait:0.4", 0.4)
+            go("key:Space", 1 / 60)
+            go("wait:0.2", 0.2)
+        (x, y), _ = on_surface(bodies[launcher["body"]], launcher["deg"], HALF_HEIGHT, clock)
         go(f"place:hero={x:.3f},{y:.3f}", 1 / 60)
         go("wait:0.4", 0.4)
         go("key:Space", 1 / 60)
@@ -308,10 +225,23 @@ def steps_for(level, flights):
             go(f"wait:{t0 - clock:.3f}", t0 - clock)
         go("key:Space", 1 / 60)
         go(f"wait:{flights[k][1] + 0.6:.2f}", flights[k][1] + 0.6)
+    if not level["launchers"]:
+        # Crossed on foot: the stars are on the way, and the steps say how.
+        for step in level["walk_steps"]:
+            if isinstance(step, tuple):
+                (x, y), _ = on_surface(bodies[step[1]], step[2], HALF_HEIGHT)
+                step = f"place:hero={x:.3f},{y:.3f}"
+            steps.append(step)
+        walk_stars = []
     assert not walk_stars, "a walk star is on a planet the solution never stands on"
     total = len(level["walk_stars"]) + len(level["space_stars"])
     steps += ["expect:won=1", f"expect:stars={total}", "wait:1.5", "shot"]
     return " ".join(steps)
+
+
+def star_height(w):
+    """How high above its planet's surface a walk star floats."""
+    return w[2] if len(w) > 2 else 0.6
 
 
 def rocket_look(s, prefix, parent, size, lift=0.55):
@@ -449,12 +379,22 @@ def level_scene(n, level):
         pid = f"planet-{i}"
         home = i == level["home"]
         name = "Home" if home else ("Sun" if b.get("sun") else f"Planet {i}")
-        props = dict(density=b.get("density", 1.0), sun=bool(b.get("sun")), home=home)
+        targeted = any(sw["target"] == i for sw in level.get("switches", []))
+        props = dict(density=b.get("density", 1.0), sun=bool(b.get("sun")), home=home,
+                     ice=bool(b.get("ice")),
+                     spin=float(b.get("spin", 0.0)), starts_off=bool(b.get("off")),
+                     field_name=f"{name} Field" if targeted else "")
         if b.get("orbit"):
             ox, oy, rad, speed, phase = b["orbit"]
             props.update(orbit_x=ox, orbit_y=oy, orbit_radius=rad, orbit_speed=speed,
                          orbit_phase=phase)
         planet(s, rng, pid, name, b, ["planet"], script("scripts/game.decay", "Body", **props))
+        if targeted:
+            # The pull a switch turns on and off, drawn as a ring round the planet.
+            k = 1 + 3.2 / (2 * b["r"])
+            s.add(f"{pid}-field", f"{name} Field", transform(0, 0, 0.0, k, k), parent=pid,
+                  look=shape("ellipse", (0.4, 0.9, 1.0, 0.07), (0.5, 0.95, 1.0, 0.55), 0.012,
+                             layer=1))
         if home:
             # A flag on top, in the planet's own unit circle.
             s.add(f"{pid}-pole", "Home Pole", transform(0, 0.62, 0, 0.03, 0.25),
@@ -484,10 +424,28 @@ def level_scene(n, level):
         rocket = s.add(f"{lid}-rocket", f"Launcher {i} Rocket", transform(0, 0.15, 0), parent=lid)
         rocket_look(s, rocket, rocket, 0.75)
 
+    for i, sw in enumerate(level.get("switches", [])):
+        b = bodies[sw["body"]]
+        (x, y), turn = on_surface(b, sw["deg"], 0.05)
+        sid = f"switch-{i}"
+        target = bodies[sw["target"]]
+        tname = "Home" if sw["target"] == level["home"] else (
+            "Sun" if target.get("sun") else f"Planet {sw['target']}")
+        s.add(sid, f"Switch {i}", transform(x, y, 0.0, 1.0, 1.0, turn), tags=["switch"],
+              brain=script("scripts/world.decay", "Switch", deg=float(sw["deg"]),
+                           target_name=tname, on_name=f"Switch {i} On",
+                           off_name=f"Switch {i} Off"))
+        s.add(f"{sid}-post", "Switch Post", transform(0, 0.3, 0, 0.12, 0.6), parent=sid,
+              look=shape("rect", (0.75, 0.78, 0.85), (0.2, 0.2, 0.3), 0.08, layer=5,
+                         corner_radius=0.3))
+        for state, rgb in [("on", (0.35, 1.0, 0.85)), ("off", (1.0, 0.35, 0.35))]:
+            s.add(f"{sid}-{state}", f"Switch {i} {state.title()}",
+                  transform(0, 0.68, 0, 0.32, 0.32), parent=sid,
+                  look=shape("ellipse", rgb, (0.2, 0.2, 0.3), 0.1, layer=6))
     asteroids(s, rng, level)
     stars, flights = solve(n, level)
-    for i, (body_index, deg) in enumerate(level["walk_stars"]):
-        (x, y), _ = on_surface(bodies[body_index], deg, 0.6)
+    for i, w in enumerate(level["walk_stars"]):
+        (x, y), _ = on_surface(bodies[w[0]], w[1], star_height(w))
         star(s, f"star-walk-{i}", x, y)
     for i, (x, y) in enumerate(stars):
         star(s, f"star-space-{i}", x, y)
@@ -524,18 +482,18 @@ def title_scene():
     s.add("subtitle", "Subtitle", transform(0, 0.5, 0),
           label=text("Launch Pip from world to world, all the way home", 0.036, (1, 1, 1, 0.9)))
     for i, level in enumerate(LEVELS):
-        col, row = i % 3, i // 3
-        x, y = (col - 1) * 0.36, 0.3 - row * 0.25
+        col, row = i % 4, i // 4
+        x, y = (col - 1.5) * 0.27, 0.32 - row * 0.2
         name = f"Level {i + 1}"
-        s.add(f"level-{i + 1}", name, transform(x, y, 0, 0.33, 0.22),
+        s.add(f"level-{i + 1}", name, transform(x, y, 0, 0.25, 0.18),
               panel=ui_shape((0.2, 0.17, 0.4, 0.85), radius=0.15),
               button={"sindri.ui.button": {"label": ""}})
-        s.add(f"level-{i + 1}-number", f"{name} Number", transform(x, y + 0.055, 0),
-              label=text(str(i + 1), 0.07, (1.0, 0.86, 0.3), layer=121))
-        s.add(f"level-{i + 1}-name", f"{name} Name", transform(x, y - 0.025, 0),
-              label=text(level["title"], 0.032, (1, 1, 1), layer=121))
-        s.add(f"level-{i + 1}-stars", f"{name} Stars", transform(x, y - 0.07, 0),
-              label=text("new", 0.032, (0.7, 0.95, 0.9), layer=121))
+        s.add(f"level-{i + 1}-number", f"{name} Number", transform(x, y + 0.045, 0),
+              label=text(str(i + 1), 0.055, (1.0, 0.86, 0.3), layer=121))
+        s.add(f"level-{i + 1}-name", f"{name} Name", transform(x, y - 0.02, 0),
+              label=text(level["title"], 0.028, (1, 1, 1), layer=121))
+        s.add(f"level-{i + 1}-stars", f"{name} Stars", transform(x, y - 0.058, 0),
+              label=text("new", 0.026, (0.7, 0.95, 0.9), layer=121))
     s.button("play-button", "Play Button", 0, -0.72, 0.4, 0.14, "PLAY", size=0.07,
              fill=(1.0, 0.86, 0.3, 0.35))
     return s

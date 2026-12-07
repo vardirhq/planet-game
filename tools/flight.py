@@ -13,6 +13,7 @@ LAUNCH_HEIGHT = 0.9        # how far above the pad the rocket starts
 MAX_FLIGHT = 12.0          # seconds before a rocket is given up as lost
 AIM_RATE = 45.0            # degrees a second while A or D is held
 AIM_LIMIT = 75.0           # degrees either side of straight up
+POWER_RATE = 3.0           # power a second while Q or E is held
 STAR_REACH = 0.75
 BOUNDS_MARGIN = 7.0
 
@@ -94,6 +95,20 @@ def fly(bodies, start, stars, bounds, t0, source, rocks=()):
     return "lost", None, taken, path, MAX_FLIGHT
 
 
-def aim_after(frames):
+def power_after(launcher, frames):
+    """A launcher's power after E is held for so many frames (Q is negative)."""
+    if launcher.get("max_power", 0.0) <= launcher.get("min_power", 0.0):
+        return launcher["power"]
+    p = launcher["power"]
+    step = POWER_RATE * STEP if frames > 0 else -POWER_RATE * STEP
+    for _ in range(abs(frames)):
+        # Clamped each frame, as the game does.
+        p = max(launcher["min_power"], min(launcher["max_power"], p + step))
+    return p
+
+
+def aim_after(frames, launcher=None):
     """The aim, in degrees, after D is held for so many frames (A is negative)."""
+    if launcher is not None and not launcher.get("turns", True):
+        return 0.0
     return max(-AIM_LIMIT, min(AIM_LIMIT, frames * AIM_RATE * STEP))

@@ -5,7 +5,12 @@ and the home planet to reach. Every launcher carries one rocket.
 
 `solution` is how the tests finish the level with every star: a list of
 launches, each (launcher index, aim in frames of D held (A if negative),
-seconds after the level starts). Space stars are placed on the solution's own
+seconds after the level starts, and on an adjustable launcher frames of E held
+(Q if negative)).
+
+A launcher's power is fixed unless it has `min_power` and `max_power`; then
+Q and E set it between them, starting from `power`. `turns=False` locks its
+aim straight up from the pad. Space stars are placed on the solution's own
 flight path, at the fractions given, so every star can be had.
 
 `belts` are rings of asteroids circling a point. They have no pull, but a
@@ -95,7 +100,7 @@ LEVELS = [
         home=2,
         launchers=[dict(body=0, deg=60, power=6.5, preview=1.0)],
         walk_stars=[(0, 200)],
-        solution=[(0, 5, 2.0)],
+        solution=[(0, 5, 2.4)],
         space_stars=[(0, 0.3), (0, 0.65)],
     ),
     dict(
@@ -107,7 +112,7 @@ LEVELS = [
         home=2,
         launchers=[dict(body=0, deg=10, power=8.5, preview=1.0)],
         walk_stars=[(0, 230)],
-        solution=[(0, 56, 2.0)],
+        solution=[(0, 56, 2.4)],
         space_stars=[(0, 0.3), (0, 0.6)],
     ),
     dict(
@@ -158,6 +163,44 @@ LEVELS = [
         launchers=[dict(body=0, deg=60, power=6.5, preview=1.0)],
         walk_stars=[(0, 200)],
         solution=[(0, 7, 4.8)],
+        space_stars=[(0, 0.3), (0, 0.6)],
+    ),
+    dict(
+        title="More Power",
+        hint="This launcher cannot turn. Hold E for more power",
+        bodies=[body(0, 0, 2.2, GREEN, density=4.0), body(3.95, 6.85, 1.4, HOME)],
+        start=(0, 150),
+        home=1,
+        launchers=[dict(body=0, deg=60, power=5.5, min_power=4.0, max_power=11.0,
+                        turns=False, preview=0.8)],
+        walk_stars=[(0, 260)],
+        solution=[(0, 0, 3.6, 70)],
+        space_stars=[(0, 0.35), (0, 0.7)],
+    ),
+    dict(
+        title="Easy Does It",
+        hint="Too fast and the sun gets you. Q for less power",
+        bodies=[body(0, 0, 2.0, GREEN), body(7.3, -1.5, 1.3, SUN, density=2.8, sun=True),
+                body(11.1, -6.8, 1.6, HOME)],
+        start=(0, 150),
+        home=2,
+        launchers=[dict(body=0, deg=60, power=8.0, min_power=4.0, max_power=10.0,
+                        preview=1.0)],
+        walk_stars=[(0, 230)],
+        solution=[(0, 20, 3.4, -42)],
+        space_stars=[(0, 0.3), (0, 0.6)],
+    ),
+    dict(
+        title="Last Stop",
+        hint="Home is ringed with rocks. Power decides when you get there",
+        bodies=[body(0, 0, 2.2, GREEN, density=4.0), body(6.23, 6.23, 1.4, HOME)],
+        belts=[belt(6.23, 6.23, 3.0, 0.6, 12, [0, 6])],
+        start=(0, 150),
+        home=1,
+        launchers=[dict(body=0, deg=45, power=6.5, min_power=4.0, max_power=12.0,
+                        turns=False, preview=0.8)],
+        walk_stars=[(0, 250)],
+        solution=[(0, 0, 6.2, 66)],
         space_stars=[(0, 0.3), (0, 0.6)],
     ),
 ]

@@ -5,9 +5,10 @@ Pip the astronaut is a long way from home. Each level is a little solar system:
 walk round your world to a launcher, aim, and launch. The rocket's path bends
 with every planet's pull, so getting home means going round planets, using a
 heavy world as a slingshot, keeping clear of the sun, timing a launch at a
-moving moon, and threading the gaps in belts of asteroids.
+moving moon, threading the gaps in belts of asteroids, and setting how hard a
+launcher throws.
 
-Nine levels, each teaching one idea:
+Twelve levels, each teaching one idea:
 
 1. **First Flight**: aim and launch.
 2. **In the Way**: a planet's pull bends the flight round it.
@@ -19,6 +20,12 @@ Nine levels, each teaching one idea:
 8. **Two Rings**: belts round both worlds, turning opposite ways; wait until
    both gaps line up.
 9. **Gauntlet**: swing round a heavy world and through a fast belt.
+10. **More Power**: a launcher that cannot turn; power up until the shot
+    reaches home.
+11. **Easy Does It**: full power flies into the sun; only a gentle shot
+    curls round it.
+12. **Last Stop**: home is ringed with rocks, and power decides when you get
+    there.
 
 Every level has three stars: one to walk to, and two in space that only the
 right flight passes through. Each launcher holds one rocket. A rocket lost in
@@ -33,12 +40,14 @@ level once the one before is done.
 | Walk round a planet | A / D or arrows | < and > |
 | Jump, board a launcher, launch | Space, W or Up | JUMP / LAUNCH |
 | Aim (on a launcher) | A / D | < and > |
+| Power (on an adjustable launcher) | Q / E | - and + |
 | Step off a launcher | S or Down | OUT |
 | Restart the level | R | R |
 | Level select | Escape or L | MENU |
 | Next level, when home | N or Enter | NEXT |
 
 The dotted line is the start of the flight. Later levels show less of it.
+The aim arrow grows with the launcher's power.
 
 ## Run locally
 
@@ -55,17 +64,18 @@ cargo run --package sindri-editor -- ../planet-game   # open it in the editor
 
 Levels are data in `tools/levels.py`: planets (size, colour, how dense, whether
 it is a sun, an orbit for a moon), belts of asteroids (where they circle, how
-fast, and which slots are left as gaps), launchers (where, how hard they throw, and
-how much preview they show), stars, and a solution. Run
+fast, and which slots are left as gaps), launchers (where, how hard they throw,
+whether that can be set and between what, whether they turn, and how much
+preview they show), stars, and a solution. Run
 `python3 tools/level.py` to write `title.scene` and `level-N.scene`; don't edit
 the scenes by hand. A new level also goes in `sindri.toml`'s scenes,
 `LEVEL_COUNT` in `scripts/hud.decay`, and the export check in CI.
 
 The generator flies each solution through `tools/flight.py`, a Python copy of
 the game's flight. It refuses a level whose solution doesn't land where it
-should, or whose aim is too close to the edge of what works, or that fails
-when launched a few frames early or late. It places the
-space stars on the solution's own path, and writes `tests/solutions.sh` so
+should, whose aim or power is too close to the edge of what works, or that
+fails when launched a few frames early or late, or whose tests could not board
+and set up in time to launch when the solution says. It places the space stars on the solution's own path, and writes `tests/solutions.sh` so
 the tests can replay each solution in the real game. CI fails if the scenes and
 the generator disagree.
 
@@ -77,7 +87,7 @@ flight. If you change a constant, change it in
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-9.scene`: written by `tools/level.py`.
+- `title.scene`, `level-1.scene` … `level-12.scene`: written by `tools/level.py`.
 - `scripts/hero.decay`: Pip walking (each planet pulls Pip to its centre),
   boarding, aiming, the preview, and the rocket's flight.
 - `scripts/game.decay`: shared state, the flight constants, `Body` (planets,

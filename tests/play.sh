@@ -48,6 +48,11 @@ run "sun" level-5.scene \
 run "asteroid" level-8.scene \
     "wait:0.3 place:hero=2.250,0.000 wait:0.4 key:Space wait:0.2 key:Space wait:1.5 expect:falls=1 expect:launches=1 expect:won=0 shot"
 
+# A launcher that starts too weak drops its rocket back on its own world;
+# E raises the power, and the readout shows it.
+run "too weak" level-10.scene \
+    "wait:0.3 place:hero=1.325,2.295 wait:0.4 key:Space wait:0.2 key:Space wait:3 expect:falls=1 expect:won=0 hold:E wait:0.5 release:E shot"
+
 # Finishing a level leads on to the next.
 run "next level" level-1.scene \
     "wait:0.3 place:hero=2.171,1.520 wait:0.4 key:Space wait:0.2 hold:D wait:0.5 release:D key:Space wait:3 expect:won=1 key:N wait:0.3 expect:scene=level-2.scene"

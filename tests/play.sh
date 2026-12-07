@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Plays Tiny Worlds headless through the pinned engine's `sindri play run` and
-# fails if any run misses what it expects. Each run starts the scene fresh.
+# fails if any run misses what it expects. Each run starts its scene fresh.
 #
 #   tests/play.sh [path/to/sindri] [shots-dir]
 #
@@ -14,36 +14,41 @@ mkdir -p "$shots"
 failed=0
 
 run() {
-    local name="$1" steps="$2"
+    local name="$1" scene="$2" steps="$3"
+    local slug="${name%%:*}"
+    slug="${slug// /-}"
     echo "== $name"
-    if ! "$sindri" play run "$here" --track hero --shots "$shots" --size 960x540 --steps "$steps"; then
+    # Pictures from `shot` steps are named after the run.
+    steps="${steps//shot:/shot:$slug-}"
+    steps="$(sed -E "s/(^| )shot( |$)/\1shot:$slug\2/g" <<<"$steps")"
+    if ! "$sindri" play run "$here" --scene "$scene" --track hero --shots "$shots" \
+        --size 960x540 --steps "$steps"; then
         echo "FAILED: $name"
         failed=1
     fi
 }
 
-# An ordinary jump from Meadow's edge falls into Ember's pull and lands there.
-run "hop to the next planet" \
-    "wait:0.3 hold:D wait:0.8 key:Space wait:1.0 release:D wait:1.0 expect:hero.x>5.5 expect:hero.x<9.5 shot:hop"
+# The level select opens, and a level button starts its level.
+run "title" title.scene \
+    "wait:0.5 shot expect:scene=title.scene click:level-1 wait:0.5 expect:scene=level-1.scene"
 
-# Spikes send Pip back to the last safe landing.
-run "spikes" \
-    "wait:0.3 place:hero=14.93,0.97 wait:0.3 expect:falls=1 expect:hero.x<1"
+# Pip walks round a planet.
+run "walk" level-1.scene \
+    "wait:0.5 hold:D wait:0.6 release:D wait:0.2 expect:hero.x>0.8"
 
-# Drifting out of every planet's pull brings Pip back too.
-run "lost in space" \
-    "wait:0.3 place:hero=4,-20 wait:1.0 expect:falls=0 wait:1.5 expect:falls=1"
+# A rocket aimed off into space comes back to its pad, ready to try again.
+run "lost in space" level-1.scene \
+    "wait:0.3 place:hero=2.171,1.520 wait:0.4 key:Space hold:A wait:1.8 release:A key:Space wait:3 expect:falls=1 expect:launches=1 expect:won=0 shot"
 
-# Grape's launch pad is the only way to Harbour, too far for a jump.
-run "launch pad" \
-    "wait:0.2 place:hero=15.68,0.33 wait:0.3 hold:D wait:0.3 release:D wait:2.5 expect:hero.x>18 shot:pad"
+# The sun burns a rocket aimed straight at it.
+run "sun" level-5.scene \
+    "wait:0.3 place:hero=2.216,0.391 wait:0.4 key:Space wait:0.2 key:Space wait:1.5 expect:falls=1 expect:won=0"
 
-# The rocket will not leave until every star is in.
-run "rocket waits for the stars" \
-    "wait:0.2 place:hero=22.63,6.59 wait:1.0 expect:won=0"
+# Finishing a level leads on to the next.
+run "next level" level-1.scene \
+    "wait:0.3 place:hero=2.171,1.520 wait:0.4 key:Space wait:0.2 hold:D wait:0.5 release:D key:Space wait:3 expect:won=1 key:N wait:0.3 expect:scene=level-2.scene"
 
-# Every star, then the rocket: lift-off and the win banner.
-run "every star and home" \
-    "wait:0.2 place:hero=-3.12,1.8 wait:0.2 place:hero=7.5,5.7 wait:0.2 place:hero=6.68,-0.26 wait:0.2 place:hero=15.0,-4.1 wait:0.2 place:hero=11.03,-9.32 wait:0.2 place:hero=16.3,-8.6 wait:0.2 place:hero=17.49,1.36 wait:0.2 expect:stars=7 place:hero=22.63,6.59 wait:0.2 expect:won=1 wait:2.5 shot:won"
+# Every level, finished with every star (written by tools/level.py).
+source "$here/tests/solutions.sh"
 
 exit "$failed"

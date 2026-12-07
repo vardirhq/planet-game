@@ -1,33 +1,88 @@
-// The camera rides with Pip and turns so Pip's feet always point down.
-script Follow {
-    @export let target_name: String = "Hero";
-    @export let smoothing: number = 6.0;
-    @export let turning: number = 3.5;
-    var target: Entity = null;
+// A launcher on a planet's surface, holding one rocket.
+script Launcher {
+    @export let power: number = 8.0;
+    // Seconds of flight the dotted preview shows.
+    @export let preview: number = 2.0;
+    // Where it stands on its planet, in degrees: 0 is the planet's right, 90 its top.
+    @export let deg: number = 90.0;
+    @export let rocket_name: String = "";
+    @export let arrow_name: String = "";
+    var planet: Entity = null;
+    var used: bool = false;
+    var aiming: bool = false;
+    var aim: number = 0.0;
+    var rocket: Entity = null;
+    var arrow: Entity = null;
 
     fn start() {
-        this.target = World.find(this.target_name);
-        let p = this.target.transform.position;
-        this.transform.position.x = p.x;
-        this.transform.position.y = p.y;
+        this.rocket = World.find(this.rocket_name);
+        this.arrow = World.find(this.arrow_name);
+        var best = 1000000.0;
+        let me = Vec2(this.transform.position.x, this.transform.position.y);
+        for p in World.with_tag("planet") {
+            let gap = me.distance(body_pos(p, 0.0)) - body_radius(p);
+            if gap < best {
+                best = gap;
+                this.planet = p;
+            }
+        }
     }
 
     fn update(dt: number) {
-        var p = this.target.transform.position;
-        var turn = this.target.transform.rotation_z;
-        if Game.won > 0.0 {
-            let rocket = World.find("Rocket");
-            p = rocket.transform.position;
-            turn = rocket.transform.rotation_z;
-        }
-        this.transform.position.x = approach(this.transform.position.x, p.x, this.smoothing, dt);
-        this.transform.position.y = approach(this.transform.position.y, p.y, this.smoothing, dt);
-        let now = this.transform.rotation_z;
-        this.transform.rotation_z = now + wrap_angle(turn - now) * min(1.0, this.turning * dt);
+        World.set_active(this.rocket, !this.used);
+        World.set_active(this.arrow, this.aiming);
+        // The rocket leans the way it is aimed; positive aim is clockwise.
+        let lean = -this.aim * PI / 180.0;
+        if !this.aiming { this.aim = approach(this.aim, 0.0, 6.0, dt); }
+        this.rocket.transform.rotation_z = lean;
+        this.arrow.transform.rotation_z = lean;
     }
 }
 
-// A star turns and bobs where it floats.
+// The camera. While Pip walks it rides along and turns so Pip's feet point
+// down; while Pip aims or flies it pulls back to show the whole level.
+script Follow {
+    @export let walk_size: number = 12.0;
+    @export let overview_x: number = 0.0;
+    @export let overview_y: number = 0.0;
+    @export let overview_size: number = 20.0;
+    var hero: Entity = null;
+    var ship: Entity = null;
+    var size: number = 12.0;
+    var clock: number = 0.0;
+
+    fn start() {
+        this.hero = World.find("Hero");
+        this.ship = World.find("Ship");
+        // Open on the whole level, then close in on Pip.
+        this.transform.position.x = this.overview_x;
+        this.transform.position.y = this.overview_y;
+        this.size = this.overview_size;
+    }
+
+    fn update(dt: number) {
+        // The level is shown whole for a moment before closing in on Pip.
+        this.clock += dt;
+        var x = this.hero.transform.position.x;
+        var y = this.hero.transform.position.y;
+        var turn = this.hero.transform.rotation_z;
+        var size = this.walk_size;
+        if this.clock < 1.2 || Hero.on(this.hero).mode != Mode.Walk {
+            x = this.overview_x;
+            y = this.overview_y;
+            turn = 0.0;
+            size = this.overview_size;
+        }
+        this.transform.position.x = approach(this.transform.position.x, x, 4.0, dt);
+        this.transform.position.y = approach(this.transform.position.y, y, 4.0, dt);
+        let now = this.transform.rotation_z;
+        this.transform.rotation_z = now + wrap_angle(turn - now) * min(1.0, 3.5 * dt);
+        this.size = approach(this.size, size, 3.0, dt);
+        Camera.orthographic_size(this.entity, this.size);
+    }
+}
+
+// A star turns and pulses where it floats.
 script Spinner {
     @export let speed: number = 1.6;
     var clock: number = 0.0;
@@ -44,32 +99,5 @@ script Spinner {
         let s = this.base * (1.0 + 0.12 * sin(this.clock * 4.0));
         this.transform.scale.x = s;
         this.transform.scale.y = s;
-    }
-}
-
-// The way home. Once every star is in, Pip climbs aboard and it lifts off.
-script Rocket {
-    var speed: number = 0.0;
-    var flame: Entity = null;
-    var clock: number = 0.0;
-
-    fn start() {
-        this.flame = World.find("Rocket Flame");
-        World.set_active(this.flame, false);
-    }
-
-    fn update(dt: number) {
-        if Game.won <= 0.0 { return; }
-        this.clock += dt;
-        World.set_active(this.flame, true);
-        this.flame.transform.scale.y = 0.8 + 0.3 * abs(sin(this.clock * 30.0));
-        if this.clock < 0.8 {
-            Camera.impact(0.2);
-            return;
-        }
-        this.speed += 9.0 * dt;
-        let a = this.transform.rotation_z + PI * 0.5;
-        this.transform.position.x += cos(a) * this.speed * dt;
-        this.transform.position.y += sin(a) * this.speed * dt;
     }
 }

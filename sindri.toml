@@ -2,7 +2,15 @@ format_version = 1
 
 [project]
 name = "Tiny Worlds"
-main_scene = "main.scene"
+main_scene = "title.scene"
+scenes = [
+  "level-1.scene",
+  "level-2.scene",
+  "level-3.scene",
+  "level-4.scene",
+  "level-5.scene",
+  "level-6.scene",
+]
 
 # The font's licence travels with the game.
 [assets]

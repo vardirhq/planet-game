@@ -49,11 +49,13 @@ jobs:
         working-directory: sindri-engine
         run: cargo check --package sindri-editor
 
-      - name: Level generator matches the scene
+      # The generator also flies every level's solution and refuses one that
+      # cannot be finished.
+      - name: Level generator proves the levels and matches the scenes
         working-directory: planet-game
         run: |
           python3 tools/level.py
-          git diff --exit-code -- main.scene
+          git diff --exit-code -- '*.scene' tests/solutions.sh
 
       - name: Type-check Tiny Worlds Decay
         working-directory: sindri-engine
@@ -81,12 +83,14 @@ jobs:
         working-directory: sindri-engine
         run: cargo run --package sindri-export --bin sindri-export -- ../planet-game "$RUNNER_TEMP/planet-export" --build-id "$GITHUB_SHA"
 
-      - name: Verify export contains the scene, scripts and font
+      - name: Verify export contains every scene, script and the font
         shell: bash
         run: |
           test -f "$RUNNER_TEMP/planet-export/index.html"
           for script in hero game world hud; do
             find "$RUNNER_TEMP/planet-export/assets" -type f -path "*/scripts/$script.decay" -print -quit | grep -q .
           done
-          find "$RUNNER_TEMP/planet-export/assets" -type f -name 'main.scene' -print -quit | grep -q .
+          for scene in title level-1 level-2 level-3 level-4 level-5 level-6; do
+            find "$RUNNER_TEMP/planet-export/assets" -type f -name "$scene.scene" -print -quit | grep -q .
+          done
           find "$RUNNER_TEMP/planet-export/assets" -type f -path '*/fonts/ChakraPetch-Bold.ttf' -print -quit | grep -q .

@@ -1,6 +1,6 @@
-// Opens the exported game in Chromium at desktop and phone sizes, checks it
-// starts cleanly, and that Pip visibly walks and jumps: the camera follows Pip,
-// so the planets in view move and turn.
+// Opens the exported game in Chromium at desktop and phone sizes, checks the
+// level select starts cleanly, that PLAY opens the first level, and that Pip
+// visibly walks there: the camera follows Pip, so the view moves and turns.
 import { chromium } from 'playwright';
 import { PNG } from 'pngjs';
 import { mkdir } from 'node:fs/promises';
@@ -69,29 +69,40 @@ try {
     await page.waitForTimeout(1500);
     const canvas = page.locator('#sindri-canvas');
     const start = await canvas.screenshot({ path: `${out}/${name}-start.png` });
-    assert(greenPixels(start) > 500, name + ': Meadow, the home planet, must be on screen');
+    assert(greenPixels(start) > 500, name + ': the title planet must be on screen');
 
+    const box = await canvas.boundingBox();
+    // An overlay point: 0 is the middle, one unit is half the canvas height.
+    const at = (x, y) => [box.x + box.width / 2 + x * box.height / 2,
+      box.y + box.height / 2 - y * box.height / 2];
+    let level;
     if (mobile) {
-      // Hold the on-screen right button, as a thumb would.
-      const box = await canvas.boundingBox();
-      const x = box.x + box.width / 2 - 0.16 * box.height / 2;
-      const y = box.y + box.height / 2 + 0.82 * box.height / 2;
       const session = await context.newCDPSession(page);
       const touch = (type, points) => session.send('Input.dispatchTouchEvent', { type, touchPoints: points });
-      await touch('touchStart', [{ x, y, id: 1 }]);
+      const [px, py] = at(0, -0.72);
+      await touch('touchStart', [{ x: px, y: py, id: 1 }]);
+      await page.waitForTimeout(100);
+      await touch('touchEnd', []);
+      await page.waitForTimeout(2500);
+      level = await canvas.screenshot({ path: `${out}/${name}-level.png` });
+      // Hold the on-screen right button, as a thumb would.
+      const [rx, ry] = at(-0.16, -0.82);
+      await touch('touchStart', [{ x: rx, y: ry, id: 2 }]);
       await page.waitForTimeout(900);
       await touch('touchEnd', []);
     } else {
-      await canvas.click();
-      await page.keyboard.down('d');
-      await page.waitForTimeout(700);
+      await canvas.click({ position: { x: 10, y: 10 } });
       await page.keyboard.press('Space');
-      await page.waitForTimeout(400);
+      await page.waitForTimeout(2500);
+      level = await canvas.screenshot({ path: `${out}/${name}-level.png` });
+      await page.keyboard.down('d');
+      await page.waitForTimeout(900);
       await page.keyboard.up('d');
     }
+    assert(difference(start, level) > 0.02, name + ': PLAY must open a level');
     await page.waitForTimeout(600);
     const moved = await canvas.screenshot({ path: `${out}/${name}-moved.png` });
-    const change = difference(start, moved);
+    const change = difference(level, moved);
     console.log(`${name}: ${(change * 100).toFixed(1)}% of the view changed after moving`);
     assert(change > 0.02, name + ': moving Pip must visibly move the view');
     assert.deepEqual(errors, [], name + ': playing must not raise errors');

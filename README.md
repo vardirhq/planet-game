@@ -1,18 +1,40 @@
 # Tiny Worlds
 
-A small 2D planet platformer made with [Sindri](https://github.com/vardirhq/sindri-engine).
-Pip the astronaut runs and jumps around tiny round planets. Each planet pulls
-Pip towards its centre, so you can walk all the way round one, and a jump from
-its edge can drop you onto the next. Collect every star, then reach the rocket
-to fly home.
+A small 2D rocket puzzle game made with [Sindri](https://github.com/vardirhq/sindri-engine).
+Pip the astronaut is a long way from home. Each level is a little solar system:
+walk round your world to a launcher, aim, and launch. The rocket's path bends
+with every planet's pull, so getting home means going round planets, using a
+heavy world as a slingshot, keeping clear of the sun, and timing a launch at a
+moving moon.
 
-- **Move:** A / D or the arrow keys. On a phone, use the on-screen < and > buttons.
-- **Jump:** Space, W or Up, or the JUMP button.
-- **Launch pads** (teal) throw Pip much higher. One of them is the only way to
-  reach the last planet.
-- **Spikes** and drifting off into empty space send Pip back to the last safe
-  landing.
-- **R** restarts.
+Six levels, each teaching one idea:
+
+1. **First Flight**: aim and launch.
+2. **In the Way**: a planet's pull bends the flight round it.
+3. **Stepping Stones**: land on a middle world and launch again from there.
+4. **Slingshot**: home is behind a heavy world, so let it swing you round.
+5. **Sun Dance**: the sun pulls hard and burns.
+6. **Moving Target**: home is a moon, so launch when it comes round.
+
+Every level has three stars: one to walk to, and two in space that only the
+right flight passes through. Each launcher holds one rocket. A rocket lost in
+space or burnt by the sun comes back to its pad so you can try again; the stars
+it took go back too. The level select keeps your best stars and opens each
+level once the one before is done.
+
+## Controls
+
+| | Keyboard | Touch |
+| --- | --- | --- |
+| Walk round a planet | A / D or arrows | < and > |
+| Jump, board a launcher, launch | Space, W or Up | JUMP / LAUNCH |
+| Aim (on a launcher) | A / D | < and > |
+| Step off a launcher | S or Down | OUT |
+| Restart the level | R | R |
+| Level select | Escape or L | MENU |
+| Next level, when home | N or Enter | NEXT |
+
+The dotted line is the start of the flight. Later levels show less of it.
 
 ## Run locally
 
@@ -25,38 +47,57 @@ cargo run --package sindri-player -- ../planet-game   # play it
 cargo run --package sindri-editor -- ../planet-game   # open it in the editor
 ```
 
+## Making levels
+
+Levels are data in `tools/levels.py`: planets (size, colour, how dense, whether
+it is a sun, an orbit for a moon), launchers (where, how hard they throw, and
+how much preview they show), stars, and a solution. Run
+`python3 tools/level.py` to write `title.scene` and `level-N.scene`; don't edit
+the scenes by hand.
+
+The generator flies each solution through `tools/flight.py`, a Python copy of
+the game's flight. It refuses a level whose solution doesn't land where it
+should, or whose aim is too close to the edge of what works. It places the
+space stars on the solution's own path, and writes `tests/solutions.sh` so
+the tests can replay each solution in the real game. CI fails if the scenes and
+the generator disagree.
+
+The flight is the same in both places: a fixed 60 steps a second, whatever the
+frame rate. Each planet pulls with `12 * mass / distance²`, where a planet's
+mass is `radius² * density`. If you change a constant, change it in
+`scripts/game.decay` and `tools/flight.py` together.
+
 ## Layout
 
-- `main.scene`: the level. It is written by `tools/level.py`, so change the
-  numbers there and run `python3 tools/level.py` instead of editing the scene by
-  hand. The generator also checks that every hop between planets can be made,
-  by a normal jump or from a pad. CI fails if the scene and the generator
-  disagree.
-- `scripts/hero.decay`: Pip, with planet gravity, running, jumping, pads,
-  spikes, stars and the rocket.
-- `scripts/world.decay`: the camera that follows Pip and turns with Pip, the
-  spinning stars, and the rocket's lift-off.
-- `scripts/hud.decay`, `scripts/game.decay`: the score, the clock, messages,
-  and the state the game shares.
-- `tests/play.sh`: headless gameplay runs through `sindri play run`: a hop
-  between planets, spikes, getting lost in space, the launch pad, and a full
-  run to lift-off.
+- `title.scene`, `level-1.scene` … `level-6.scene`: written by `tools/level.py`.
+- `scripts/hero.decay`: Pip walking (each planet pulls Pip to its centre),
+  boarding, aiming, the preview, and the rocket's flight.
+- `scripts/game.decay`: shared state, the flight constants, and `Body`
+  (planets, suns and orbiting moons).
+- `scripts/world.decay`: launchers, the camera (it follows Pip while walking and
+  shows the whole level while aiming or flying), and spinning stars.
+- `scripts/hud.decay`: the level's interface, saved progress, and the title's
+  level select.
+- `tests/play.sh`: headless runs through `sindri play run`: the title, walking,
+  a lost rocket, the sun, going on to the next level, and every level finished
+  with every star.
 - `tests/web/play.mjs`: the exported game in Chromium at desktop and phone
-  sizes, with keyboard and touch.
+  sizes, from the title into a level, with keyboard and touch.
 
-## How gravity works
+## Engine gaps this works around
 
-Sindri's 2D physics world has one gravity direction for the whole scene, so Pip
-does not use it. `Hero` works out its own: the planet whose surface is nearest,
-within 4.5 units, pulls Pip towards its centre. Pip's feet, and the camera,
-turn to face that planet. Point and radial gravity, and a character controller
-whose "up" can turn, are gaps in the engine that this game works around.
+Sindri's 2D physics has one gravity direction for the whole scene. So walking
+on round planets and the rockets' many-planet gravity are both worked out in
+Decay, not by the physics engine. Point or radial gravity, and a character
+controller whose "up" can turn, would let a game like this use the engine's own
+physics.
 
 ## Checks
 
 From the engine checkout (with a `sindri` CLI built by `cargo build -p sindri-cli`):
 
 ```bash
+python3 ../planet-game/tools/level.py
 cargo run --quiet --package decay-lsp -- --check ../planet-game
 target/debug/sindri project check ../planet-game
 ../planet-game/tests/play.sh "$PWD/target/debug/sindri"

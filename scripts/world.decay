@@ -146,6 +146,24 @@ script Follow {
     }
 }
 
+// A comet crossing the far sky. It drifts along `heading` (radians from
+// rightwards) and, once `span` past the level's middle, comes round again.
+script Comet {
+    @export let speed: number = 1.5;
+    @export let heading: number = 0.0;
+    @export let centre_x: number = 0.0;
+    @export let centre_y: number = 0.0;
+    @export let span: number = 20.0;
+
+    fn update(dt: number) {
+        this.transform.position.x += cos(this.heading) * this.speed * dt;
+        this.transform.position.y += sin(this.heading) * this.speed * dt;
+        if this.transform.position.x - this.centre_x > this.span {
+            this.transform.position.x = this.centre_x - this.span;
+        }
+    }
+}
+
 // A star turns and pulses where it floats.
 script Spinner {
     @export let speed: number = 1.6;

@@ -73,6 +73,13 @@ script Hero {
     var carrying: bool = false;
     var pack: Entity = null;
     var buddy: Entity = null;
+    // How Pip feels: squashed on landing, stretched on a jump, looking round
+    // after arriving somewhere new, and trembling near a sun.
+    var squash: number = 0.0;
+    var wonder: number = 0.0;
+    var dust: Entity = null;
+    var burst: Entity = null;
+    var suns: List<Entity> = [];
     var ui: Map<String, Entity> = [:];
 
     fn start() {
@@ -81,6 +88,8 @@ script Hero {
         this.flame = World.find("Ship Flame");
         this.pack = World.find("Hero Battery");
         this.buddy = World.find("Hero Buddy");
+        this.dust = World.find("Hero Dust");
+        this.burst = World.find("Burst");
         // Found once, as the HUD finds its own: a name looked up later can
         // find a switched-off button of a level played earlier.
         for name in ["Left Button", "Right Button", "Less Button", "More Button",
@@ -88,6 +97,10 @@ script Hero {
             this.ui[name] = World.find(name);
         }
         this.planets = World.with_tag("planet");
+        this.suns = [];
+        for p in this.planets {
+            if Body.on(p).sun { this.suns.push(p); }
+        }
         this.rocks = World.with_tag("rock");
         this.stars = World.with_tag("star");
         this.dots = World.with_tag("dot");
@@ -172,6 +185,7 @@ script Hero {
             if l.dead && !l.powered && this.carrying {
                 // Walking up with a battery fits it.
                 l.powered = true;
+                Audio.play("audio/pickup.wav", 0.5);
                 this.carrying = false;
                 World.set_active(this.pack, false);
                 say("Fixed! Space to board the rocket", 2.0);
@@ -192,6 +206,7 @@ script Hero {
             if jump {
                 let target = Body.on(Switch.on(lever).target);
                 target.off = !target.off;
+                Audio.play("audio/switch.wav", 0.5);
                 if target.off { say("Its pull is off", 2.0); }
                 else { say("Its pull is back on", 2.0); }
                 Camera.impact(0.15);
@@ -209,6 +224,9 @@ script Hero {
             rise = 0.0;
             if jump {
                 rise = this.jump_speed;
+                this.squash = -0.25;
+                Effects.emit(this.dust, 5);
+                Audio.play("audio/jump.wav", 0.35);
                 this.grounded = false;
             }
         } else if pulled {
@@ -228,6 +246,9 @@ script Hero {
                 if falling < 0.0 { this.vel = this.vel - normal * falling; }
                 if planet == this.home && !this.grounded && falling <= 0.5 {
                     this.grounded = true;
+                    this.squash = 0.3;
+                    Effects.emit(this.dust, 8);
+                    Audio.play("audio/land.wav", 0.35);
                 }
                 if Body.on(planet).sun {
                     say("Too hot! Keep off the sun", 2.0);
@@ -247,6 +268,7 @@ script Hero {
             Game.won = 1.0;
             this.mode = Mode.Done;
             say("Home!", 2.0);
+            Audio.play("audio/home.wav", 0.6);
             Camera.impact(0.4);
         }
     }
@@ -269,10 +291,27 @@ script Hero {
         let target = atan2(this.up.y, this.up.x) - PI * 0.5;
         this.angle += wrap_angle(target - this.angle) * min(1.0, 12.0 * dt);
         this.transform.rotation_z = this.angle;
-        this.look.transform.scale.x = this.facing;
+        // Just arrived: look one way, then the other, then carry on.
+        this.wonder = max(0.0, this.wonder - dt);
+        var face = this.facing;
+        if this.wonder > 0.0 && move == 0.0 {
+            face = 1.0;
+            if this.wonder % 0.9 < 0.45 { face = -1.0; }
+        }
+        this.squash = approach(this.squash, 0.0, 9.0, dt);
+        this.look.transform.scale.x = face * (1.0 + this.squash * 0.5);
+        this.look.transform.scale.y = 1.0 - this.squash;
         if this.grounded && move != 0.0 { this.stride += dt * 14.0; }
         else { this.stride = 0.0; }
         this.look.transform.position.y = abs(sin(this.stride)) * 0.08;
+        // Too near a sun, Pip trembles.
+        var shiver = 0.0;
+        for s in this.suns {
+            if here().distance(body_pos(s, Game.time)) - body_radius(s) < 2.5 {
+                shiver = sin(Game.time * 70.0) * 0.035;
+            }
+        }
+        this.look.transform.position.x = shiver;
     }
 
     // ---- Aiming --------------------------------------------------------
@@ -378,6 +417,9 @@ script Hero {
         World.set_active(this.flame, true);
         show_ship();
         this.mode = Mode.Fly;
+        // Space is quiet: the music drops while the rocket flies.
+        Audio.set_volume("music", 0.3);
+        Audio.play("audio/launch.wav", 0.5);
         // The shake comes last, as everywhere here: it is only for show, and
         // nothing that decides what happens next may wait behind it.
         Camera.impact(0.3);
@@ -394,6 +436,7 @@ script Hero {
                 World.set_active(star, false);
                 this.taken.push(star);
                 Game.stars += 1.0;
+                Audio.play("audio/star.wav", 0.45);
             }
             if smashed(this.flight, this.rocks) != null {
                 fail("Smashed by an asteroid! Mind the gaps");
@@ -441,6 +484,7 @@ script Hero {
         let n = (this.flight.pos - c).normalized;
         let r = body_radius(planet);
         World.set_active(this.flame, false);
+        puff(this.flight.pos, 14);
         this.ship.transform.position.x = c.x + n.x * (r + 0.55);
         this.ship.transform.position.y = c.y + n.y * (r + 0.55);
         this.ship.transform.rotation_z = atan2(n.y, n.x) - PI * 0.5;
@@ -451,6 +495,8 @@ script Hero {
         if Body.on(planet).home {
             Game.won = 1.0;
             this.mode = Mode.Done;
+            Audio.set_volume("music", 1.0);
+            Audio.play("audio/home.wav", 0.6);
             Camera.impact(0.4);
             return;
         }
@@ -466,6 +512,10 @@ script Hero {
         this.mode = Mode.Walk;
         World.set_active(this.look, true);
         say("Landed! Find a launcher to go on", 2.5);
+        this.squash = 0.3;
+        this.wonder = 1.8;
+        Audio.set_volume("music", 1.0);
+        Audio.play("audio/land.wav", 0.5);
         Camera.impact(0.4);
     }
 
@@ -478,7 +528,10 @@ script Hero {
             Game.stars -= 1.0;
         }
         this.taken = [];
+        puff(this.flight.pos, 24);
         World.set_active(this.ship, false);
+        Audio.set_volume("music", 1.0);
+        Audio.play("audio/fail.wav", 0.45);
         Launcher.on(this.launcher).used = false;
         Launcher.on(this.launcher).aiming = true;
         this.mode = Mode.Aim;
@@ -501,6 +554,7 @@ script Hero {
         for star in World.within_radius("star", Vec3(pos.x, pos.y, 0.0), STAR_REACH) {
             World.set_active(star, false);
             Game.stars += 1.0;
+            Audio.play("audio/star.wav", 0.45);
             Camera.impact(0.15);
         }
     }
@@ -512,6 +566,7 @@ script Hero {
                 World.set_active(cell, false);
                 this.carrying = true;
                 World.set_active(this.pack, true);
+                Audio.play("audio/pickup.wav", 0.5);
                 say("Got a battery! Take it to the dead launcher", 2.5);
                 Camera.impact(0.15);
                 break;
@@ -520,10 +575,18 @@ script Hero {
         for friend in World.within_radius("friend", Vec3(pos.x, pos.y, 0.0), 0.9) {
             World.set_active(friend, false);
             Game.rescued += 1.0;
+            Audio.play("audio/pickup.wav", 0.5);
             World.set_active(this.buddy, true);
             say("Found you! Now let's go home", 2.5);
             Camera.impact(0.2);
         }
+    }
+
+    // A burst of sparks where a rocket lands or breaks up.
+    fn puff(at: Vec2, count: number) {
+        this.burst.transform.position.x = at.x;
+        this.burst.transform.position.y = at.y;
+        Effects.emit(this.burst, count);
     }
 
     fn everyone_aboard() -> bool {

@@ -24,6 +24,12 @@ scenes = [
   "level-18.scene",
 ]
 
-# The font's licence travels with the game.
+# The font's licence travels with the game, and the sounds scripts play by
+# name (made by tools/sounds.py).
 [assets]
-include = ["fonts/Fonts-OFL.txt"]
+include = [
+  "fonts/Fonts-OFL.txt",
+  "audio/fail.wav", "audio/home.wav", "audio/jump.wav", "audio/land.wav",
+  "audio/launch.wav", "audio/pickup.wav", "audio/space.wav", "audio/star.wav",
+  "audio/switch.wav",
+]

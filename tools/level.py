@@ -14,7 +14,7 @@ import random
 from pathlib import Path
 
 import flight
-from levels import BLUE, GREEN, GREY, HOME, ICE, LEVELS, ORANGE, PURPLE, TEAL, WORLDS, rocks
+from levels import BLUE, GREEN, GREY, HOME, ICE, LEVELS, ORANGE, PURPLE, TEAL, WORLD_LEVELS, WORLDS, rocks
 from looks import paint
 from scene import Scene, colour, particles, script, shape, text, transform, ui_shape
 
@@ -29,18 +29,20 @@ MARGIN = 3
 STAR_SLACK = 2
 
 
-def environment(s):
+def environment(s, space=(0.05, 0.04, 0.12)):
     s.add("environment", "Environment", env={"sindri.environment": {
-        "background": colour((0.05, 0.04, 0.12)),
+        "background": colour(space),
         "shadows": {"enabled": False, "map_size": 1024, "distance": 32.0, "bias": 0.002},
     }})
 
 
-def sky(s, rng, x0, y0, x1, y1, count):
-    """The far sky: stars, a few soft nebulae, distant galaxies and a passing comet."""
+def sky(s, rng, x0, y0, x1, y1, count, theme=None):
+    """The far sky: stars, a few soft nebulae, distant galaxies and a passing comet,
+    in the colours of the level's world."""
+    theme = theme or WORLD_LEVELS[0][3]
     for i in range(3):
         x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
-        hue = rng.choice([(0.5, 0.3, 0.9), (0.2, 0.5, 0.9), (0.9, 0.3, 0.6), (0.2, 0.8, 0.7)])
+        hue = rng.choice(theme["nebulae"])
         # Many faint layers, largest first, so its edge fades rather than stops.
         for j in range(7):
             k = rng.uniform(4, 10) * (1 - j * 0.09)
@@ -54,7 +56,7 @@ def sky(s, rng, x0, y0, x1, y1, count):
         gid = s.add(f"galaxy-{i}", "Galaxy", transform(x, y, -1.1, 1, 1, tilt))
         for j, (w, h, a) in enumerate([(3.2, 1.0, 0.07), (2.0, 0.6, 0.12), (0.6, 0.35, 0.5)]):
             s.add(f"galaxy-{i}-{j}", "Galaxy Glow", transform(0, 0, 0, w, h), parent=gid,
-                  look=shape("ellipse", (0.85, 0.8, 1.0, a), layer=0, blend="add"))
+                  look=shape("ellipse", (*theme["galaxies"], a), layer=0, blend="add"))
     for i in range(count):
         x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
         size = rng.choice([0.06, 0.08, 0.1, 0.14])
@@ -412,7 +414,8 @@ def battery_look(s, parent, layer=6):
 
 def hud(s, n, level):
     s.add("hud", "Hud", hud=script("scripts/hud.decay", "Hud", level=float(n + 1),
-                                    title=level["title"], hint=level["hint"]))
+                                    label=level["label"], title=level["title"],
+                                    hint=level["hint"]))
     s.add("top-panel", "Top Panel", transform(0, 0.855, 0, 0.7, 0.21),
           panel=ui_shape((0.05, 0.04, 0.14, 0.75), radius=0.25))
     s.add("level-title", "Level Title", transform(0, 0.91, 0),
@@ -458,7 +461,7 @@ def level_scene(n, level):
     s = Scene(f"{n + 1}  {level['title']}")
     bodies = level["bodies"]
     min_x, min_y, max_x, max_y = bounds(level)
-    environment(s)
+    environment(s, level["theme"]["space"])
     s.add("camera", "Camera", transform((min_x + max_x) / 2, (min_y + max_y) / 2, 10.0),
           cam={"sindri.camera": {"projection": "orthographic", "vertical_size": 20.0,
                                  "near": 0.1, "far": 100.0, "fit": "shorter"}},
@@ -471,7 +474,7 @@ def level_scene(n, level):
                         # Tall levels leave room above and below for the interface.
                         overview_size=round(max(max_x - min_x + 3.0,
                                                 (max_y - min_y) * 1.3 + 2.0), 3)))
-    sky(s, rng, min_x - 16, min_y - 16, max_x + 16, max_y + 16, 220)
+    sky(s, rng, min_x - 16, min_y - 16, max_x + 16, max_y + 16, 220, level["theme"])
 
     for i, b in enumerate(bodies):
         pid = f"planet-{i}"
@@ -609,8 +612,8 @@ SCENERY = [
      (GREY, 6.4, 3.0, 0.35), (GREY, 9.0, 3.2, 0.3), (GREY, -9.2, -1.0, 0.45),
      (GREY, 9.4, -1.6, 0.4)],
     [(ICE, 0, -11.5, 6.5), (TEAL, 7.6, 4.3, 1.5), (PURPLE, -7.8, 4.6, 0.9),
-     (GREEN, -9.3, -1.5, 1.1)],
-    [(PURPLE, 0, -11.5, 6.5), (HOME, 7.6, 4.4, 1.3), (ORANGE, -7.9, 4.6, 0.8),
+     (ICE, -9.3, -1.5, 1.1)],
+    [(PURPLE, 0, -11.5, 6.5), (HOME, 7.6, 4.4, 1.3), (GREY, -7.9, 4.6, 0.8),
      (TEAL, -9.4, -1.4, 1.0)],
 ]
 assert len(SCENERY) == len(WORLDS)
@@ -632,6 +635,10 @@ def galaxy_map(s, rng):
         page = f"page-{k + 1}"
         s.add(page, f"Page {k + 1}", transform(0, 0, 0),
               brain=script("scripts/hud.decay", "MapPage", first=float(first), last=float(last)))
+        # The world's own colour of space behind its page.
+        space = WORLD_LEVELS[k][3]["space"]
+        s.add(f"{page}-space", f"Page {k + 1} Space", transform(0, 0, -2.0, 60, 60), parent=page,
+              look=shape("rect", space, layer=-1))
         for j, ((fill, stroke, style), x, y, r) in enumerate(SCENERY[k]):
             b = dict(x=x, y=y, r=r, fill=fill, stroke=stroke, style=style, sun=style == "sun")
             planet(s, rng, f"{page}-world-{j}", f"Page {k + 1} World {j}", b, [], None, parent=page)
@@ -654,13 +661,14 @@ def galaxy_map(s, rng):
                   panel=ui_shape((*[c * 0.3 for c in rgb], 1.0), layer=108, radius=0.5),
                   button={"sindri.ui.button": {"label": ""}})
             s.add(f"{lid}-number", f"{lname} Number", transform(x, y + 0.013, 0), parent=page,
-                  label=text(str(n), 0.048, (*rgb, 1.0), layer=121))
+                  label=text(str(n - first + 1), 0.048, (*rgb, 1.0), layer=121))
             s.add(f"{lid}-stars", f"{lname} Stars", transform(x, y - 0.033, 0), parent=page,
                   label=text("", 0.022, (1.0, 0.86, 0.3), layer=121))
             s.add(f"{lid}-lock", f"{lname} Lock", transform(x, y, 0, 0.125, 0.125), parent=page,
                   panel=ui_shape((0.04, 0.03, 0.1, 0.72), layer=122, radius=0.5))
             s.add(f"{lid}-info", f"{lname} Info", transform(0, -0.33, 0), parent=page,
-                  label=text(f"{n}.  {LEVELS[n - 1]['title']}", 0.045, (*rgb, 1.0), layer=121))
+                  label=text(f"{LEVELS[n - 1]['label']}  {LEVELS[n - 1]['title']}", 0.045,
+                             (*rgb, 1.0), layer=121))
         dx = (k - (count - 1) / 2) * 0.05
         s.add(f"page-dot-{k + 1}", f"Page Dot {k + 1}", transform(dx, -0.47, 0, 0.022, 0.022),
               panel=ui_shape((1, 1, 1, 0.3), layer=110, radius=0.5))

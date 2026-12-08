@@ -8,6 +8,8 @@ shared fn level_scene(level: number) -> String {
 // A level's interface: score, messages, buttons and the end-of-level panel.
 script Hud {
     @export let level: number = 1.0;
+    // The level as the player sees it, world and stage: "2-3".
+    @export let label: String = "";
     @export let title: String = "";
     @export let hint: String = "";
     var hero: Entity = null;
@@ -29,7 +31,7 @@ script Hud {
             this.ui[name] = World.find(name);
         }
         World.set_active(el("Done Panel"), false);
-        Ui.set_text(el("Level Title"), this.level + "  " + this.title);
+        Ui.set_text(el("Level Title"), this.label + "  " + this.title);
         Hero.on(this.hero).message = this.hint;
         Hero.on(this.hero).message_time = 5.0;
     }
@@ -175,8 +177,10 @@ script Title {
         for i in 1..(LEVEL_COUNT + 1.0) {
             let level = i * 1.0;
             let button = World.find("Level " + level);
-            // Number keys reach levels 1 to 9; the rest are clicked.
-            let key = level <= 9.0 && Input.just_pressed("Digit" + level);
+            // Number keys reach the first nine levels of the page shown.
+            let stage = level - this.first + 1.0;
+            let key = level >= this.first && level <= this.last && stage <= 9.0
+                && Input.just_pressed("Digit" + stage);
             if level <= open && (Ui.is_pressed(button) || key) {
                 Scene.restart(level_scene(level));
                 return;

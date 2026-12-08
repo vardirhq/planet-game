@@ -10,6 +10,8 @@ STEP = 1.0 / 60.0          # fixed flight step, seconds
 G = 12.0                   # surface pull of a planet of mass r*r, units/s^2
 SHIP_RADIUS = 0.35
 WALL = 0.35                # how thick a hollow planet's shell is
+SHARK_SPEED = 3.0          # how fast a space shark swims after a rocket
+SHARK_REACH = 0.8          # and how near it has to get to eat it
 LAUNCH_HEIGHT = 0.9        # how far above the pad the rocket starts
 MAX_FLIGHT = 12.0          # seconds before a rocket is given up as lost
 AIM_RATE = 45.0            # degrees a second while A or D is held
@@ -73,14 +75,38 @@ def rock_pos(rock, t):
     return ox + math.cos(a) * radius, oy + math.sin(a) * radius
 
 
-def fly(bodies, start, stars, bounds, t0, source, rocks=(), off=frozenset()):
+class Flight(tuple):
+    """What fly() returns, (outcome, index, stars taken, path, seconds), and
+    where the level's shark got to (`shark`)."""
+    shark = None
+
+
+def swim(shark, x, y):
+    """One step of a shark swimming at a rocket at (x, y), as the game's swim()."""
+    sx, sy = shark
+    dx, dy = x - sx, y - sy
+    n = math.hypot(dx, dy)
+    if n < 0.0001:
+        return shark
+    k = min(n, SHARK_SPEED * STEP) / n
+    return sx + dx * k, sy + dy * k
+
+
+def fly(bodies, start, stars, bounds, t0, source, rocks=(), off=frozenset(), shark=None):
+    out = _fly(bodies, start, stars, bounds, t0, source, rocks, off, shark)
+    result = Flight(out[:5])
+    result.shark = out[5]
+    return result
+
+
+def _fly(bodies, start, stars, bounds, t0, source, rocks, off, shark):
     """Flies from `start` until it lands, burns, is smashed or is lost.
 
     Bodies whose index is in `off` have had their pull switched off; they are
     still solid. Returns (outcome, body or rock index or None, stars taken,
     path, seconds). outcome is "land", "sun", "home"
-    (back on its own planet), "rock", "wall" (the inside of a hollow planet's
-    shell) or "lost".
+    (back on its own planet), "rock", "eaten" (by the shark), "wall" (the
+    inside of a hollow planet's shell) or "lost".
     """
     x, y, vx, vy = start
     t = t0
@@ -108,31 +134,35 @@ def fly(bodies, start, stars, bounds, t0, source, rocks=(), off=frozenset()):
         for i, (sx, sy) in enumerate(stars):
             if math.hypot(sx - x, sy - y) < STAR_REACH:
                 taken.add(i)
+        if shark is not None:
+            shark = swim(shark, x, y)
         for i, rock in enumerate(rocks):
             rx, ry = rock_pos(rock, t)
             if math.hypot(rx - x, ry - y) < rock["size"] + SHIP_RADIUS:
-                return "rock", i, taken, path, t - t0
+                return "rock", i, taken, path, t - t0, shark
+        if shark is not None and math.hypot(shark[0] - x, shark[1] - y) < SHARK_REACH:
+            return "eaten", None, taken, path, t - t0, shark
         for i, b in enumerate(bodies):
             bx, by = body_pos(b, t)
             d = math.hypot(bx - x, by - y)
             if b.get("hollow"):
                 if b["r"] - WALL - SHIP_RADIUS < d < b["r"] + SHIP_RADIUS and not in_door(b, x, y, t):
                     if d < b["r"]:
-                        return "wall", i, taken, path, t - t0
+                        return "wall", i, taken, path, t - t0, shark
                     if i == source:
-                        return "home", i, taken, path, t - t0
-                    return "land", i, taken, path, t - t0
+                        return "home", i, taken, path, t - t0, shark
+                    return "land", i, taken, path, t - t0, shark
                 continue
             if d < b["r"] + SHIP_RADIUS:
                 if b.get("sun"):
-                    return "sun", i, taken, path, t - t0
+                    return "sun", i, taken, path, t - t0, shark
                 if i == source:
-                    return "home", i, taken, path, t - t0
-                return "land", i, taken, path, t - t0
+                    return "home", i, taken, path, t - t0, shark
+                return "land", i, taken, path, t - t0, shark
         if x < min_x - BOUNDS_MARGIN or x > max_x + BOUNDS_MARGIN \
                 or y < min_y - BOUNDS_MARGIN or y > max_y + BOUNDS_MARGIN:
-            return "lost", None, taken, path, t - t0
-    return "lost", None, taken, path, MAX_FLIGHT
+            return "lost", None, taken, path, t - t0, shark
+    return "lost", None, taken, path, MAX_FLIGHT, shark
 
 
 def power_after(launcher, frames):

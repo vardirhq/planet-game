@@ -21,6 +21,8 @@ struct Flight {
     pos: Vec2,
     vel: Vec2,
     t: number,
+    // Where the level's shark is, if it has one.
+    shark: Vec2,
 }
 
 script Hero {
@@ -56,7 +58,11 @@ script Hero {
     // Aiming and flying.
     var launcher: Entity = null;
     var aim: number = 0.0;
-    var flight: Flight = Flight(pos: Vec2(0.0, 0.0), vel: Vec2(0.0, 0.0), t: 0.0);
+    var flight: Flight = Flight(pos: Vec2(0.0, 0.0), vel: Vec2(0.0, 0.0), t: 0.0,
+        shark: Vec2(0.0, 0.0));
+    var shark: Entity = null;
+    var shark_from: Vec2 = Vec2(0.0, 0.0);
+    var preview_shark: Vec2 = Vec2(0.0, 0.0);
     var source: Entity = null;
     var flown: number = 0.0;
     var owed: number = 0.0;
@@ -115,6 +121,7 @@ script Hero {
             if Body.on(p).sun { this.suns.push(p); }
         }
         this.rocks = World.with_tag("rock");
+        for shark in World.with_tag("shark") { this.shark = shark; }
         this.stars = World.with_tag("star");
         this.dots = World.with_tag("dot");
         for dot in this.dots { World.set_active(dot, false); }
@@ -416,8 +423,12 @@ script Hero {
         let c = body_pos(planet, t);
         let r = body_radius(planet) + LAUNCH_HEIGHT;
         let d = up - this.aim * PI / 180.0;
+        var shark = Vec2(0.0, 0.0);
+        if this.shark != null {
+            shark = Vec2(this.shark.transform.position.x, this.shark.transform.position.y);
+        }
         return Flight(pos: Vec2(c.x + cos(up) * r, c.y + sin(up) * r),
-            vel: Vec2(cos(d), sin(d)) * l.strength, t: t);
+            vel: Vec2(cos(d), sin(d)) * l.strength, t: t, shark: shark);
     }
 
     // The whole flight the rocket would make, to wherever it ends. The world
@@ -439,7 +450,7 @@ script Hero {
                 ended = true;
                 landed = !Body.on(hit).sun && hit != l.planet;
             }
-            if smashed(f, this.rocks) != null || out_of_bounds(f.pos) { ended = true; }
+            if smashed(f, this.rocks) != null || out_of_bounds(f.pos) || eaten(f) { ended = true; }
             if ended { break; }
             if (i + 1) % 6 == 0 && shown < this.dots.length {
                 let dot = this.dots[shown];
@@ -450,6 +461,7 @@ script Hero {
             }
         }
         for i in shown..this.dots.length { World.set_active(this.dots[i], false); }
+        this.preview_shark = f.shark;
         show_ghosts(f.t);
         var end = this.end_fail;
         if landed { end = this.end_land; }
@@ -486,6 +498,12 @@ script Hero {
             g.transform.position.y = p.y;
             World.set_active(g, true);
         }
+        if this.shark != null {
+            let g = World.find(Shark.on(this.shark).ghost_name);
+            g.transform.position.x = this.preview_shark.x;
+            g.transform.position.y = this.preview_shark.y;
+            World.set_active(g, true);
+        }
         for pad in World.with_tag("launcher") {
             let l = Launcher.on(pad);
             if l.ghost_name == "" { continue; }
@@ -498,6 +516,22 @@ script Hero {
             g.transform.rotation_z = a - PI * 0.5;
             World.set_active(g, !l.used);
         }
+    }
+
+    fn put_shark(at: Vec2, facing: Vec2) {
+        this.shark.transform.position.x = at.x;
+        this.shark.transform.position.y = at.y;
+        // It faces what it chases, and never swims upside down.
+        let d = facing - at;
+        if d.length > 0.01 {
+            this.shark.transform.rotation_z = atan2(d.y, d.x);
+            Shark.on(this.shark).flip = 1.0;
+            if d.x < 0.0 { Shark.on(this.shark).flip = -1.0; }
+        }
+    }
+
+    fn eaten(f: Flight) -> bool {
+        return this.shark != null && f.shark.distance(f.pos) < SHARK_REACH;
     }
 
     fn hide_ghosts() {
@@ -522,6 +556,7 @@ script Hero {
         this.source = l.planet;
         this.flight = start_of_flight(Game.time);
         this.launched_at = Game.time;
+        this.shark_from = this.flight.shark;
         this.flown = 0.0;
         this.owed = 0.0;
         this.taken = [];
@@ -558,6 +593,14 @@ script Hero {
                 fail("Smashed by an asteroid! Mind the gaps");
                 Camera.impact(0.5);
                 return;
+            }
+            if this.shark != null {
+                put_shark(this.flight.shark, this.flight.pos);
+                if eaten(this.flight) {
+                    fail("Chomp! The shark got your rocket");
+                    Camera.impact(0.5);
+                    return;
+                }
             }
             let hit = touching(this.flight, this.planets);
             if hit != null {
@@ -658,6 +701,7 @@ script Hero {
         // world turns back to how it stood at the launch.
         Game.falls += 1.0;
         Game.time = this.launched_at;
+        if this.shark != null { put_shark(this.shark_from, this.flight.pos); }
         for star in this.taken {
             World.set_active(star, true);
             Game.stars -= 1.0;
@@ -775,7 +819,8 @@ fn advance(f: Flight, planets: List<Entity>) -> Flight {
         a = a + d * (PULL * body_mass(planet) / (d2 * sqrt(d2)));
     }
     let vel = f.vel + a * FLIGHT_STEP;
-    return Flight(pos: f.pos + vel * FLIGHT_STEP, vel: vel, t: f.t + FLIGHT_STEP);
+    let pos = f.pos + vel * FLIGHT_STEP;
+    return Flight(pos: pos, vel: vel, t: f.t + FLIGHT_STEP, shark: swim(f.shark, pos));
 }
 
 // The planet a rocket at this point of its flight has reached, if any.

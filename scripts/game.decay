@@ -28,6 +28,9 @@ shared const POWER_RATE: number = 3.0;
 shared const STAR_REACH: number = 0.75;
 shared const BOUNDS_MARGIN: number = 7.0;
 shared const SLIDE_TIME: number = 1.5;
+// A space shark swims after a flying rocket this fast, and eats it this near.
+shared const SHARK_SPEED: number = 3.0;
+shared const SHARK_REACH: number = 0.8;
 // How thick a hollow planet's shell is, inwards from its surface.
 shared const WALL: number = 0.35;
 
@@ -191,4 +194,27 @@ script Rock {
         this.transform.position.y = this.orbit_y + sin(a) * this.orbit_radius;
         this.transform.rotation_z += this.tumble * dt;
     }
+}
+
+// A space shark. It swims after a rocket while it flies, and stays wherever
+// it got to when the rocket lands. tools/flight.py swims it the same way.
+script Shark {
+    @export let ghost_name: String = "";
+    var anim: number = 0.0;
+    // -1 while it swims leftwards, so it is never upside down.
+    var flip: number = 1.0;
+
+    fn update(dt: number) {
+        // A lazy wag of the tail.
+        this.anim += dt;
+        this.transform.scale.y = this.flip * (1.0 + 0.06 * sin(this.anim * 5.0));
+    }
+}
+
+// One step of a shark swimming at a rocket.
+shared fn swim(shark: Vec2, rocket: Vec2) -> Vec2 {
+    let d = rocket - shark;
+    let n = d.length;
+    if n < 0.0001 { return shark; }
+    return shark + d * (min(n, SHARK_SPEED * FLIGHT_STEP) / n);
 }

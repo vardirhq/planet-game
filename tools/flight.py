@@ -169,6 +169,7 @@ def _fly(bodies, start, stars, bounds, t0, source, rocks, off, shark):
     """
     x, y, vx, vy = start
     portals = getattr(rocks, "portals", ())
+    winds = getattr(rocks, "winds", ())
     skip = -1
     t = t0
     taken = set()
@@ -186,6 +187,10 @@ def _fly(bodies, start, stars, bounds, t0, source, rocks, off, shark):
             f = G * mass(b) / (d2 * d)
             ax += dx * f
             ay += dy * f
+        for wx, wy, wr, wax, way in winds:
+            if math.hypot(x - wx, y - wy) < wr:
+                ax += wax
+                ay += way
         vx += ax * STEP
         vy += ay * STEP
         x += vx * STEP

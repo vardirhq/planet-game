@@ -62,6 +62,10 @@ nothing lands on it. A level with `needs_bounce` is checked to be impossible
 if its bouncy planets were ordinary ones. A planet with a negative `density`
 pushes rockets away instead of pulling them.
 
+`winds` are patches of solar wind, (x, y, radius, ax, ay) each: inside one a
+rocket is pushed steadily by (ax, ay), on top of every pull. A level with
+`needs_wind` is checked to be impossible without them.
+
 A planet with `recoil` (and a `slide` track) is kicked to the other end of
 its track whenever a rocket launched from it lands safely somewhere else.
 A boss with a `slide` flinches to the other end of its track at each hit,
@@ -110,6 +114,7 @@ class Hazards(list):
     """A level's asteroids, carrying its wormholes along with them: the two
     are what a flight meets besides planets."""
     portals = ()
+    winds = ()
 
 
 def rocks(level):
@@ -117,6 +122,7 @@ def rocks(level):
     as `portals`: a flat list, paired 0-1, 2-3 and so on."""
     out = Hazards()
     out.portals = [end for pair in level.get("wormholes", []) for end in pair]
+    out.winds = [tuple(w) for w in level.get("winds", [])]
     for b in level.get("belts", []):
         for k in range(b["count"]):
             if k in b["gaps"]:
@@ -1033,6 +1039,44 @@ LEVELS = [
         hits={0: 0, 1: 1, 2: 2},
         space_stars=[(3, 0.45)],
     ),
+    dict(
+        title="Tailwind",
+        hint="Your launcher is too weak to get home. Catch the solar wind",
+        bodies=[body(0, 0, 2.0, GREEN), body(16, 0, 1.8, HOME)],
+        start=(0, 150),
+        home=1,
+        launchers=[dict(body=0, deg=0, power=3.5)],
+        winds=[(7, 0, 4.0, 3, 0)],
+        needs_wind=True,
+        walk_stars=[(0, 100), (0, 250)],
+        solution=[(0, 0)],
+        space_stars=[(0, 0.5)],
+    ),
+    dict(
+        title="Crosswind",
+        hint="This launcher cannot turn, and the sun is in the way. Let the wind carry you round",
+        bodies=[body(0, 0, 2.0, GREEN), body(10, 0, 1.6, SUN, sun=True), body(18, 8, 1.6, HOME)],
+        start=(0, 150),
+        home=2,
+        launchers=[dict(body=0, deg=0, power=6.0, min_power=4.0, max_power=9.0, turns=False)],
+        winds=[(5, 0, 2.5, 0, 5)],
+        needs_wind=True,
+        walk_stars=[(0, 100), (0, 250)],
+        solution=[(0, 0, -15)],
+        space_stars=[(0, 0.6)],
+    ),
+    dict(
+        title="Headwind",
+        hint="A gale blows back at you. Find another way round",
+        bodies=[body(0, 0, 2.0, GREEN), body(8, 8, 1.4, ORANGE), body(16, 0, 1.8, HOME)],
+        start=(0, 150),
+        home=2,
+        launchers=[dict(body=0, deg=0, power=5.0), dict(body=1, deg=-45, power=4.0)],
+        winds=[(8, 0, 4.0, -9, 0)],
+        walk_stars=[(0, 200), (1, 90)],
+        solution=[(0, -62), (1, -26)],
+        space_stars=[(1, 0.5)],
+    ),
 ]
 
 
@@ -1109,6 +1153,11 @@ WORLD_LEVELS = [
      dict(space=(0.08, 0.03, 0.03),
           nebulae=[(1.0, 0.35, 0.25), (0.95, 0.6, 0.2), (0.6, 0.25, 0.4)],
           galaxies=(1.0, 0.8, 0.7), looks={})),
+    ("Solar Wind", (0.6, 0.85, 1.0), [
+        "Tailwind", "Crosswind", "Headwind"],
+     dict(space=(0.02, 0.05, 0.09),
+          nebulae=[(0.5, 0.8, 1.0), (0.9, 0.9, 1.0), (0.3, 0.5, 0.9)],
+          galaxies=(0.85, 0.95, 1.0), looks={})),
 ]
 for _level in LEVELS:
     for _b in _level["bodies"]:

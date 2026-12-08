@@ -121,6 +121,26 @@ def wormhole(s, i, pair):
               look=shape("ellipse", (0.02, 0.0, 0.06), (*rgb, 1.0), 0.1, layer=6))
 
 
+def wind(s, i, w, rng):
+    """A patch of solar wind: a pale disc with streaks blowing across it."""
+    x, y, r, ax, ay = w
+    id = f"wind-{i}"
+    s.add(id, f"Wind {i}", transform(x, y, 0.0), tags=["wind"],
+          brain=script("scripts/world.decay", "Wind", radius=float(r), ax=float(ax), ay=float(ay)))
+    s.add(f"{id}-disc", "Wind Disc", transform(0, 0, 0, 2 * r, 2 * r), parent=id,
+          look=shape("ellipse", (0.75, 0.9, 1.0, 0.06), (0.75, 0.9, 1.0, 0.25), 0.02 / r * 2,
+                     layer=1))
+    turn = math.atan2(ay, ax)
+    for k in range(int(r * 3)):
+        side = (k + 0.5) / int(r * 3) * 2 - 1      # across the patch, -1 to 1
+        chord = 2 * r * math.sqrt(1 - side * side)
+        s.add(f"{id}-streak-{k}", "Wind Streak", transform(0, 0, 0, 0.6, 0.06, turn), parent=id,
+              look=shape("rect", (0.85, 0.95, 1.0, 0.5), layer=2, corner_radius=0.5),
+              brain=script("scripts/world.decay", "Streak", side=side * r, chord=chord,
+                           start_at=float(rng.uniform(0, 1)), speed=float(math.hypot(ax, ay)) * 0.6,
+                           turn=turn))
+
+
 def clock(s, id, x, y):
     """A pocket clock floating in space: worth extra seconds on a rush level."""
     c = s.add(id, "Clock", transform(x, y, 0.0, 0.9, 0.9), tags=["clock"],
@@ -384,6 +404,12 @@ def solve(n, level):
         for li in range(len(level["launchers"])):
             assert ("land", level["home"]) not in every_shot(closed, li), \
                 f"level {n + 1}: launcher {li} reaches home without the wormhole"
+    if level.get("needs_wind"):
+        # Home is only reached with the wind's help.
+        calm = dict(level, winds=[])
+        for li in range(len(level["launchers"])):
+            assert ("land", level["home"]) not in every_shot(calm, li), \
+                f"level {n + 1}: launcher {li} reaches home without the wind"
     if level.get("needs_bounce"):
         # Home is only reached by bouncing.
         flat = dict(level, bodies=[dict(b, bouncy=False) for b in bodies])
@@ -983,6 +1009,8 @@ def level_scene(n, level):
               spin=script("scripts/world.decay", "Spinner", speed=0.0))
 
     asteroids(s, rng, level)
+    for i, w in enumerate(level.get("winds", [])):
+        wind(s, i, w, rng)
     for i, pair in enumerate(level.get("wormholes", [])):
         wormhole(s, i, pair)
     if level.get("shark"):
@@ -1067,6 +1095,8 @@ SCENERY = [
      (GREEN, 9.2, -1.2, 0.6), (BLUE, -9.4, -1.3, 0.8)],
     [(ORANGE, 0, -11.5, 6.5), (GREEN, -7.8, 4.3, 1.1), (BLUE, 7.7, 4.5, 1.0),
      (HOME, 9.3, -1.5, 0.6), (GREY, -9.2, -1.2, 0.7)],
+    [(BLUE, 0, -11.5, 6.5), (ORANGE, -7.6, 4.4, 1.0), (GREEN, 7.8, 4.5, 1.2),
+     (GREY, 9.2, -1.3, 0.5), (HOME, -9.3, -1.4, 0.7)],
 ]
 assert len(SCENERY) == len(WORLDS)
 

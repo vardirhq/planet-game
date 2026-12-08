@@ -128,3 +128,9 @@ run "level 63: Ping Pong" level-63.scene \
     "wait:0.3 place:hero=2.250,0.000 wait:0.4 key:Space wait:0.2 key:Space wait:1.07 wait:1.7 place:hero=6.475,-2.641 wait:0.4 key:Space wait:0.2 hold:D wait:0.4000 release:D key:Space wait:1.50 wait:1.7 place:hero=2.114,-7.230 wait:0.4 key:Space wait:0.2 hold:D wait:0.3000 release:D key:Space wait:6.90 wait:1.7 expect:won=1 expect:stars=3 wait:1.5 shot"
 run "level 64: Flinch" level-64.scene \
     "wait:0.3 place:hero=-0.451,2.561 wait:0.4 place:hero=-0.889,-2.443 wait:0.4 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 key:Space wait:1.48 wait:1.7 key:S wait:0.3 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 hold:A wait:1.3500 release:A key:Space wait:3.48 wait:1.7 key:S wait:0.3 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 hold:D wait:0.8833 release:D key:Space wait:1.90 wait:1.7 key:S wait:0.3 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 hold:A wait:0.8000 release:A key:Space wait:2.82 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 65: Tailwind" level-65.scene \
+    "wait:0.3 place:hero=-0.451,2.561 wait:0.4 place:hero=-0.889,-2.443 wait:0.4 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 key:Space wait:2.92 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 66: Crosswind" level-66.scene \
+    "wait:0.3 place:hero=-0.451,2.561 wait:0.4 place:hero=-0.889,-2.443 wait:0.4 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 hold:Q wait:0.2500 release:Q key:Space wait:3.45 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 67: Headwind" level-67.scene \
+    "wait:0.3 place:hero=-2.443,-0.889 wait:0.4 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 hold:A wait:1.0333 release:A key:Space wait:2.67 place:hero=8.000,10.000 wait:0.4 place:hero=9.308,6.692 wait:0.4 key:Space wait:0.2 hold:A wait:0.4333 release:A key:Space wait:3.02 expect:won=1 expect:stars=3 wait:1.5 shot"

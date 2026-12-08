@@ -273,3 +273,30 @@ script Swirl {
         this.transform.rotation_z += this.speed * dt;
     }
 }
+
+// A patch of solar wind: inside it a rocket is pushed steadily by (ax, ay).
+script Wind {
+    @export let radius: number = 1.0;
+    @export let ax: number = 0.0;
+    @export let ay: number = 0.0;
+}
+
+// A streak blowing across a wind patch, `side` off its middle, wrapping
+// round along a chord `chord` long.
+script Streak {
+    @export let side: number = 0.0;
+    @export let chord: number = 1.0;
+    @export let start_at: number = 0.0;
+    @export let speed: number = 1.0;
+    @export let turn: number = 0.0;
+    var along: number = -1.0;
+
+    fn update(dt: number) {
+        if this.along < 0.0 { this.along = this.start_at; }
+        this.along += this.speed * dt / max(this.chord, 0.1);
+        if this.along > 1.0 { this.along -= 1.0; }
+        let u = (this.along - 0.5) * this.chord;
+        this.transform.position.x = cos(this.turn) * u - sin(this.turn) * this.side;
+        this.transform.position.y = sin(this.turn) * u + cos(this.turn) * this.side;
+    }
+}

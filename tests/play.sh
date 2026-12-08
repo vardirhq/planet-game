@@ -38,6 +38,15 @@ run "map pages" title.scene \
 run "walk" level-1.scene \
     "wait:0.5 hold:D wait:0.6 release:D wait:0.2 expect:hero.x>0.8"
 
+# Escape pauses: Pip will not walk until RESUME. MENU pauses a rocket in
+# flight, and it only comes down once Escape puts the card away.
+run "pause" level-1.scene \
+    "wait:0.5 key:Escape wait:0.3 hold:D wait:0.6 release:D expect:hero.x<0.3 shot click:resume-button wait:0.2 hold:D wait:0.6 release:D wait:0.2 expect:hero.x>0.8"
+run "pause in flight" level-2.scene \
+    "wait:0.3 place:hero=2.171,1.520 wait:0.4 key:Space hold:A wait:1.8 release:A key:Space wait:0.4 click:menu-button wait:4 expect:falls=0 key:Escape wait:3 expect:falls=1"
+run "pause to levels" level-1.scene \
+    "wait:0.5 key:Escape wait:0.3 click:levels-button wait:0.4 expect:scene=title.scene"
+
 # A rocket aimed off into space comes back to its pad, ready to try again.
 run "lost in space" level-2.scene \
     "wait:0.3 place:hero=2.171,1.520 wait:0.4 key:Space hold:A wait:1.8 release:A key:Space wait:3 expect:falls=1 expect:launches=1 expect:won=0 shot"

@@ -112,6 +112,7 @@ script Switch {
     }
 
     fn update(dt: number) {
+        if Game.paused { return; }
         stand_on(this.entity, this.planet, this.deg);
         if this.cap != null {
             this.press_left = max(0.0, this.press_left - dt);
@@ -177,6 +178,7 @@ script Comet {
     @export let span: number = 20.0;
 
     fn update(dt: number) {
+        if Game.paused { return; }
         this.transform.position.x += cos(this.heading) * this.speed * dt;
         this.transform.position.y += sin(this.heading) * this.speed * dt;
         if this.transform.position.x - this.centre_x > this.span {
@@ -197,6 +199,7 @@ script Spinner {
     }
 
     fn update(dt: number) {
+        if Game.paused { return; }
         this.clock += dt;
         this.transform.rotation_z += this.speed * dt;
         let s = this.base * (1.0 + 0.12 * sin(this.clock * 4.0));
@@ -221,6 +224,7 @@ script Spot {
     }
 
     fn update(dt: number) {
+        if Game.paused { return; }
         // A sore spot throbs.
         this.clock += dt;
         this.transform.scale.x = this.base * (1.0 + 0.15 * sin(this.clock * 6.0));
@@ -270,6 +274,7 @@ script Swirl {
     @export let speed: number = 1.0;
 
     fn update(dt: number) {
+        if Game.paused { return; }
         this.transform.rotation_z += this.speed * dt;
     }
 }
@@ -292,6 +297,7 @@ script Streak {
     var along: number = -1.0;
 
     fn update(dt: number) {
+        if Game.paused { return; }
         if this.along < 0.0 { this.along = this.start_at; }
         this.along += this.speed * dt / max(this.chord, 0.1);
         if this.along > 1.0 { this.along -= 1.0; }

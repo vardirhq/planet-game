@@ -13,6 +13,9 @@ script Launcher {
     @export let deg: number = 90.0;
     @export let rocket_name: String = "";
     @export let arrow_name: String = "";
+    // A dead launcher needs a battery before it will launch.
+    @export let dead: bool = false;
+    @export let dead_name: String = "";
     // The power it will throw at now; Q and E change it on an adjustable one.
     var strength: number = 8.0;
     var planet: Entity = null;
@@ -21,16 +24,20 @@ script Launcher {
     var aim: number = 0.0;
     var rocket: Entity = null;
     var arrow: Entity = null;
+    var powered: bool = false;
+    var dead_light: Entity = null;
 
     fn start() {
         this.rocket = World.find(this.rocket_name);
         this.arrow = World.find(this.arrow_name);
+        if this.dead_name != "" { this.dead_light = World.find(this.dead_name); }
         this.strength = this.power;
         this.planet = planet_under(this.entity);
     }
 
     fn update(dt: number) {
         stand_on(this.entity, this.planet, this.deg);
+        if this.dead_light != null { World.set_active(this.dead_light, this.dead && !this.powered); }
         World.set_active(this.rocket, !this.used);
         World.set_active(this.arrow, this.aiming);
         // The rocket leans the way it is aimed; positive aim is clockwise.

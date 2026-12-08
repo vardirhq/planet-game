@@ -951,6 +951,24 @@ LEVELS = [
         solution=[(0, 12), (1, 5)],
         space_stars=[(1, 0.5)],
     ),
+    dict(
+        title="Bouncer",
+        hint="Bouncer won't let you in! Rockets bounce off it, except on its sore spots",
+        # Big Gulp's rubbery cousin: the same three hits, but a miss bounces
+        # off it, and may well come straight back.
+        bodies=[body(0, 0, 2.0, GREEN),
+                body(12.0, 0, 4.0, BOUNCY, hollow=True, bouncy=True, door=255, door_width=70,
+                     spots=[180, 45, 320], turn=90),
+                body(12.0, 0, 1.5, HOME)],
+        start=(0, 150),
+        home=2,
+        launchers=[dict(body=0, deg=0, power=5.0)],
+        needs_flips=True,
+        walk_stars=[(0, 100), (0, 250)],
+        solution=[(0, 0), (0, -54), (0, -48), (0, -8)],
+        hits={0: 0, 1: 1, 2: 2},
+        space_stars=[(3, 0.45)],
+    ),
 ]
 
 
@@ -1018,7 +1036,7 @@ WORLD_LEVELS = [
           nebulae=[(0.6, 0.2, 0.95), (0.2, 0.9, 0.95), (0.95, 0.3, 0.7)],
           galaxies=(0.85, 0.7, 1.0), looks={"meadow": PURPLE})),
     ("Bounce House", (1.0, 0.45, 0.65), [
-        "Trampoline", "Boing!", "Force Field"],
+        "Trampoline", "Boing!", "Force Field", "Bouncer"],
      dict(space=(0.07, 0.03, 0.06),
           nebulae=[(1.0, 0.4, 0.6), (0.4, 0.7, 1.0), (1.0, 0.8, 0.3)],
           galaxies=(1.0, 0.8, 0.9), looks={})),

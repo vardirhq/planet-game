@@ -167,6 +167,9 @@ works like a shield.
 - 10-2 **Boing!**: the same, with a much narrower range of powers that work.
 - 10-3 **Force Field**: a pushback planet shields home from every shot. Fly to
   the teal world and switch it off first.
+- 10-4 **Bouncer** (boss): Big Gulp's rubbery cousin. Rockets bounce off it
+  everywhere except on its three sore spots, and a miss may well come
+  straight back at you.
 
 Each world has its own sky: purple-blue for the Cradle, warm dusty gold for
 Moving Day, deep teal with green aurorae for the Odd Worlds, violet
@@ -260,7 +263,7 @@ flight. If you change a constant, change it in
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-59.scene`: written by `tools/level.py`,
+- `title.scene`, `level-1.scene` … `level-60.scene`: written by `tools/level.py`,
   with `tools/scene.py` (writing scene files) and `tools/looks.py` (how each
   kind of planet is drawn).
 - `audio/`: the sounds and music, made by `tools/sounds.py` from plain waves.

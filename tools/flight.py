@@ -99,13 +99,18 @@ def bounce(body, x, y, vx, vy, t):
     bx, by = body_pos(body, t)
     d = math.hypot(x - bx, y - by)
     reach = body["r"] + SHIP_RADIUS
-    if d >= reach:
+    if d >= reach or d == 0:
         return x, y, vx, vy
+    if body.get("hollow") and (d < body["r"] - WALL or in_door(body, x, y, t)):
+        return x, y, vx, vy     # inside a bouncy shell, or through its door
+    if spot_hit(body, x, y, t) is not None:
+        return x, y, vx, vy     # a bouncy boss's sore spot is soft
     nx, ny = (x - bx) / d, (y - by) / d
     vn = vx * nx + vy * ny
     if vn < 0:
         vx, vy = vx - 2 * vn * nx, vy - 2 * vn * ny
-    return bx + nx * reach, by + ny * reach, vx, vy
+    # Just clear of the surface, so rounding never counts it as touching.
+    return bx + nx * (reach + 1e-6), by + ny * (reach + 1e-6), vx, vy
 
 
 def mass(body):
@@ -203,7 +208,7 @@ def _fly(bodies, start, stars, bounds, t0, source, rocks, off, shark):
         if shark is not None and math.hypot(shark[0] - x, shark[1] - y) < SHARK_REACH:
             return "eaten", None, taken, path, t - t0, shark
         for i, b in enumerate(bodies):
-            if b.get("bouncy"):
+            if b.get("bouncy") and not b.get("spots"):
                 continue
             bx, by = body_pos(b, t)
             d = math.hypot(bx - x, by - y)

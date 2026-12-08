@@ -326,16 +326,8 @@ script Hero {
         return "The planet slides along its track";
     }
 
-    // The sore spot on a boss that a rocket landing at `p` hits, if any.
     fn spot_at(boss: Entity, p: Vec2, t: number) -> Entity {
-        let d = p - body_pos(boss, t);
-        for spot in World.with_tag("spot") {
-            let s = Spot.on(spot);
-            if s.hit || s.boss != boss { continue; }
-            let a = atan2(d.y, d.x) - surface_angle(boss, s.deg, t);
-            if abs(wrap_angle(a)) < SPOT_HALF * PI / 180.0 { return spot; }
-        }
-        return null;
+        return sore_spot(boss, p, t);
     }
 
     // A rocket lands on a boss. On a sore spot, the boss turns, and after
@@ -881,6 +873,18 @@ script Hero {
 }
 
 // One fixed step of a flight: every planet pulls, then the rocket moves.
+// The sore spot on a boss that a rocket landing at `p` hits, if any.
+fn sore_spot(boss: Entity, p: Vec2, t: number) -> Entity {
+    let d = p - body_pos(boss, t);
+    for spot in World.with_tag("spot") {
+        let s = Spot.on(spot);
+        if s.hit || s.boss != boss { continue; }
+        let a = atan2(d.y, d.x) - surface_angle(boss, s.deg, t);
+        if abs(wrap_angle(a)) < SPOT_HALF * PI / 180.0 { return spot; }
+    }
+    return null;
+}
+
 fn advance(f: Flight, planets: List<Entity>, portals: List<Entity>) -> Flight {
     var a = Vec2(0.0, 0.0);
     for planet in planets {
@@ -908,17 +912,25 @@ fn advance(f: Flight, planets: List<Entity>, portals: List<Entity>) -> Flight {
     var bounces = f.bounces;
     for planet in planets {
         if !Body.on(planet).bouncy { continue; }
-        let c = body_pos(planet, f.t + FLIGHT_STEP);
+        let t = f.t + FLIGHT_STEP;
+        let c = body_pos(planet, t);
         let reach = body_radius(planet) + SHIP_RADIUS;
         let d = pos.distance(c);
-        if d < reach && d > 0.0 {
+        // Inside a bouncy shell, through its door, or on a bouncy boss's
+        // sore spot, a rocket does not bounce.
+        var soft = false;
+        if Body.on(planet).hollow {
+            soft = d < body_radius(planet) - WALL || in_door(planet, pos, t);
+        }
+        if Body.on(planet).boss && sore_spot(planet, pos, t) != null { soft = true; }
+        if d < reach && d > 0.0 && !soft {
             let n = (pos - c) * (1.0 / d);
             let vn = v.dot(n);
             if vn < 0.0 {
                 v = v - n * (2.0 * vn);
                 bounces += 1.0;
             }
-            pos = c + n * reach;
+            pos = c + n * (reach + 0.000001);
         }
     }
     return Flight(pos: pos, vel: v, t: f.t + FLIGHT_STEP, shark: swim(f.shark, pos), skip: skip,
@@ -930,7 +942,7 @@ fn touching(f: Flight, planets: List<Entity>) -> Entity {
     for planet in planets {
         let d = f.pos.distance(body_pos(planet, f.t));
         let r = body_radius(planet);
-        if Body.on(planet).bouncy { continue; }
+        if Body.on(planet).bouncy && !Body.on(planet).boss { continue; }
         if !Body.on(planet).hollow {
             if d < r + SHIP_RADIUS { return planet; }
         } else if d < r + SHIP_RADIUS && d > r - WALL - SHIP_RADIUS && !in_door(planet, f.pos, f.t) {

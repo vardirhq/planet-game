@@ -179,6 +179,8 @@ the other end of its track.
   orange world, and the kick moves it aside.
 - 11-2 **Push Off**: the launcher on the green world cannot turn. Leaving the
   heavy blue world kicks it into place to bend that shot home.
+- 11-3 **Ping Pong**: two recoil worlds. Hop from one to the other and back,
+  and each kick clears a little more of the way home.
 
 Each world has its own sky: purple-blue for the Cradle, warm dusty gold for
 Moving Day, deep teal with green aurorae for the Odd Worlds, violet

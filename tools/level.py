@@ -385,6 +385,9 @@ def solve(n, level):
                 f"level {n + 1}: launcher {li} reaches home without bouncing"
     flights = []
     plan = launches(level)
+    # A launcher's rocket goes once, unless it comes back.
+    spent = [li for k, (li, *_) in enumerate(plan) if not comes_back(level, k)]
+    assert len(spent) == len(set(spent)), f"level {n + 1}: a launcher is used twice"
     clock = 0.0
     shark = level.get("shark")
     sharks = []  # where the shark is as each launch goes

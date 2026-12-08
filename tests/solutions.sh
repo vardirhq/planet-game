@@ -124,3 +124,5 @@ run "level 61: Kickback" level-61.scene \
     "wait:0.3 place:hero=0.000,2.850 wait:0.4 key:Space wait:0.2 key:Space wait:1.37 wait:1.7 place:hero=1.905,11.100 wait:0.4 place:hero=-1.905,11.100 wait:0.4 place:hero=0.000,7.950 wait:0.4 key:Space wait:0.2 hold:A wait:0.5333 release:A key:Space wait:5.42 expect:won=1 expect:stars=3 wait:1.5 shot"
 run "level 62: Push Off" level-62.scene \
     "wait:0.3 place:hero=-5.075,-5.398 wait:0.4 key:Space wait:0.2 hold:D wait:0.1667 release:D key:Space wait:1.53 wait:1.7 place:hero=-1.300,2.252 wait:0.4 place:hero=-1.300,-2.252 wait:0.4 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 key:Space wait:1.92 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 63: Ping Pong" level-63.scene \
+    "wait:0.3 place:hero=2.250,0.000 wait:0.4 key:Space wait:0.2 key:Space wait:1.07 wait:1.7 place:hero=6.475,-2.641 wait:0.4 key:Space wait:0.2 hold:D wait:0.4000 release:D key:Space wait:1.50 wait:1.7 place:hero=2.114,-7.230 wait:0.4 key:Space wait:0.2 hold:D wait:0.3000 release:D key:Space wait:6.90 wait:1.7 expect:won=1 expect:stars=3 wait:1.5 shot"

@@ -999,6 +999,20 @@ LEVELS = [
         solution=[(0, 10), (1, 0)],
         space_stars=[(0, 0.5)],
     ),
+    dict(
+        title="Ping Pong",
+        hint="Both worlds kick back. Bounce between them until the way home is clear",
+        bodies=[body(0, 0, 1.8, GREEN, slide=(0, -8), recoil=True),
+                body(8, 0, 2.6, ORANGE, slide=(4, 6), recoil=True), body(15.4, 6.0, 1.6, HOME)],
+        start=(0, 150),
+        home=2,
+        launchers=[dict(body=0, deg=0, power=5.0), dict(body=1, deg=240, power=7.5),
+                   dict(body=0, deg=20, power=5.0)],
+        needs_flips=True,
+        walk_stars=[],
+        solution=[(0, 0), (1, 24), (2, 18)],
+        space_stars=[(0, 0.5), (1, 0.5), (2, 0.5)],
+    ),
 ]
 
 
@@ -1071,7 +1085,7 @@ WORLD_LEVELS = [
           nebulae=[(1.0, 0.4, 0.6), (0.4, 0.7, 1.0), (1.0, 0.8, 0.3)],
           galaxies=(1.0, 0.8, 0.9), looks={})),
     ("Kickback", (1.0, 0.4, 0.3), [
-        "Kickback", "Push Off"],
+        "Kickback", "Push Off", "Ping Pong"],
      dict(space=(0.08, 0.03, 0.03),
           nebulae=[(1.0, 0.35, 0.25), (0.95, 0.6, 0.2), (0.6, 0.25, 0.4)],
           galaxies=(1.0, 0.8, 0.7), looks={})),

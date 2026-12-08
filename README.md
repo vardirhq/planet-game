@@ -11,7 +11,7 @@ which has to be changed until a shot exists at all: slide a planet out of the
 way (or a sun into it), switch a planet's pull off, fetch a battery for a dead
 launcher, pick up a stranded friend.
 
-Forty-four levels in six worlds, gently harder as they go. Levels are
+Forty-six levels in seven worlds, gently harder as they go. Levels are
 numbered by world and stage: 2-3 is the third level of World 2. Each world has
 its own sky and its own kinds of planet.
 
@@ -121,9 +121,17 @@ launchers will be when the rocket lands.
 - 6-3 **Turntable**: the next world spins while you fly and its launcher
   cannot turn; pick the flight that lands it facing home.
 
+**World 7, Shark Bay**: space sharks. A shark swims after a rocket while it
+flies and eats it if it gets close; between flights it stays wherever it got
+to, so it can be led away.
+
+- 7-1 **Shark!**: a shark lurks beside the way home; give it a wide berth.
+- 7-2 **Lure**: the shark guards every way home. Fly somewhere else first, and
+  it follows.
+
 Each world has its own sky: purple-blue for the Cradle, warm dusty gold for
 Moving Day, deep teal with green aurorae for the Odd Worlds, violet
-twilight for Lost & Found, deep green for Inside Out, and dusty brown for the Rock Belt; and its ordinary
+twilight for Lost & Found, deep green for Inside Out, dusty brown for the Rock Belt, and deep blue for Shark Bay; and its ordinary
 planets take the world's looks.
 Each kind of planet looks its own: meadow worlds with trees, lakes and clouds,
 dry rocky ones with craters and boulders, banded giants with a ring, crystal
@@ -187,7 +195,7 @@ the scenes by hand. A planet may spin, be
 icy, have a pull that a switch turns on and off, or sit on a track that a
 lever slides it along (or swaps it with another planet); a button does the
 same as a switch or lever when a rocket lands on its world; a planet may be
-hollow, a shell with a door; a level marked `needs_flips` is checked to have no
+hollow, a shell with a door; a level may have a space shark; a level marked `needs_flips` is checked to have no
 shot home at all until something is switched or moved; a level
 with no launchers is crossed on foot. A launcher may be dead until Pip brings
 it a battery, and stranded friends must all be found before home counts. A planet's look names how
@@ -213,7 +221,7 @@ flight. If you change a constant, change it in
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-44.scene`: written by `tools/level.py`,
+- `title.scene`, `level-1.scene` … `level-46.scene`: written by `tools/level.py`,
   with `tools/scene.py` (writing scene files) and `tools/looks.py` (how each
   kind of planet is drawn).
 - `audio/`: the sounds and music, made by `tools/sounds.py` from plain waves.

@@ -43,6 +43,9 @@ A `hollow` planet is a shell with a door (`door`, degrees round, and
 and a rocket gets in or out only through the door. Whatever is inside is
 reached that way.
 
+A level may have a `shark` (x, y): it swims after a flying rocket and eats it
+if it gets near, and stays wherever it got to when the rocket lands.
+
 `belts` are rings of asteroids circling a point. They have no pull, but a
 rocket that touches one is smashed, so a belt is crossed through its gaps.
 """
@@ -699,6 +702,32 @@ LEVELS = [
         solution=[(0, -37), (1, 48)],
         space_stars=[(1, 0.5)],
     ),
+    dict(
+        title="Shark!",
+        hint="A space shark! It chases rockets. Give it a wide berth",
+        bodies=[body(0, 0, 2.0, GREEN), body(14.0, 0, 2.0, HOME)],
+        shark=(7.0, 2.5),
+        start=(0, 150),
+        home=1,
+        launchers=[dict(body=0, deg=0, power=8.0)],
+        walk_stars=[(0, 90), (0, 250)],
+        solution=[(0, 8)],
+        space_stars=[(0, 0.5)],
+    ),
+    dict(
+        title="Lure",
+        hint="The shark guards home. Lead it away first",
+        bodies=[body(0, 0, 2.0, GREEN), body(1.1, 9.6, 1.6, ORANGE),
+                body(14.0, 0, 2.0, HOME)],
+        shark=(7.6, 6.4),
+        start=(0, 150),
+        home=2,
+        launchers=[dict(body=0, deg=120, power=8.0), dict(body=1, deg=0, power=8.0)],
+        needs_flips=True,
+        walk_stars=[(0, 250), (1, 120)],
+        solution=[(0, 58), (1, 40)],
+        space_stars=[(1, 0.5)],
+    ),
 ]
 
 
@@ -748,6 +777,11 @@ WORLD_LEVELS = [
      dict(space=(0.08, 0.05, 0.04),
           nebulae=[(0.9, 0.5, 0.2), (0.8, 0.35, 0.15), (0.75, 0.6, 0.35)],
           galaxies=(1.0, 0.85, 0.65), looks={"meadow": ORANGE, "ocean": GREY})),
+    ("Shark Bay", (0.45, 0.6, 0.95), [
+        "Shark!", "Lure"],
+     dict(space=(0.02, 0.04, 0.10),
+          nebulae=[(0.2, 0.4, 0.95), (0.3, 0.7, 0.9), (0.5, 0.3, 0.8)],
+          galaxies=(0.75, 0.85, 1.0), looks={"meadow": TEAL})),
 ]
 LEVELS = []
 WORLDS = []     # (name, colour, first, last level number)

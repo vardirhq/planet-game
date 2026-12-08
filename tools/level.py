@@ -211,11 +211,14 @@ def window(level, launcher, frames, t0, push=0, pull_off=frozenset()):
     def outcome(f, t=t0, p=push):  # noqa: B008
         power = flight.power_after(launcher, p)
         start = flight.launch_state(b, launcher["deg"], flight.aim_after(f, launcher), power, t)
-        o, i, _, path, secs = flight.fly(bodies, start, [], bounds(level), t, launcher["body"],
-                                         rocks(level), pull_off)
+        got = flight.fly(bodies, start, [], bounds(level), t, launcher["body"],
+                         rocks(level), pull_off, level.get("shark"))
+        outcome.shark = got.shark
+        o, i, _, path, secs = got
         return (o, i), path, secs
 
     want, path, secs = outcome(frames)
+    shark = outcome.shark
     if adjustable(launcher):
         for off in range(-MARGIN, MARGIN + 1):
             got = outcome(frames, t0, push + off)[0]
@@ -226,7 +229,7 @@ def window(level, launcher, frames, t0, push=0, pull_off=frozenset()):
     hi = frames
     while hi + 1 <= frames + 20 and outcome(hi + 1)[0] == want:
         hi += 1
-    return want, path, secs, lo, hi
+    return want, path, secs, lo, hi, shark
 
 
 def every_shot(level, li, off=frozenset()):
@@ -247,7 +250,7 @@ def every_shot(level, li, off=frozenset()):
             start = flight.launch_state(b, l["deg"], flight.aim_after(f, l),
                                         flight.power_after(l, p), 0.0)
             o, i = flight.fly(level["bodies"], start, [], bounds(level), 0.0, l["body"],
-                              rocks(level), off)[:2]
+                              rocks(level), off, level.get("shark"))[:2]
             ends.add((o, i))
     return ends
 
@@ -265,6 +268,8 @@ def solve(n, level):
     flights = []
     plan = launches(level)
     clock = 0.0
+    shark = level.get("shark")
+    sharks = []  # where the shark is as each launch goes
     for k, (li, frames, push) in enumerate(plan):
         t0 = clock
         launcher = level["launchers"][li]
@@ -282,8 +287,10 @@ def solve(n, level):
             assert launcher["min_power"] < p < launcher["max_power"], \
                 f"level {n + 1}: power {p} is at an end of its range"
         assert launcher.get("turns", True) or frames == 0, f"level {n + 1}: launcher {li} cannot turn"
-        want, path, secs, lo, hi = window(at_launch(level, k), launcher, frames, t0, push,
-                                          switched_off(level, k))
+        sharks.append(shark)
+        now = dict(at_launch(level, k), shark=shark)
+        want, path, secs, lo, hi, shark_end = window(now, launcher, frames, t0, push,
+                                                     switched_off(level, k))
         name = f"level {n + 1} launch {k + 1}"
         assert want == ("land", target), f"{name} ends {want}, not on body {target}"
         assert frames - lo >= MARGIN and hi - frames >= MARGIN, \
@@ -291,7 +298,9 @@ def solve(n, level):
         flights.append((path, secs, t0))
         if not ring:
             clock += secs  # a rocket that comes back rewinds the world
-    moving = level.get("belts") or any(b.get("spin") or b.get("orbit") for b in bodies)
+            shark = shark_end
+    moving = level.get("belts") or level.get("shark") or any(
+        b.get("spin") or b.get("orbit") for b in bodies)
     for k in range(len(plan) - 1):
         if not moving or k in level.get("rings", {}):
             continue
@@ -312,13 +321,13 @@ def solve(n, level):
                                         flight.aim_after(f, launcher),
                                         flight.power_after(launcher, push), flights[k][2])
             o = flight.fly(now["bodies"], start, [], bounds(level), flights[k][2], launcher["body"],
-                           rocks(level), switched_off(level, k))
+                           rocks(level), switched_off(level, k), sharks[k])
             t1 = flights[k][2] + o[4]
             start = flight.launch_state(later["bodies"][nxt["body"]], nxt["deg"],
                                         flight.aim_after(nframes, nxt),
                                         flight.power_after(nxt, npush), t1)
             got = flight.fly(later["bodies"], start, [], bounds(level), t1, nxt["body"],
-                             rocks(level), switched_off(level, k + 1))[:2]
+                             rocks(level), switched_off(level, k + 1), o.shark)[:2]
             assert got == ("land", target), \
                 f"level {n + 1}: aiming launch {k + 1} {f - frames} frames off makes launch {k + 2} end {got}"
     stars = []
@@ -349,7 +358,7 @@ def solve(n, level):
             start = flight.launch_state(b, launcher["deg"], flight.aim_after(f, launcher),
                                         flight.power_after(launcher, push), t0)
             path = flight.fly(now, start, [], bounds(level), t0, launcher["body"],
-                              rocks(level), switched_off(level, k))[3]
+                              rocks(level), switched_off(level, k), sharks[k])[3]
             near = min(math.hypot(px - x, py - y) for px, py in path)
             assert near < flight.STAR_REACH * 0.8, \
                 f"level {n + 1}: aiming {f - frames} frames off passes star {i} by {near:.2f}"
@@ -471,6 +480,30 @@ def rock_points(rng):
         d = 0.5 * rng.uniform(0.85, 1.12)
         pts.append([round(math.cos(a) * d, 4), round(math.sin(a) * d, 4)])
     return pts
+
+
+def space_shark(s, x, y):
+    """A space shark, facing right: body, fin, tail, an eye and a grin."""
+    shark = s.add("shark", "Shark", transform(x, y, 0.35), tags=["shark"],
+                  brain=script("scripts/game.decay", "Shark", ghost_name="Shark Ghost"))
+    hide = (0.45, 0.55, 0.72)
+    edge = (0.18, 0.22, 0.32)
+    s.add("shark-tail", "Shark Tail", transform(-0.75, 0, 0, 0.6, 0.7, math.pi / 2), parent=shark,
+          look=shape("polygon", hide, edge, 0.08, layer=8, count=3.0))
+    s.add("shark-fin", "Shark Fin", transform(-0.05, 0.38, 0, 0.45, 0.45), parent=shark,
+          look=shape("polygon", hide, edge, 0.08, layer=8, count=3.0))
+    s.add("shark-body", "Shark Body", transform(0, 0, 0, 1.5, 0.75), parent=shark,
+          look=shape("ellipse", hide, edge, 0.06, layer=9))
+    s.add("shark-belly", "Shark Belly", transform(0.1, -0.14, 0, 1.0, 0.32), parent=shark,
+          look=shape("ellipse", (0.85, 0.88, 0.92), layer=9))
+    s.add("shark-eye", "Shark Eye", transform(0.42, 0.1, 0, 0.16, 0.16), parent=shark,
+          look=shape("ellipse", (1, 1, 1), (0.1, 0.1, 0.1), 0.25, layer=10))
+    for j in range(3):
+        s.add(f"shark-tooth-{j}", "Shark Tooth", transform(0.5 + j * 0.08, -0.08, 0, 0.08, 0.1,
+                                                            math.pi),
+              parent=shark, look=shape("polygon", (1, 1, 1), layer=10, count=3.0))
+    s.add("shark-ghost", "Shark Ghost", transform(x, y, 0.3, 1.5, 0.75), tags=["ghost"],
+          look=ghost_look())
 
 
 def ghost_look():
@@ -787,6 +820,8 @@ def level_scene(n, level):
               spin=script("scripts/world.decay", "Spinner", speed=0.0))
 
     asteroids(s, rng, level)
+    if level.get("shark"):
+        space_shark(s, *level["shark"])
     stars, flights = solve(n, level)
     for i, w in enumerate(level["walk_stars"]):
         # A star stays put, so it never sits on a world that moves.
@@ -851,6 +886,8 @@ SCENERY = [
     [(GREY, 0, -11.5, 6.5), (ORANGE, -7.6, 4.4, 1.0), (GREY, 7.8, 4.6, 0.6),
      (GREY, 6.4, 3.0, 0.35), (GREY, 9.0, 3.2, 0.3), (GREY, -9.2, -1.0, 0.45),
      (GREY, 9.4, -1.6, 0.4)],
+    [(BLUE, 0, -11.5, 6.5), (TEAL, -7.7, 4.5, 1.1), (HOME, 7.8, 4.4, 1.0),
+     (GREY, 9.2, -1.4, 0.5), (TEAL, -9.3, -1.2, 0.7)],
 ]
 assert len(SCENERY) == len(WORLDS)
 

@@ -94,6 +94,10 @@ run "button" level-28.scene \
 run "bonk" level-38.scene \
     "wait:0.3 place:hero=1.516,0.875 wait:0.4 key:Space wait:0.2 hold:A wait:1.0 release:A key:Space wait:2 expect:falls=1 expect:won=0 shot"
 
+# The shark chases a flying rocket and eats it if it gets near.
+run "chomp" level-45.scene \
+    "wait:0.3 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 hold:A wait:0.67 release:A key:Space wait:3 expect:falls=1 expect:won=0 shot"
+
 # Every level, finished with every star (written by tools/level.py).
 source "$here/tests/solutions.sh"
 

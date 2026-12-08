@@ -25677,6 +25677,624 @@
     }
    },
    "parent": "next-button"
+  },
+  {
+   "id": "pause-panel",
+   "name": "Pause Panel",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {}
+  },
+  {
+   "id": "pause-scrim",
+   "name": "Pause Scrim",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     4.0,
+     2.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0015,
+      0.0015,
+      0.0072,
+      0.6
+     ],
+     "layer": 125,
+     "corner_radius": 0.0,
+     "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "scrim"
+     ]
+    }
+   },
+   "parent": "pause-panel"
+  },
+  {
+   "id": "pause-back",
+   "name": "Pause Back",
+   "transform_3d": {
+    "position": [
+     0,
+     0.13,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.2,
+     0.5,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0039,
+      0.0031,
+      0.0174,
+      0.9
+     ],
+     "layer": 130,
+     "corner_radius": 0.12,
+     "anchor": "center"
+    },
+    "sindri.ui.layout": {
+     "direction": "column",
+     "spacing": 0.03,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "done-card",
+      "pause-card"
+     ]
+    }
+   },
+   "parent": "pause-panel"
+  },
+  {
+   "id": "pause-title",
+   "name": "Pause Title",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     0.09,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "PAUSED",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.06,
+     "line_height": 0.072,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 131,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "done-title"
+     ]
+    }
+   },
+   "parent": "pause-back"
+  },
+  {
+   "id": "pause-detail",
+   "name": "Pause Detail",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     0.06,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.045,
+     "line_height": 0.054,
+     "anchor": "center",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "layer": 131,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "done-detail"
+     ]
+    }
+   },
+   "parent": "pause-back"
+  },
+  {
+   "id": "pause-actions",
+   "name": "Pause Actions",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.1,
+     0.14,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "layer": 131,
+     "corner_radius": 0.25,
+     "anchor": "center"
+    },
+    "sindri.ui.layout": {
+     "direction": "row",
+     "spacing": 0.05,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "done-actions",
+      "pause-actions"
+     ]
+    }
+   },
+   "parent": "pause-back"
+  },
+  {
+   "id": "levels-button",
+   "name": "Levels Button",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.32,
+     0.12,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.18
+     ],
+     "layer": 132,
+     "corner_radius": 0.4,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    },
+    "sindri.ui.layout": {
+     "direction": "row",
+     "spacing": 0.0,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "button",
+      "secondary",
+      "done-button"
+     ]
+    }
+   },
+   "parent": "pause-actions"
+  },
+  {
+   "id": "levels-button-label",
+   "name": "Levels Button Label",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.32,
+     0.12,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "LEVELS",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.05,
+     "line_height": 0.06,
+     "anchor": "center",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      0.9
+     ],
+     "layer": 143,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "button-label",
+      "secondary-label",
+      "done-button-label"
+     ]
+    }
+   },
+   "parent": "levels-button"
+  },
+  {
+   "id": "again-button",
+   "name": "Again Button",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.32,
+     0.12,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.18
+     ],
+     "layer": 132,
+     "corner_radius": 0.4,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    },
+    "sindri.ui.layout": {
+     "direction": "row",
+     "spacing": 0.0,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "button",
+      "secondary",
+      "done-button"
+     ]
+    }
+   },
+   "parent": "pause-actions"
+  },
+  {
+   "id": "again-button-label",
+   "name": "Again Button Label",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.32,
+     0.12,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "RESTART",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.05,
+     "line_height": 0.06,
+     "anchor": "center",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      0.9
+     ],
+     "layer": 143,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "button-label",
+      "secondary-label",
+      "done-button-label"
+     ]
+    }
+   },
+   "parent": "again-button"
+  },
+  {
+   "id": "resume-button",
+   "name": "Resume Button",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.32,
+     0.12,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.18
+     ],
+     "layer": 132,
+     "corner_radius": 0.4,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    },
+    "sindri.ui.layout": {
+     "direction": "row",
+     "spacing": 0.0,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "button",
+      "primary",
+      "done-button"
+     ]
+    }
+   },
+   "parent": "pause-actions"
+  },
+  {
+   "id": "resume-button-label",
+   "name": "Resume Button Label",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.32,
+     0.12,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "RESUME",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.05,
+     "line_height": 0.06,
+     "anchor": "center",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      0.9
+     ],
+     "layer": 143,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "button-label",
+      "primary-label",
+      "done-button-label"
+     ]
+    }
+   },
+   "parent": "resume-button"
   }
  ]
 }

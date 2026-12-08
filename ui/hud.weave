@@ -122,6 +122,13 @@
 .done-button { width: calc(var(--u) * 22); height: calc(var(--u) * 8); border-radius: calc(var(--u) * 2.4); }
 .done-button-label { width: calc(var(--u) * 22); height: calc(var(--u) * 8); font-size: calc(var(--u) * 3.2); line-height: calc(var(--u) * 8); letter-spacing: 2px; }
 
+/* -- The pause card: the end card, a little wider for three buttons, over
+   a dimmed level --------------------------------------------------------- */
+
+.scrim { anchor: center; x: 0; y: 0; width: 100vw; height: 100vh; background: #05041499; }
+.pause-card { width: calc(var(--u) * 82); }
+.pause-actions { width: calc(var(--u) * 76); }
+
 /* -- A tall screen: long lines get the whole width --------------------- */
 
 @media (orientation: portrait) {

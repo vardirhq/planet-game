@@ -153,6 +153,7 @@ script Hero {
     }
 
     fn update(dt: number) {
+        if Game.paused { return; }
         // Moons, rocks and spinning worlds only move while a rocket flies, so
         // nothing ever has to be timed: the world waits while Pip thinks.
         this.anim += dt;

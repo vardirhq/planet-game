@@ -839,6 +839,30 @@ def hud(s, n, level):
         s.button(id, name, 0, 0, 0.32, 0.12, label, size=0.05, fill=(1.0, 1.0, 1.0, 0.18),
                  classes=[kind, "done-button"], parent="done-actions", layer=132)
 
+    # The pause card, over a dimmed level: the same card as the end's, with a
+    # way back to the level select, a restart, and the way back in.
+    s.add("pause-panel", "Pause Panel", transform(0, 0, 0))
+    s.add("pause-scrim", "Pause Scrim", transform(0, 0, 0, 4.0, 2.0), parent="pause-panel",
+          classes=["scrim"], panel=ui_shape((0.02, 0.02, 0.08, 0.6), layer=125, radius=0.0))
+    s.add("pause-back", "Pause Back", transform(0, 0.13, 0, 1.2, 0.5), parent="pause-panel",
+          classes=["done-card", "pause-card"],
+          panel=ui_shape((0.05, 0.04, 0.14, 0.9), layer=130, radius=0.12),
+          layout={"sindri.ui.layout": {"direction": "column", "spacing": 0.03,
+                                       "justify": "center", "align": "center"}})
+    s.add("pause-title", "Pause Title", transform(0, 0, 0, 1.0, 0.09), parent="pause-back",
+          classes=["done-title"], label=text("PAUSED", 0.06, (1.0, 0.86, 0.3), layer=131))
+    s.add("pause-detail", "Pause Detail", transform(0, 0, 0, 1.0, 0.06), parent="pause-back",
+          classes=["done-detail"], label=text("", 0.045, (1.0, 1.0, 1.0), layer=131))
+    s.add("pause-actions", "Pause Actions", transform(0, 0, 0, 1.1, 0.14), parent="pause-back",
+          classes=["done-actions", "pause-actions"], panel=ui_shape((0, 0, 0, 0), layer=131),
+          layout={"sindri.ui.layout": {"direction": "row", "spacing": 0.05,
+                                       "justify": "center", "align": "center"}})
+    for id, name, label, kind in [("levels-button", "Levels Button", "LEVELS", "secondary"),
+                                  ("again-button", "Again Button", "RESTART", "secondary"),
+                                  ("resume-button", "Resume Button", "RESUME", "primary")]:
+        s.button(id, name, 0, 0, 0.32, 0.12, label, size=0.05, fill=(1.0, 1.0, 1.0, 0.18),
+                 classes=[kind, "done-button"], parent="pause-actions", layer=132)
+
 
 def body_name(level, i):
     b = level["bodies"][i]

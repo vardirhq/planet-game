@@ -231,8 +231,12 @@ or Left and Right, once there is more than one world.
 | Power (on an adjustable launcher) | Q / E | - and + |
 | Step off a launcher | S or Down | OUT |
 | Restart the level | R | R |
-| Level select | Escape or L | MENU |
+| Pause, and resume | Escape | MENU, then RESUME |
+| Level select | L | MENU, then LEVELS |
 | Next level, when home | N or Enter | NEXT |
+
+The pause card stops everything, a rocket in flight and a rush level's clock
+included, until it is put away.
 
 The dotted line is the whole flight, to a green ring where it lands or a red
 cross where it burns, breaks up or is lost. The aim arrow grows with the

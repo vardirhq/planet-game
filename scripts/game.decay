@@ -14,6 +14,9 @@ state Game {
     // On a rush level, the seconds left before home leaves; it runs on real
     // time, not the level clock, so thinking costs time too.
     var left: number = 0.0;
+    // While the pause card is up nothing moves: every script that steps by
+    // the frame's time skips its update.
+    var paused: bool = false;
 }
 
 // The rocket's flight is stepped at this fixed rate whatever the frame rate,
@@ -181,6 +184,7 @@ script Body {
     }
 
     fn update(dt: number) {
+        if Game.paused { return; }
         if this.field != null { World.set_active(this.field, !this.off); }
         if this.spin != 0.0 { this.transform.rotation_z = this.spin * Game.time; }
         if this.boss {
@@ -236,6 +240,7 @@ script Rock {
     @export let ghost_name: String = "";
 
     fn update(dt: number) {
+        if Game.paused { return; }
         // The same orbit rock_pos works out for everyone else.
         let a = this.orbit_phase + this.orbit_speed * Game.time;
         this.transform.position.x = this.orbit_x + cos(a) * this.orbit_radius;
@@ -253,6 +258,7 @@ script Shark {
     var flip: number = 1.0;
 
     fn update(dt: number) {
+        if Game.paused { return; }
         // A lazy wag of the tail.
         this.anim += dt;
         this.transform.scale.y = this.flip * (1.0 + 0.06 * sin(this.anim * 5.0));

@@ -32,10 +32,13 @@ script Hud {
             "Less Button", "Less Button Label", "Level Title", "Menu Button", "Message",
             "More Button", "More Button Label", "Next Button", "Next Button Label",
             "Out Button", "Out Button Label", "Power Label", "Restart Button",
-            "Retry Button", "Rocket Count", "Star Count"] {
+            "Retry Button", "Rocket Count", "Star Count",
+            "Pause Panel", "Pause Detail", "Levels Button", "Again Button", "Resume Button"] {
             this.ui[name] = World.find(name);
         }
         World.set_active(el("Done Panel"), false);
+        set_paused(false);
+        Ui.set_text(el("Pause Detail"), this.label + "  " + this.title);
         World.set_active(el("Clock Label"), this.rush > 0.0);
         Game.left = this.rush;
         this.home = World.find("Home");
@@ -46,13 +49,30 @@ script Hud {
 
     fn update(dt: number) {
         let hero = Hero.on(this.hero);
-        if Input.just_pressed("R") || Ui.is_pressed(el("Restart Button")) {
+        if Input.just_pressed("R") || Ui.is_pressed(el("Restart Button"))
+            || (Game.paused && Ui.is_pressed(el("Again Button"))) {
+            set_paused(false);
             Scene.restart(Scene.current());
             return;
         }
-        if Input.just_pressed("Escape") || Input.just_pressed("L")
-            || Ui.is_pressed(el("Menu Button")) {
+        if Input.just_pressed("L") || (Game.paused && Ui.is_pressed(el("Levels Button"))) {
+            set_paused(false);
             Scene.restart("title.scene");
+            return;
+        }
+        // Escape and MENU bring up the pause card, and put it away again.
+        // Once the level is over there is nothing to pause: they leave.
+        let menu = Input.just_pressed("Escape") || Ui.is_pressed(el("Menu Button"));
+        if Game.paused {
+            if menu || Ui.is_pressed(el("Resume Button")) { set_paused(false); }
+            return;
+        }
+        if menu {
+            if Game.won > 0.0 || this.gone_for >= 0.0 {
+                Scene.restart("title.scene");
+            } else {
+                set_paused(true);
+            }
             return;
         }
         if this.rush > 0.0 && count_down(dt) { return; }
@@ -116,6 +136,11 @@ script Hud {
             return true;
         }
         return false;
+    }
+
+    fn set_paused(on: bool) {
+        Game.paused = on;
+        World.set_active(el("Pause Panel"), on);
     }
 
     fn el(name: String) -> Entity {

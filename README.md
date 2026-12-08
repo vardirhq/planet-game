@@ -152,6 +152,10 @@ is tiny but pulls like mad, and whatever touches it is gone.
 - 9-2 **Event Horizon**: a black hole sits between you and home. Don't fall in.
 - 9-3 **Hairpin**: home is behind you; let the black hole swing you round.
 - 9-4 **Spaghetti Junction**: into the wormhole, past the black hole, home.
+- 9-5 **Peekaboo** (boss): a creature that keeps all three sore spots on its
+  far side, where no shot from the start can reach. The wormhole comes out
+  behind it. Each hit turns it, bringing the next spot round, and after the
+  third its mouth opens, at the back too.
 
 **World 10, Bounce House**: bouncy worlds and pushback planets. A rocket that
 touches a bouncy world bounces off as fast as it came (boing!); nothing lands
@@ -256,7 +260,7 @@ flight. If you change a constant, change it in
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-58.scene`: written by `tools/level.py`,
+- `title.scene`, `level-1.scene` … `level-59.scene`: written by `tools/level.py`,
   with `tools/scene.py` (writing scene files) and `tools/looks.py` (how each
   kind of planet is drawn).
 - `audio/`: the sounds and music, made by `tools/sounds.py` from plain waves.

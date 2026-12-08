@@ -890,6 +890,27 @@ LEVELS = [
         space_stars=[(0, 0.3)],
     ),
     dict(
+        title="Peekaboo",
+        hint="It keeps its sore spots turned away from you. Go round the back",
+        # A boss with every sore spot on its far side, which no shot from the
+        # start can reach; the wormhole comes out behind it. Each hit turns it
+        # a little further, bringing the next spot round to where the last
+        # one was, and after the third its mouth is at the back too.
+        bodies=[body(0, 0, 2.0, GREEN),
+                body(13.0, 0, 4.0, PURPLE, hollow=True, door=270, door_width=40,
+                     spots=[15, 340, 305], turn=35),
+                body(13.0, 0, 1.5, HOME)],
+        start=(0, 100),
+        home=2,
+        wormholes=[((-5.0, 2.0), (21.0, 0.0))],
+        launchers=[dict(body=0, deg=160, power=7.0)],
+        needs_flips=True,
+        walk_stars=[(0, 40), (0, 260)],
+        solution=[(0, 1), (0, 1), (0, 1), (0, -5)],
+        hits={0: 0, 1: 1, 2: 2},
+        space_stars=[(3, 0.3)],
+    ),
+    dict(
         title="Trampoline",
         hint="Bouncy worlds bounce rockets off. This launcher only points up: Q and E for power",
         bodies=[body(0, 0, 2.0, GREEN), body(-1.2, 6.0, 1.4, BOUNCY, bouncy=True),
@@ -992,7 +1013,7 @@ WORLD_LEVELS = [
           nebulae=[(0.95, 0.4, 0.25), (0.9, 0.6, 0.2), (0.8, 0.3, 0.5)],
           galaxies=(1.0, 0.8, 0.7), looks={"meadow": TEAL})),
     ("Weird Space", (0.75, 0.5, 1.0), [
-        "Shortcut", "Event Horizon", "Hairpin", "Spaghetti Junction"],
+        "Shortcut", "Event Horizon", "Hairpin", "Spaghetti Junction", "Peekaboo"],
      dict(space=(0.03, 0.02, 0.07),
           nebulae=[(0.6, 0.2, 0.95), (0.2, 0.9, 0.95), (0.95, 0.3, 0.7)],
           galaxies=(0.85, 0.7, 1.0), looks={"meadow": PURPLE})),

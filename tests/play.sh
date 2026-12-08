@@ -31,6 +31,8 @@ run() {
 # The level select opens, and a level button starts its level.
 run "title" title.scene \
     "wait:0.5 shot expect:scene=title.scene key:Digit7 wait:0.3 expect:scene=title.scene click:level-1 wait:0.5 expect:scene=level-1.scene"
+run "map pages" title.scene \
+    "wait:0.3 key:ArrowRight wait:0.2 key:ArrowLeft wait:0.2 click:level-1 wait:0.5 expect:scene=level-1.scene"
 
 # Pip walks round a planet.
 run "walk" level-1.scene \

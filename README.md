@@ -54,8 +54,13 @@ Every level has three stars: one to walk to, and two in space that only the
 right flight passes through. Each launcher holds one rocket. A rocket lost in
 space, burnt by the sun, smashed by an asteroid, or landed on a world with no
 rocket left to launch comes back to its pad so you can try again; the stars it
-took go back too. The level select keeps your best stars and opens each
-level once the one before is done.
+took go back too.
+
+The level select is a galaxy map: a page a world, each with its own scenery,
+and on it the world's levels as stops along a winding path. A stop shows its
+best stars and opens once the one before is done; the next one to play wears
+a gold ring. Point at a stop to see its name. Turn the page with the arrows,
+or Left and Right, once there is more than one world.
 
 ## Controls
 
@@ -128,7 +133,7 @@ flight. If you change a constant, change it in
 - `scripts/world.decay`: launchers, switches, the camera (it follows Pip while walking and
   shows the whole level while aiming or flying), and spinning stars.
 - `scripts/hud.decay`: the level's interface, saved progress, and the title's
-  level select.
+  galaxy map.
 - `tests/play.sh`: headless runs through `sindri play run`: the title, walking,
   a lost rocket, the sun, an asteroid, going on to the next level, and every level finished
   with every star.

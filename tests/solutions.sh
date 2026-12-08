@@ -102,3 +102,11 @@ run "level 50: Tick Tock" level-50.scene \
     "wait:0.3 place:hero=2.302,-0.838 wait:0.4 key:Space wait:0.2 hold:D wait:1.4167 release:D key:Space wait:2.32 place:hero=8.530,-0.797 wait:0.4 key:Space wait:0.2 hold:D wait:0.2833 release:D key:Space wait:1.72 expect:won=1 expect:stars=1 wait:1.5 shot"
 run "level 51: Express" level-51.scene \
     "wait:0.3 place:hero=-0.486,2.757 wait:0.4 place:hero=6.775,2.035 wait:0.4 key:Space wait:0.2 wait:1.7 place:hero=2.650,0.000 wait:0.4 key:Space wait:0.2 hold:A wait:0.2333 release:A key:Space wait:2.07 expect:won=1 expect:stars=2 wait:1.5 shot"
+run "level 52: Shortcut" level-52.scene \
+    "wait:0.3 place:hero=-2.443,-0.889 wait:0.4 place:hero=2.252,-1.300 wait:0.4 place:hero=0.000,2.450 wait:0.4 key:Space wait:0.2 hold:D wait:0.7333 release:D key:Space wait:1.42 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 53: Event Horizon" level-53.scene \
+    "wait:0.3 place:hero=-0.451,2.561 wait:0.4 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 hold:D wait:0.9667 release:D key:Space wait:2.60 expect:won=1 expect:stars=2 wait:1.5 shot"
+run "level 54: Hairpin" level-54.scene \
+    "wait:0.3 place:hero=-1.300,2.252 wait:0.4 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 hold:A wait:0.7833 release:A key:Space wait:5.40 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 55: Spaghetti Junction" level-55.scene \
+    "wait:0.3 place:hero=-0.451,-2.561 wait:0.4 place:hero=0.000,2.450 wait:0.4 key:Space wait:0.2 hold:D wait:0.5167 release:D key:Space wait:8.40 expect:won=1 expect:stars=2 wait:1.5 shot"

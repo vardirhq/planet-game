@@ -116,7 +116,7 @@ def wormhole(s, i, pair):
             sk = size * (1.0 - k * 0.25)
             s.add(f"{id}-ring-{k}", "Wormhole Ring", transform(0, 0, 0, sk, sk * 0.85, k), parent=id,
                   look=shape("ellipse", (0, 0, 0, 0), (*rgb, 0.85 - k * 0.15), 0.08 / sk, layer=6),
-                  spin=script("scripts/world.decay", "Spinner", speed=(2.5 + k) * (-1) ** k))
+                  spin=script("scripts/world.decay", "Swirl", speed=(2.5 + k) * (-1) ** k))
         s.add(f"{id}-core", "Wormhole Core", transform(0, 0, 0, size * 0.3, size * 0.3), parent=id,
               look=shape("ellipse", (0.02, 0.0, 0.06), (*rgb, 1.0), 0.1, layer=6))
 
@@ -1028,6 +1028,8 @@ SCENERY = [
      (GREY, 9.2, -1.4, 0.5), (TEAL, -9.3, -1.2, 0.7)],
     [(ORANGE, 0, -11.5, 6.5), (HOME, 8.6, 5.6, 0.7), (TEAL, -7.7, 4.4, 1.2),
      (GREY, 7.2, 3.6, 0.5), (PURPLE, -9.3, -1.4, 0.8)],
+    [(PURPLE, 0, -11.5, 6.5), (TEAL, -7.6, 4.5, 1.0), (BLUE, 7.7, 4.3, 1.3),
+     (GREY, 9.3, -1.3, 0.5), (HOME, -9.2, -1.4, 0.7)],
 ]
 assert len(SCENERY) == len(WORLDS)
 

@@ -249,7 +249,7 @@ def hole(p):
         p.add(f"Swirl {j}", transform(0, 0, 0, k, k * 0.55, j * 0.9),
                       shape("ellipse", (0, 0, 0, 0), rgba[:3] + (rgba[3] * 3,), 0.06 / k,
                             layer=1, blend="add"),
-                      spin=script("scripts/world.decay", "Spinner", speed=1.8 - j * 0.5))
+                      spin=script("scripts/world.decay", "Swirl", speed=1.8 - j * 0.5))
     p.add("Halo", transform(0, 0, 0, 2.2, 2.2),
           shape("ellipse", (0.45, 0.2, 0.9, 0.18), layer=1, blend="add"))
     p.add("Rim", transform(0, 0, 0, 1.08, 1.08),

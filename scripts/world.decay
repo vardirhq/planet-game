@@ -264,3 +264,12 @@ script Portal {
         this.other = World.find(this.other_name);
     }
 }
+
+// Turns steadily and nothing else: a black hole's swirl, a wormhole's rings.
+script Swirl {
+    @export let speed: number = 1.0;
+
+    fn update(dt: number) {
+        this.transform.rotation_z += this.speed * dt;
+    }
+}

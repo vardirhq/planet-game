@@ -103,6 +103,10 @@ run "chomp" level-46.scene \
 run "shrug" level-42.scene \
     "wait:0.3 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 hold:A wait:0.4 release:A key:Space wait:2.5 expect:falls=1 expect:launches=1 expect:won=0 shot"
 
+# Black hole: Event Horizon's launcher fired straight ahead falls in.
+run "spaghettified" level-53.scene \
+    "wait:0.3 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 key:Space wait:2.5 expect:falls=1 expect:launches=1 expect:won=0 shot"
+
 # Rush: dawdle on Last Bus and home leaves without Pip; the level starts again
 # with the clock full.
 run "too slow" level-48.scene \

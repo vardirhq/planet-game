@@ -5,6 +5,16 @@ shared fn level_scene(level: number) -> String {
     return "level-" + level + ".scene";
 }
 
+// Moves to another scene for good: it starts fresh, and the one being left is
+// thrown away rather than kept switched off. Nothing ever goes back to a
+// scene as it was left, and every scene kept would cost every frame a little
+// more, so a long session would slow down level by level.
+shared fn leave(to: String) {
+    let here = Scene.current();
+    Scene.restart(to);
+    Scene.unload(here);
+}
+
 // A level's interface: score, messages, buttons and the end-of-level panel.
 script Hud {
     @export let level: number = 1.0;
@@ -24,6 +34,9 @@ script Hud {
     // How long since the clock ran out, or below 0 while it has not.
     var gone_for: number = -1.0;
     var home: Entity = null;
+    // Pip may not have started on the first frame: which script starts first
+    // is up to the engine, and a long session shuffles it.
+    var woke: bool = false;
 
     fn start() {
         this.hero = World.find("Hero");
@@ -48,6 +61,7 @@ script Hud {
     }
 
     fn update(dt: number) {
+        if !this.woke { this.woke = true; return; }
         let hero = Hero.on(this.hero);
         if Input.just_pressed("R") || Ui.is_pressed(el("Restart Button"))
             || (Game.paused && Ui.is_pressed(el("Again Button"))) {
@@ -57,7 +71,7 @@ script Hud {
         }
         if Input.just_pressed("L") || (Game.paused && Ui.is_pressed(el("Levels Button"))) {
             set_paused(false);
-            Scene.restart("title.scene");
+            leave("title.scene");
             return;
         }
         // Escape and MENU bring up the pause card, and put it away again.
@@ -69,7 +83,7 @@ script Hud {
         }
         if menu {
             if Game.won > 0.0 || this.gone_for >= 0.0 {
-                Scene.restart("title.scene");
+                leave("title.scene");
             } else {
                 set_paused(true);
             }
@@ -169,7 +183,7 @@ script Hud {
         World.set_active(el("Next Button Label"), !last);
         if !last && (Input.just_pressed("N") || Input.just_pressed("Enter")
             || Ui.is_pressed(el("Next Button"))) {
-            Scene.restart(level_scene(this.level + 1.0));
+            leave(level_scene(this.level + 1.0));
             return;
         }
         if Ui.is_pressed(el("Retry Button")) {
@@ -241,13 +255,13 @@ script Title {
             let key = level >= this.first && level <= this.last && stage <= 9.0
                 && Input.just_pressed("Digit" + stage);
             if level <= open && (Ui.is_pressed(button) || key) {
-                Scene.restart(level_scene(level));
+                leave(level_scene(level));
                 return;
             }
         }
         if Input.just_pressed("Space") || Input.just_pressed("Enter")
             || Ui.is_pressed(World.find("Play Button")) {
-            Scene.restart(level_scene(min(open, LEVEL_COUNT)));
+            leave(level_scene(min(open, LEVEL_COUNT)));
             return;
         }
         if this.pages > 1.0 {

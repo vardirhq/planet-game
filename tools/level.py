@@ -371,6 +371,12 @@ def solve(n, level):
         for li in range(len(level["launchers"])):
             assert ("land", level["home"]) not in every_shot(closed, li), \
                 f"level {n + 1}: launcher {li} reaches home without the wormhole"
+    if level.get("needs_bounce"):
+        # Home is only reached by bouncing.
+        flat = dict(level, bodies=[dict(b, bouncy=False) for b in bodies])
+        for li in range(len(level["launchers"])):
+            assert ("land", level["home"]) not in every_shot(flat, li), \
+                f"level {n + 1}: launcher {li} reaches home without bouncing"
     flights = []
     plan = launches(level)
     clock = 0.0
@@ -828,6 +834,7 @@ def level_scene(n, level):
                      hollow=bool(b.get("hollow")), door=float(b.get("door", 0.0)),
                      door_width=float(b.get("door_width", 50.0)),
                      ice=bool(b.get("ice")), hole=bool(b.get("hole")),
+                     bouncy=bool(b.get("bouncy")),
                      spin=float(b.get("spin", 0.0)), starts_off=bool(b.get("off")),
                      field_name=f"{name} Field" if targeted else "")
         if b.get("orbit"):
@@ -1030,6 +1037,8 @@ SCENERY = [
      (GREY, 7.2, 3.6, 0.5), (PURPLE, -9.3, -1.4, 0.8)],
     [(PURPLE, 0, -11.5, 6.5), (TEAL, -7.6, 4.5, 1.0), (BLUE, 7.7, 4.3, 1.3),
      (GREY, 9.3, -1.3, 0.5), (HOME, -9.2, -1.4, 0.7)],
+    [(TEAL, 0, -11.5, 6.5), (ORANGE, -7.7, 4.4, 1.1), (PURPLE, 7.6, 4.6, 1.2),
+     (GREEN, 9.2, -1.2, 0.6), (BLUE, -9.4, -1.3, 0.8)],
 ]
 assert len(SCENERY) == len(WORLDS)
 

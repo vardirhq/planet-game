@@ -125,6 +125,8 @@ def main():
                           for n in ["C5", "E5", "G5"]], at=[0.0, 0.06, 0.12]))
     write("home", mix(*[tone(note(n), 0.7, "triangle", release=0.85, volume=0.35)
                         for n in ["C5", "E5", "G5", "C6"]], at=[0.0, 0.12, 0.24, 0.36]))
+    write("boing", mix(tone(140, 0.4, "sine", attack=0.005, release=0.7, volume=0.55, bend=1.4),
+                       tone(280, 0.25, "triangle", attack=0.005, release=0.8, volume=0.2, bend=1.0)))
     write("space", music(rng))
 
 

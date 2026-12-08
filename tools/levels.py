@@ -57,6 +57,11 @@ touches it is lost. `wormholes` are pairs of ends, (x, y) each: a rocket that
 flies into one comes out of the other at the same speed. A level with
 `needs_wormhole` is checked to be impossible without it.
 
+A `bouncy` planet throws back a rocket that touches it, as fast as it came;
+nothing lands on it. A level with `needs_bounce` is checked to be impossible
+if its bouncy planets were ordinary ones. A planet with a negative `density`
+pushes rockets away instead of pulling them.
+
 A `rush` level gives that many seconds to get home, counted on the real
 clock, aiming and all; then home flies off and the level starts again.
 `clocks` are placed like space stars, and each one flown through is worth five
@@ -76,6 +81,8 @@ HOME = ((0.95, 0.36, 0.42), (0.52, 0.14, 0.20), "home")
 GREY = ((0.62, 0.62, 0.70), (0.32, 0.32, 0.40), "moon")
 SUN = ((1.0, 0.80, 0.25), (1.0, 0.55, 0.15), "sun")
 ICE = ((0.72, 0.9, 1.0), (0.32, 0.5, 0.7), "ice")
+BOUNCY = ((1.0, 0.35, 0.5), (0.6, 0.12, 0.25), "bouncy")
+REPEL = ((0.55, 0.15, 0.6), (1.0, 0.5, 0.85), "repel")
 HOLE = ((0.02, 0.0, 0.04), (1.0, 0.7, 0.4), "hole")
 TEAL = ((0.3, 0.8, 0.75), (0.1, 0.4, 0.38), "ocean")
 
@@ -882,6 +889,47 @@ LEVELS = [
         solution=[(0, 31)],
         space_stars=[(0, 0.3)],
     ),
+    dict(
+        title="Trampoline",
+        hint="Bouncy worlds bounce rockets off. This launcher only points up: Q and E for power",
+        bodies=[body(0, 0, 2.0, GREEN), body(-1.2, 6.0, 1.4, BOUNCY, bouncy=True),
+                body(12.0, 0, 2.0, HOME)],
+        start=(0, 150),
+        home=2,
+        launchers=[dict(body=0, deg=90, turns=False, min_power=4.0, power=7.0, max_power=10.0)],
+        needs_bounce=True,
+        walk_stars=[(0, 200), (0, 330)],
+        solution=[(0, 0, 6)],
+        space_stars=[(0, 0.6)],
+    ),
+    dict(
+        title="Boing!",
+        hint="Same again, but trickier. Find the power that bounces you home",
+        bodies=[body(0, 0, 2.0, GREEN), body(-1.6, 6.0, 1.4, BOUNCY, bouncy=True),
+                body(10.0, 4.0, 2.0, HOME)],
+        start=(0, 150),
+        home=2,
+        launchers=[dict(body=0, deg=90, turns=False, min_power=4.0, power=7.0, max_power=10.0)],
+        needs_bounce=True,
+        walk_stars=[(0, 30)],
+        solution=[(0, 0, -34)],
+        space_stars=[(0, 0.7)],
+    ),
+    dict(
+        title="Force Field",
+        hint="That pink world pushes rockets away. Switch it off from the teal world",
+        bodies=[body(0, 0, 2.0, GREEN), body(11.0, 2.0, 1.6, REPEL, density=-3.0),
+                body(16.0, 0, 2.2, HOME), body(5.0, 8.0, 1.5, TEAL)],
+        start=(0, 150),
+        home=2,
+        launchers=[dict(body=0, deg=60, power=6.5), dict(body=3, deg=-20, power=6.5)],
+        switches=[dict(body=3, deg=120, target=1)],
+        flips=[(0, 1)],
+        needs_flips=True,
+        walk_stars=[(0, 220), (3, 60)],
+        solution=[(0, 12), (1, 5)],
+        space_stars=[(1, 0.5)],
+    ),
 ]
 
 
@@ -948,6 +996,11 @@ WORLD_LEVELS = [
      dict(space=(0.03, 0.02, 0.07),
           nebulae=[(0.6, 0.2, 0.95), (0.2, 0.9, 0.95), (0.95, 0.3, 0.7)],
           galaxies=(0.85, 0.7, 1.0), looks={"meadow": PURPLE})),
+    ("Bounce House", (1.0, 0.45, 0.65), [
+        "Trampoline", "Boing!", "Force Field"],
+     dict(space=(0.07, 0.03, 0.06),
+          nebulae=[(1.0, 0.4, 0.6), (0.4, 0.7, 1.0), (1.0, 0.8, 0.3)],
+          galaxies=(1.0, 0.8, 0.9), looks={})),
 ]
 for _level in LEVELS:
     for _b in _level["bodies"]:

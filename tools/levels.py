@@ -46,6 +46,11 @@ reached that way.
 A level may have a `shark` (x, y): it swims after a flying rocket and eats it
 if it gets near, and stays wherever it got to when the rocket lands.
 
+A `rush` level gives that many seconds to get home, counted on the real
+clock, aiming and all; then home flies off and the level starts again.
+`clocks` are placed like space stars, and each one flown through is worth five
+seconds more. The tools check the solution leaves time to spare.
+
 `belts` are rings of asteroids circling a point. They have no pull, but a
 rocket that touches one is smashed, so a belt is crossed through its gaps.
 """
@@ -728,7 +733,66 @@ LEVELS = [
         solution=[(0, 58), (1, 40)],
         space_stars=[(1, 0.5)],
     ),
+    dict(
+        title="Last Bus",
+        hint="Home leaves in 15 seconds! Grab what you can and go",
+        bodies=[body(0, 0, 2.0, GREEN), body(13.0, 1.0, 2.0, HOME)],
+        start=(0, 150),
+        home=1,
+        rush=15,
+        launchers=[dict(body=0, deg=10, power=8.0)],
+        walk_stars=[(0, 90), (0, 250)],
+        solution=[(0, 0)],
+        space_stars=[(0, 0.5)],
+    ),
+    dict(
+        title="Hop To It",
+        hint="Three hops in 25 seconds. Or is there a shortcut?",
+        bodies=[body(0, 0, 1.8, GREEN), body(6, 5, 1.4, TEAL), body(12, 0, 1.4, ORANGE),
+                body(18, 5, 1.8, HOME)],
+        start=(0, 90),
+        home=3,
+        rush=25,
+        launchers=[dict(body=0, deg=50, power=6.5),
+                   dict(body=1, deg=-40, power=6.5),
+                   dict(body=2, deg=50, power=6.5)],
+        walk_stars=[(0, 220)],
+        solution=[(0, 16), (1, 0), (2, 19)],
+        space_stars=[(0, 0.5), (2, 0.5)],
+    ),
+    dict(
+        title="Tick Tock",
+        hint="Two hops, fourteen seconds. Loop through the clock for five more",
+        bodies=[body(0, 0, 2.0, GREEN), body(6.5, -2.5, 2.2, ORANGE), body(18, 4, 2.0, HOME)],
+        start=(0, 90),
+        home=2,
+        rush=14,
+        launchers=[dict(body=0, deg=-20, power=5.0),
+                   dict(body=1, deg=40, power=8.0)],
+        walk_stars=[],
+        solution=[(0, 85), (1, 17)],
+        space_stars=[(1, 0.5)],
+        clocks=[(0, 0.5)],
+    ),
+    dict(
+        title="Express",
+        hint="Move the grey world, then go. Twenty seconds!",
+        bodies=[body(0, 0, 2.2, GREEN), body(5.6, 0, 1.9, GREY, slide=(5.6, -5.2)),
+                body(15.5, 0.8, 2.0, HOME)],
+        start=(0, 150),
+        home=2,
+        rush=20,
+        launchers=[dict(body=0, deg=0, power=8.0)],
+        switches=[dict(body=1, deg=60, target=1, moves=True)],
+        flips=[(0, 0)],
+        needs_flips=True,
+        walk_stars=[(0, 100)],
+        solution=[(0, -14)],
+        space_stars=[(0, 0.55)],
+    ),
 ]
+
+
 
 
 
@@ -782,6 +846,11 @@ WORLD_LEVELS = [
      dict(space=(0.02, 0.04, 0.10),
           nebulae=[(0.2, 0.4, 0.95), (0.3, 0.7, 0.9), (0.5, 0.3, 0.8)],
           galaxies=(0.75, 0.85, 1.0), looks={"meadow": TEAL})),
+    ("Rush Hour", (1.0, 0.55, 0.3), [
+        "Last Bus", "Hop To It", "Tick Tock", "Express"],
+     dict(space=(0.09, 0.04, 0.05),
+          nebulae=[(0.95, 0.4, 0.25), (0.9, 0.6, 0.2), (0.8, 0.3, 0.5)],
+          galaxies=(1.0, 0.8, 0.7), looks={"meadow": TEAL})),
 ]
 LEVELS = []
 WORLDS = []     # (name, colour, first, last level number)

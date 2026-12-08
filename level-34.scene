@@ -20893,7 +20893,8 @@
       "level": 34.0,
       "label": "4-3",
       "title": "Stranded",
-      "hint": "Someone is stranded on the crystal world. Pick them up on the way home"
+      "hint": "Someone is stranded on the crystal world. Pick them up on the way home",
+      "rush": 0.0
      }
     }
    }
@@ -21080,6 +21081,44 @@
       1.0,
       1.0,
       1.0,
+      1.0
+     ],
+     "layer": 120
+    }
+   }
+  },
+  {
+   "id": "clock-label",
+   "name": "Clock Label",
+   "transform_3d": {
+    "position": [
+     0,
+     0.71,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "HOME LEAVES IN {}",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.05,
+     "line_height": 0.06,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.3185,
+      0.0732,
       1.0
      ],
      "layer": 120

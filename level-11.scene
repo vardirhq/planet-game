@@ -21926,7 +21926,8 @@
       "level": 11.0,
       "label": "1-11",
       "title": "Between Fires",
-      "hint": "Two suns, and one narrow way between them"
+      "hint": "Two suns, and one narrow way between them",
+      "rush": 0.0
      }
     }
    }
@@ -22113,6 +22114,44 @@
       1.0,
       1.0,
       1.0,
+      1.0
+     ],
+     "layer": 120
+    }
+   }
+  },
+  {
+   "id": "clock-label",
+   "name": "Clock Label",
+   "transform_3d": {
+    "position": [
+     0,
+     0.71,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "HOME LEAVES IN {}",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.05,
+     "line_height": 0.06,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.3185,
+      0.0732,
       1.0
      ],
      "layer": 120

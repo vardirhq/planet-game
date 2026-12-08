@@ -277,6 +277,12 @@ def at_launch(level, k):
                 b["turned"] = b.get("turn", 0.0) * len(hit)
                 b["shut"] = len(hit) < len(b["spots"])
     moved = set()
+    # A recoiling planet is kicked along its track by each launch from it
+    # that lands somewhere new.
+    for j, (li, *_) in enumerate(launches(level)[:max(k, 0)]):
+        source = level["launchers"][li]["body"]
+        if level["bodies"][source].get("recoil") and not comes_back(level, j):
+            moved ^= {source}
     for sw in thrown(level, k):
         if level["switches"][sw].get("moves"):
             moved ^= {level["switches"][sw]["target"]}
@@ -553,6 +559,9 @@ def steps_for(level, flights):
             go(f"release:{key}", 0)
         go("key:Space", 1 / 60)
         go(f"wait:{flights[k][1] + 0.6:.2f}", flights[k][1] + 0.6)
+        if level["bodies"][launcher["body"]].get("recoil") and not comes_back(level, k):
+            # The world it left is kicked along its track: wait for it.
+            go("wait:1.7", 1.7)
         if comes_back(level, k):
             # The rocket rang the buttons or hit the boss and came back: wait
             # for what moves, and step off the launcher again.
@@ -786,6 +795,9 @@ def track_point(b, e):
     return (x0 + (x1 - x0) * e - (y1 - y0) * bow, y0 + (y1 - y0) * e + (x1 - x0) * bow)
 
 
+RECOIL_TRACK = (1.0, 0.4, 0.3, 0.7)   # a recoil planet's rail is red
+
+
 def track(s, pid, b):
     """The rail a sliding planet runs along, and a faint outline at each end."""
     (x0, y0), (x1, y1) = (b["x"], b["y"]), b["slide"]
@@ -797,7 +809,8 @@ def track(s, pid, b):
         bx, by = track_point(b, max(0.0, j / count - 0.01))
         turn = math.atan2(ay - by, ax - bx)
         s.add(f"{pid}-track-{j}", "Track", transform(x, y, -0.5, 0.22, 0.07, turn),
-              look=shape("rect", (1.0, 0.8, 0.35, 0.55), layer=1, corner_radius=0.5))
+              look=shape("rect", RECOIL_TRACK if b.get("recoil") else (1.0, 0.8, 0.35, 0.55),
+                         layer=1, corner_radius=0.5))
     ends = [(x0, y0)] if b.get("swapped") else [(x0, y0), (x1, y1)]
     for j, (x, y) in enumerate(ends):
         s.add(f"{pid}-end-{j}", "Track End", transform(x, y, -0.5, 2 * b["r"] + 0.3, 2 * b["r"] + 0.3),
@@ -847,7 +860,7 @@ def level_scene(n, level):
                                              0.04 / b["r"], layer=7))
         if b.get("slide"):
             props.update(slides=True, slide_x=float(b["slide"][0]), slide_y=float(b["slide"][1]),
-                         swing=float(b.get("swing", 0.0)))
+                         swing=float(b.get("swing", 0.0)), recoil=bool(b.get("recoil")))
             # Where two planets swap, each draws only the end it starts at.
             swapped = any(o is not b and o.get("slide") == (b["x"], b["y"]) for o in bodies)
             track(s, pid, dict(b, swapped=swapped))
@@ -1039,6 +1052,8 @@ SCENERY = [
      (GREY, 9.3, -1.3, 0.5), (HOME, -9.2, -1.4, 0.7)],
     [(TEAL, 0, -11.5, 6.5), (ORANGE, -7.7, 4.4, 1.1), (PURPLE, 7.6, 4.6, 1.2),
      (GREEN, 9.2, -1.2, 0.6), (BLUE, -9.4, -1.3, 0.8)],
+    [(ORANGE, 0, -11.5, 6.5), (GREEN, -7.8, 4.3, 1.1), (BLUE, 7.7, 4.5, 1.0),
+     (HOME, 9.3, -1.5, 0.6), (GREY, -9.2, -1.2, 0.7)],
 ]
 assert len(SCENERY) == len(WORLDS)
 

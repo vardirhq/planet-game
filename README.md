@@ -171,9 +171,18 @@ works like a shield.
   everywhere except on its three sore spots, and a miss may well come
   straight back at you.
 
+**World 11, Kickback**: recoil worlds, on red tracks. Whenever a rocket
+launched from one lands safely somewhere else, the kick shoves the world to
+the other end of its track.
+
+- 11-1 **Kickback**: your own world blocks the way home. Hop off it to the
+  orange world, and the kick moves it aside.
+- 11-2 **Push Off**: the launcher on the green world cannot turn. Leaving the
+  heavy blue world kicks it into place to bend that shot home.
+
 Each world has its own sky: purple-blue for the Cradle, warm dusty gold for
 Moving Day, deep teal with green aurorae for the Odd Worlds, violet
-twilight for Lost & Found, deep green for Inside Out, dusty brown for the Rock Belt, deep blue for Shark Bay, a red rush-hour dusk for Rush Hour, deep violet for Weird Space, and candy pink for the Bounce House; and its ordinary
+twilight for Lost & Found, deep green for Inside Out, dusty brown for the Rock Belt, deep blue for Shark Bay, a red rush-hour dusk for Rush Hour, deep violet for Weird Space, candy pink for the Bounce House, and a smouldering red for Kickback; and its ordinary
 planets take the world's looks.
 Each kind of planet looks its own: meadow worlds with trees, lakes and clouds,
 dry rocky ones with craters and boulders, banded giants with a ring, crystal
@@ -263,7 +272,7 @@ flight. If you change a constant, change it in
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-60.scene`: written by `tools/level.py`,
+- `title.scene`, `level-1.scene` … `level-62.scene`: written by `tools/level.py`,
   with `tools/scene.py` (writing scene files) and `tools/looks.py` (how each
   kind of planet is drawn).
 - `audio/`: the sounds and music, made by `tools/sounds.py` from plain waves.

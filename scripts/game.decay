@@ -140,6 +140,9 @@ script Body {
     // How far the track bows out to its left, as a share of its length: two
     // planets that swap places swing round each other rather than collide.
     @export let swing: number = 0.0;
+    // A recoiling planet is kicked to the other end of its track whenever a
+    // rocket launched from it lands safely somewhere else.
+    @export let recoil: bool = false;
     // A hollow planet is a shell with a door in it (`door` degrees round,
     // `door_width` wide). Inside it there is no pull at all.
     @export let hollow: bool = false;

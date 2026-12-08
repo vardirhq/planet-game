@@ -14,6 +14,8 @@ script Launcher {
     // A dead launcher needs a battery before it will launch.
     @export let dead: bool = false;
     @export let dead_name: String = "";
+    // On a spinning world: where it will point when the aimed flight ends.
+    @export let ghost_name: String = "";
     // The power it will throw at now; Q and E change it on an adjustable one.
     var strength: number = 8.0;
     var planet: Entity = null;

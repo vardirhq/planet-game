@@ -291,6 +291,36 @@ def solve(n, level):
         flights.append((path, secs, t0))
         if not ring:
             clock += secs  # a rocket that comes back rewinds the world
+    moving = level.get("belts") or any(b.get("spin") or b.get("orbit") for b in bodies)
+    for k in range(len(plan) - 1):
+        if not moving or k in level.get("rings", {}):
+            continue
+        # The world turns while a rocket flies, so how long one flight takes
+        # sets up the next. A slightly different aim must still leave the
+        # next launch working.
+        li, frames, push = plan[k]
+        nli, nframes, npush = plan[k + 1]
+        launcher, nxt = level["launchers"][li], level["launchers"][nli]
+        target = level["home"] if k + 1 == len(plan) - 1 else level["launchers"][plan[k + 2][0]]["body"]
+        if k + 1 in level.get("rings", {}):
+            continue
+        now, later = at_launch(level, k), at_launch(level, k + 1)
+        for f in range(frames - STAR_SLACK, frames + STAR_SLACK + 1):
+            if not launcher.get("turns", True) and f != frames:
+                continue
+            start = flight.launch_state(now["bodies"][launcher["body"]], launcher["deg"],
+                                        flight.aim_after(f, launcher),
+                                        flight.power_after(launcher, push), flights[k][2])
+            o = flight.fly(now["bodies"], start, [], bounds(level), flights[k][2], launcher["body"],
+                           rocks(level), switched_off(level, k))
+            t1 = flights[k][2] + o[4]
+            start = flight.launch_state(later["bodies"][nxt["body"]], nxt["deg"],
+                                        flight.aim_after(nframes, nxt),
+                                        flight.power_after(nxt, npush), t1)
+            got = flight.fly(later["bodies"], start, [], bounds(level), t1, nxt["body"],
+                             rocks(level), switched_off(level, k + 1))[:2]
+            assert got == ("land", target), \
+                f"level {n + 1}: aiming launch {k + 1} {f - frames} frames off makes launch {k + 2} end {got}"
     stars = []
     for k, fraction in level["space_stars"]:
         path = flights[k][0]
@@ -443,6 +473,11 @@ def rock_points(rng):
     return pts
 
 
+def ghost_look():
+    """A faint outline: where a moving thing will be when the aimed flight ends."""
+    return shape("ellipse", (1, 1, 1, 0.06), (1.0, 0.85, 0.6, 0.6), 0.08, layer=7)
+
+
 def asteroids(s, rng, level):
     for i, b in enumerate(level.get("belts", [])):
         # A faint ring along the belt, so its rocks' way round can be read.
@@ -464,9 +499,13 @@ def asteroids(s, rng, level):
                          (grey * 0.45, grey * 0.42, grey * 0.4), 0.08,
                          layer=6, points=rock_points(rng)),
               brain=script("scripts/game.decay", "Rock", size=rock["size"], orbit_x=float(ox),
+                           ghost_name=f"Rock Ghost {i}" if speed else "",
                            orbit_y=float(oy), orbit_radius=float(radius),
                            orbit_speed=float(speed), orbit_phase=round(phase, 6),
                            tumble=round(rng.uniform(-1.2, 1.2), 3)))
+        if speed:
+            s.add(f"{rid}-ghost", f"Rock Ghost {i}", transform(x, y, 0.3, k, k), tags=["ghost"],
+                  look=ghost_look())
         for j in range(2):
             a = rng.uniform(0, math.tau)
             d = rng.uniform(0.1, 0.25)
@@ -636,7 +675,11 @@ def level_scene(n, level):
         if b.get("orbit"):
             ox, oy, rad, speed, phase = b["orbit"]
             props.update(orbit_x=ox, orbit_y=oy, orbit_radius=rad, orbit_speed=speed,
-                         orbit_phase=phase)
+                         orbit_phase=phase, ghost_name=f"{name} Ghost")
+            x, y = flight.body_pos(b, 0.0)
+            s.add(f"{pid}-ghost", f"{name} Ghost", transform(x, y, 0.3, 2 * b["r"], 2 * b["r"]),
+                  tags=["ghost"], look=shape("ellipse", (1, 1, 1, 0.04), (1.0, 0.85, 0.6, 0.5),
+                                             0.04 / b["r"], layer=7))
         if b.get("slide"):
             props.update(slides=True, slide_x=float(b["slide"][0]), slide_y=float(b["slide"][1]),
                          swing=float(b.get("swing", 0.0)))
@@ -669,7 +712,16 @@ def level_scene(n, level):
                            deg=float(l["deg"]),
                            rocket_name=f"Launcher {i} Rocket", arrow_name=f"Launcher {i} Arrow",
                            dead=bool(l.get("dead")),
+                           ghost_name=f"Launcher {i} Ghost" if b.get("spin") else "",
                            dead_name=f"Launcher {i} Dead" if l.get("dead") else ""))
+        if b.get("spin"):
+            # Where it will point once the aimed flight is over, as an arrow.
+            ghost = s.add(f"{lid}-ghost", f"Launcher {i} Ghost", transform(x, y, 0.3, 1, 1, turn),
+                          tags=["ghost"])
+            s.add(f"{lid}-ghost-line", "Ghost Line", transform(0, 1.3, 0, 0.08, 2.2), parent=ghost,
+                  look=shape("rect", (1.0, 0.85, 0.6, 0.6), layer=7))
+            s.add(f"{lid}-ghost-head", "Ghost Head", transform(0, 2.5, 0, 0.45, 0.45),
+                  parent=ghost, look=shape("polygon", (1.0, 0.85, 0.6, 0.7), layer=7, count=3.0))
         if l.get("dead"):
             # A red light on the pad while it has no power.
             s.add(f"{lid}-dead", f"Launcher {i} Dead", transform(0.38, 0.22, 0, 0.2, 0.2),
@@ -796,6 +848,9 @@ SCENERY = [
      (TEAL, -9.4, -1.4, 1.0)],
     [(TEAL, 0, -11.5, 6.5), (GREEN, 7.7, 4.5, 1.2), (PURPLE, -7.8, 4.4, 1.4),
      (ORANGE, -9.3, -1.3, 0.7)],
+    [(GREY, 0, -11.5, 6.5), (ORANGE, -7.6, 4.4, 1.0), (GREY, 7.8, 4.6, 0.6),
+     (GREY, 6.4, 3.0, 0.35), (GREY, 9.0, 3.2, 0.3), (GREY, -9.2, -1.0, 0.45),
+     (GREY, 9.4, -1.6, 0.4)],
 ]
 assert len(SCENERY) == len(WORLDS)
 

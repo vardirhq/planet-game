@@ -12609,6 +12609,52 @@
    "parent": "planet-1"
   },
   {
+   "id": "planet-2-ghost",
+   "name": "Home Ghost",
+   "transform_3d": {
+    "position": [
+     11.1273,
+     4.0918,
+     0.3
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.8,
+     1.8,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.04
+     ],
+     "stroke": [
+      1.0,
+      0.6921,
+      0.3185,
+      0.5
+     ],
+     "stroke_width": 0.044444444444444446,
+     "layer": 7
+    },
+    "sindri.tags": {
+     "tags": [
+      "ghost"
+     ]
+    }
+   }
+  },
+  {
    "id": "planet-2",
    "name": "Home",
    "transform_3d": {
@@ -12665,7 +12711,8 @@
       "orbit_y": 0,
       "orbit_radius": 4.5,
       "orbit_speed": 0.8,
-      "orbit_phase": 2.0
+      "orbit_phase": 2.0,
+      "ghost_name": "Home Ghost"
      }
     },
     "sindri.tags": {
@@ -13617,6 +13664,7 @@
       "rocket_name": "Launcher 0 Rocket",
       "arrow_name": "Launcher 0 Arrow",
       "dead": false,
+      "ghost_name": "",
       "dead_name": ""
      }
     },

@@ -106,6 +106,8 @@ script Body {
     @export let orbit_radius: number = 0.0;
     @export let orbit_speed: number = 0.0;
     @export let orbit_phase: number = 0.0;
+    // A moon's outline where it will be when the aimed flight ends.
+    @export let ghost_name: String = "";
     // A planet on a track slides between where it starts and (slide_x,
     // slide_y) when a lever is pulled.
     @export let slides: bool = false;
@@ -179,6 +181,8 @@ script Rock {
     @export let orbit_speed: number = 0.5;
     @export let orbit_phase: number = 0.0;
     @export let tumble: number = 1.0;
+    // Its outline where it will be when the aimed flight ends.
+    @export let ghost_name: String = "";
 
     fn update(dt: number) {
         // The same orbit rock_pos works out for everyone else.

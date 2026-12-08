@@ -117,15 +117,52 @@ script Hud {
     }
 }
 
-// The level select: one button a level, each with its best stars; a level
-// opens once the one before it is done.
+// The level select, drawn as a galaxy map: a page a world, each with its
+// own scenery, and on it one round stop a level along a winding path. A stop
+// opens once the one before it is done; the next stop to play wears a gold
+// ring. The line under the path names the stop under the pointer, or else
+// the next one. The arrows, or Left and Right, turn the page.
 script Title {
+    var page: number = 1.0;
+    var pages: number = 1.0;
+
     fn start() {
         // The music starts here and plays on through the levels.
         Audio.stop_all();
         Audio.set_volume("music", 1.0);
         Audio.loop("audio/space.wav", 0.45);
+        // Open on the page with the next level to play.
+        let open = min(Save.number("unlocked", 1.0), LEVEL_COUNT);
+        this.pages = 0.0;
+        while World.find("Page " + (this.pages + 1.0)) != null {
+            this.pages = this.pages + 1.0;
+            if MapPage.on(World.find("Page " + this.pages)).first <= open {
+                this.page = this.pages;
+            }
+        }
+        show_page();
         draw();
+    }
+
+    fn show_page() {
+        for i in 1..(this.pages + 1.0) {
+            let k = i * 1.0;
+            World.set_active(World.find("Page " + k), k == this.page);
+            World.set_active(World.find("Page Dot " + k + " On"), k == this.page);
+        }
+        let many = this.pages > 1.0;
+        World.set_active(World.find("Back Page"), many);
+        World.set_active(World.find("Back Page Label"), many);
+        World.set_active(World.find("Next Page"), many);
+        World.set_active(World.find("Next Page Label"), many);
+    }
+
+    fn turn(by: number) {
+        this.page = this.page + by;
+        if this.page < 1.0 { this.page = this.pages; }
+        if this.page > this.pages { this.page = 1.0; }
+        Audio.play("audio/switch.wav", 0.5);
+        show_page();
     }
 
     fn update(dt: number) {
@@ -145,23 +182,46 @@ script Title {
             Scene.restart(level_scene(min(open, LEVEL_COUNT)));
             return;
         }
+        if this.pages > 1.0 {
+            if Input.just_pressed("ArrowLeft") || Input.just_pressed("A")
+                || Ui.is_pressed(World.find("Back Page")) { turn(-1.0); }
+            if Input.just_pressed("ArrowRight") || Input.just_pressed("D")
+                || Ui.is_pressed(World.find("Next Page")) { turn(1.0); }
+        }
         draw();
     }
 
     fn draw() {
-        let open = Save.number("unlocked", 1.0);
+        let open = min(Save.number("unlocked", 1.0), LEVEL_COUNT);
+        var shown = open;
         for i in 1..(LEVEL_COUNT + 1.0) {
             let level = i * 1.0;
-            let button = World.find("Level " + level);
-            let stars = World.find("Level " + level + " Stars");
-            Ui.set_disabled(button, level > open);
-            if level > open {
-                Ui.set_text(stars, "locked");
-            } else if Save.flag("done_" + level, false) {
-                Ui.set_text(stars, Save.number("stars_" + level, 0.0) + "/3 stars");
-            } else {
-                Ui.set_text(stars, "new");
+            if Ui.is_hovered(World.find("Level " + level)) { shown = level; }
+        }
+        for i in 1..(LEVEL_COUNT + 1.0) {
+            let level = i * 1.0;
+            let name = "Level " + level;
+            let locked = level > open;
+            let done = Save.flag("done_" + level, false);
+            Ui.set_disabled(World.find(name), locked);
+            World.set_active(World.find(name + " Lock"), locked);
+            World.set_active(World.find(name + " Here"), level == open && !done);
+            World.set_active(World.find(name + " Info"), level == shown);
+            var stars = "";
+            if done { stars = Save.number("stars_" + level, 0.0) + "/3"; }
+            Ui.set_text(World.find(name + " Stars"), stars);
+            if level == shown {
+                var detail = "Not played yet";
+                if locked { detail = "Locked: finish the levels before it"; }
+                if done { detail = "Best: " + stars + " stars"; }
+                Ui.set_text(World.find("Stop Detail"), detail);
             }
         }
     }
+}
+
+// A page of the galaxy map: which levels it holds.
+script MapPage {
+    @export var first: number = 1.0;
+    @export var last: number = 1.0;
 }

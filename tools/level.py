@@ -14,7 +14,7 @@ import random
 from pathlib import Path
 
 import flight
-from levels import LEVELS, rocks
+from levels import BLUE, GREEN, GREY, HOME, LEVELS, ORANGE, WORLDS, rocks
 from looks import paint
 from scene import Scene, colour, particles, script, shape, text, transform, ui_shape
 
@@ -92,14 +92,14 @@ def star(s, id, x, y):
           spin=script("scripts/world.decay", "Spinner"))
 
 
-def planet(s, rng, pid, name, b, tags, body_script):
+def planet(s, rng, pid, name, b, tags, body_script, parent=None):
     """A planet, with its air, spots and grass as children so a moon carries them."""
     x, y = flight.body_pos(b, 0.0)
     r, fill, stroke = b["r"], b["fill"], b["stroke"]
     parts = {"look": shape("ellipse", fill, stroke, 0.05, layer=2)}
     if body_script:
         parts["body"] = body_script
-    s.add(pid, name, transform(x, y, 0.0, 2 * r, 2 * r), tags=tags, **parts)
+    s.add(pid, name, transform(x, y, 0.0, 2 * r, 2 * r), parent=parent, tags=tags, **parts)
     paint(s, rng, pid, name, b)
 
 
@@ -568,6 +568,77 @@ def level_scene(n, level):
     return s, flights
 
 
+# The map is a page a world, each with its own scenery, turned with the
+# arrows. A page's stops wind along a path, five to a row, in a column narrow
+# enough for a phone held upright.
+ROW = 5
+STEP_X, STEP_Y, TOP = 0.19, 0.17, 0.31
+
+# Each world's scenery: a big world underfoot and a few others in the sky.
+# (look, x, y, r)
+SCENERY = [
+    [(GREEN, 0, -11.5, 6.5), (GREY, -7.8, 4.2, 0.9), (ORANGE, 7.5, 4.5, 1.2),
+     (BLUE, -9.5, -1.5, 1.6), (HOME, 9.0, -1.0, 0.8)],
+]
+assert len(SCENERY) == len(WORLDS)
+
+
+def stop_spot(i):
+    row, col = divmod(i, ROW)
+    if row % 2:     # every other row runs right to left
+        col = ROW - 1 - col
+    return (col - (ROW - 1) / 2) * STEP_X, TOP - row * STEP_Y
+
+
+def galaxy_map(s, rng):
+    """The level select. A stop is a round button with its number and best
+    stars; a line under the path names the stop under the pointer, or the
+    next one to play. Dots show which page is up."""
+    count = len(WORLDS)
+    for k, (name, rgb, first, last) in enumerate(WORLDS):
+        page = f"page-{k + 1}"
+        s.add(page, f"Page {k + 1}", transform(0, 0, 0),
+              brain=script("scripts/hud.decay", "MapPage", first=float(first), last=float(last)))
+        for j, ((fill, stroke, style), x, y, r) in enumerate(SCENERY[k]):
+            b = dict(x=x, y=y, r=r, fill=fill, stroke=stroke, style=style, sun=style == "sun")
+            planet(s, rng, f"{page}-world-{j}", f"Page {k + 1} World {j}", b, [], None, parent=page)
+        s.add(f"{page}-number", f"Page {k + 1} Number", transform(0, 0.53, 0), parent=page,
+              label=text(f"WORLD {k + 1}", 0.028, (1, 1, 1, 0.6), layer=121))
+        s.add(f"{page}-name", f"Page {k + 1} Name", transform(0, 0.46, 0), parent=page,
+              label=text(name.upper(), 0.06, (*rgb, 1.0), layer=121))
+        spots = [stop_spot(i) for i in range(last - first + 1)]
+        for i in range(len(spots) - 1):
+            (x0, y0), (x1, y1) = spots[i], spots[i + 1]
+            w, h = max(abs(x1 - x0), 0.02), max(abs(y1 - y0), 0.02)
+            s.add(f"{page}-path-{i}", f"Page {k + 1} Path {i}",
+                  transform((x0 + x1) / 2, (y0 + y1) / 2, 0, w, h), parent=page,
+                  panel=ui_shape((0.55, 0.5, 0.85, 0.6), layer=104, radius=0.0))
+        for n, (x, y) in zip(range(first, last + 1), spots):
+            lid, lname = f"level-{n}", f"Level {n}"
+            s.add(f"{lid}-here", f"{lname} Here", transform(x, y, 0, 0.15, 0.15), parent=page,
+                  panel=ui_shape((1.0, 0.86, 0.3, 0.95), layer=106, radius=0.5))
+            s.add(lid, lname, transform(x, y, 0, 0.125, 0.125), parent=page,
+                  panel=ui_shape((*[c * 0.3 for c in rgb], 1.0), layer=108, radius=0.5),
+                  button={"sindri.ui.button": {"label": ""}})
+            s.add(f"{lid}-number", f"{lname} Number", transform(x, y + 0.013, 0), parent=page,
+                  label=text(str(n), 0.048, (*rgb, 1.0), layer=121))
+            s.add(f"{lid}-stars", f"{lname} Stars", transform(x, y - 0.033, 0), parent=page,
+                  label=text("", 0.022, (1.0, 0.86, 0.3), layer=121))
+            s.add(f"{lid}-lock", f"{lname} Lock", transform(x, y, 0, 0.125, 0.125), parent=page,
+                  panel=ui_shape((0.04, 0.03, 0.1, 0.72), layer=122, radius=0.5))
+            s.add(f"{lid}-info", f"{lname} Info", transform(0, -0.33, 0), parent=page,
+                  label=text(f"{n}.  {LEVELS[n - 1]['title']}", 0.045, (*rgb, 1.0), layer=121))
+        dx = (k - (count - 1) / 2) * 0.05
+        s.add(f"page-dot-{k + 1}", f"Page Dot {k + 1}", transform(dx, -0.47, 0, 0.022, 0.022),
+              panel=ui_shape((1, 1, 1, 0.3), layer=110, radius=0.5))
+        s.add(f"page-dot-{k + 1}-on", f"Page Dot {k + 1} On", transform(dx, -0.47, 0, 0.034, 0.034),
+              panel=ui_shape((*rgb, 1.0), layer=111, radius=0.5))
+    s.add("stop-detail", "Stop Detail", transform(0, -0.39, 0),
+          label=text("", 0.03, (1, 1, 1, 0.8), layer=121))
+    s.button("back-page", "Back Page", -0.5, 0.05, 0.09, 0.14, "<", size=0.07)
+    s.button("next-page", "Next Page", 0.5, 0.05, 0.09, 0.14, ">", size=0.07)
+
+
 def title_scene():
     rng = random.Random(1)
     s = Scene("Tiny Worlds")
@@ -576,29 +647,13 @@ def title_scene():
           cam={"sindri.camera": {"projection": "orthographic", "vertical_size": 12.0,
                                  "near": 0.1, "far": 100.0, "fit": "shorter"}})
     sky(s, rng, -14, -10, 14, 10, 120)
-    planet(s, rng, "title-planet", "Title Planet",
-           dict(x=0, y=-11.5, r=6.5, fill=(0.36, 0.78, 0.42), stroke=(0.16, 0.42, 0.22)), [], None)
-    planet(s, rng, "title-moon", "Title Moon",
-           dict(x=7.5, y=4.5, r=1.2, fill=(0.95, 0.36, 0.42), stroke=(0.52, 0.14, 0.20)), [], None)
     s.add("title-logic", "Title", logic=script("scripts/hud.decay", "Title"))
-    s.add("title-text", "Title Text", transform(0, 0.66, 0),
+    s.add("title-text", "Title Text", transform(0, 0.78, 0),
           label=text("TINY WORLDS", 0.13, (1.0, 0.86, 0.3)))
-    s.add("subtitle", "Subtitle", transform(0, 0.5, 0),
+    s.add("subtitle", "Subtitle", transform(0, 0.67, 0),
           label=text("Launch Pip from world to world, all the way home", 0.036, (1, 1, 1, 0.9)))
-    for i, level in enumerate(LEVELS):
-        col, row = i % 4, i // 4
-        x, y = (col - 1.5) * 0.27, 0.32 - row * 0.2
-        name = f"Level {i + 1}"
-        s.add(f"level-{i + 1}", name, transform(x, y, 0, 0.25, 0.18),
-              panel=ui_shape((0.2, 0.17, 0.4, 0.85), radius=0.15),
-              button={"sindri.ui.button": {"label": ""}})
-        s.add(f"level-{i + 1}-number", f"{name} Number", transform(x, y + 0.045, 0),
-              label=text(str(i + 1), 0.055, (1.0, 0.86, 0.3), layer=121))
-        s.add(f"level-{i + 1}-name", f"{name} Name", transform(x, y - 0.02, 0),
-              label=text(level["title"], 0.028, (1, 1, 1), layer=121))
-        s.add(f"level-{i + 1}-stars", f"{name} Stars", transform(x, y - 0.058, 0),
-              label=text("new", 0.026, (0.7, 0.95, 0.9), layer=121))
-    s.button("play-button", "Play Button", 0, -0.72, 0.4, 0.14, "PLAY", size=0.07,
+    galaxy_map(s, rng)
+    s.button("play-button", "Play Button", 0, -0.76, 0.4, 0.14, "PLAY", size=0.07,
              fill=(1.0, 0.86, 0.3, 0.35))
     return s
 

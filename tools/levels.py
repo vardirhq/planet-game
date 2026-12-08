@@ -300,3 +300,13 @@ LEVELS = [
         space_stars=[(0, 0.5), (1, 0.5)],
     ),
 ]
+
+
+
+# The worlds of the galaxy map, one page each: (name, colour, first, last
+# level). Every world brings in its own ideas and gets a page of levels.
+WORLDS = [
+    ("The Cradle", (0.45, 0.9, 0.5), 1, 18),
+]
+assert WORLDS[-1][3] == len(LEVELS) and all(
+    a[3] + 1 == b[2] for a, b in zip(WORLDS, WORLDS[1:]))

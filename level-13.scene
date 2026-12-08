@@ -1,7 +1,7 @@
 {
  "format_version": 10,
  "metadata": {
-  "name": "13  Last Stop"
+  "name": "13  Gravity Assist"
  },
  "entities": [
   {
@@ -29,8 +29,8 @@
    "name": "Camera",
    "transform_3d": {
     "position": [
-     3.765,
-     3.765,
+     9.6,
+     0.0,
      10.0
     ],
     "rotation": [
@@ -64,9 +64,9 @@
      "source": "scripts/world.decay",
      "script": "Follow",
      "properties": {
-      "overview_x": 3.765,
-      "overview_y": 3.765,
-      "overview_size": 17.509
+      "overview_x": 9.6,
+      "overview_y": 0.0,
+      "overview_size": 26.2
      }
     }
    }
@@ -76,8 +76,8 @@
    "name": "Nebula",
    "transform_3d": {
     "position": [
-     4.9525,
-     11.8167,
+     10.5761,
+     7.864,
      -1.2
     ],
     "rotation": [
@@ -118,8 +118,8 @@
    "name": "Nebula",
    "transform_3d": {
     "position": [
-     2.3918,
-     12.4501,
+     8.0155,
+     8.4975,
      -1.2
     ],
     "rotation": [
@@ -160,8 +160,8 @@
    "name": "Nebula",
    "transform_3d": {
     "position": [
-     1.578,
-     11.3696,
+     7.2017,
+     7.4169,
      -1.2
     ],
     "rotation": [
@@ -202,8 +202,8 @@
    "name": "Nebula",
    "transform_3d": {
     "position": [
-     2.1647,
-     11.3897,
+     7.7884,
+     7.4371,
      -1.2
     ],
     "rotation": [
@@ -244,8 +244,8 @@
    "name": "Nebula",
    "transform_3d": {
     "position": [
-     1.9761,
-     11.5025,
+     7.5997,
+     7.5499,
      -1.2
     ],
     "rotation": [
@@ -286,8 +286,8 @@
    "name": "Nebula",
    "transform_3d": {
     "position": [
-     4.4541,
-     9.751,
+     10.0778,
+     5.7983,
      -1.2
     ],
     "rotation": [
@@ -328,8 +328,8 @@
    "name": "Nebula",
    "transform_3d": {
     "position": [
-     0.4648,
-     12.0257,
+     6.0884,
+     8.0731,
      -1.2
     ],
     "rotation": [
@@ -370,8 +370,8 @@
    "name": "Nebula",
    "transform_3d": {
     "position": [
-     5.5268,
-     -9.37,
+     11.6035,
+     -12.763,
      -1.2
     ],
     "rotation": [
@@ -412,8 +412,8 @@
    "name": "Nebula",
    "transform_3d": {
     "position": [
-     6.5869,
-     -11.6881,
+     12.6635,
+     -15.0812,
      -1.2
     ],
     "rotation": [
@@ -454,8 +454,8 @@
    "name": "Nebula",
    "transform_3d": {
     "position": [
-     2.5523,
-     -9.952,
+     8.6289,
+     -13.345,
      -1.2
     ],
     "rotation": [
@@ -496,8 +496,8 @@
    "name": "Nebula",
    "transform_3d": {
     "position": [
-     2.7211,
-     -10.7538,
+     8.7977,
+     -14.1468,
      -1.2
     ],
     "rotation": [
@@ -538,8 +538,8 @@
    "name": "Nebula",
    "transform_3d": {
     "position": [
-     2.5473,
-     -10.6475,
+     8.6239,
+     -14.0405,
      -1.2
     ],
     "rotation": [
@@ -580,8 +580,8 @@
    "name": "Nebula",
    "transform_3d": {
     "position": [
-     4.0636,
-     -11.0222,
+     10.1402,
+     -14.4153,
      -1.2
     ],
     "rotation": [
@@ -622,8 +622,8 @@
    "name": "Nebula",
    "transform_3d": {
     "position": [
-     6.5269,
-     -11.9178,
+     12.6035,
+     -15.3108,
      -1.2
     ],
     "rotation": [
@@ -664,8 +664,8 @@
    "name": "Nebula",
    "transform_3d": {
     "position": [
-     14.2529,
-     0.8834,
+     22.9008,
+     -2.8035,
      -1.2
     ],
     "rotation": [
@@ -706,8 +706,8 @@
    "name": "Nebula",
    "transform_3d": {
     "position": [
-     12.983,
-     0.5248,
+     21.6309,
+     -3.1621,
      -1.2
     ],
     "rotation": [
@@ -748,8 +748,8 @@
    "name": "Nebula",
    "transform_3d": {
     "position": [
-     14.93,
-     1.5759,
+     23.5779,
+     -2.1109,
      -1.2
     ],
     "rotation": [
@@ -790,8 +790,8 @@
    "name": "Nebula",
    "transform_3d": {
     "position": [
-     16.433,
-     0.6966,
+     25.0809,
+     -2.9903,
      -1.2
     ],
     "rotation": [
@@ -832,8 +832,8 @@
    "name": "Nebula",
    "transform_3d": {
     "position": [
-     16.4381,
-     -0.657,
+     25.0859,
+     -4.3438,
      -1.2
     ],
     "rotation": [
@@ -874,8 +874,8 @@
    "name": "Nebula",
    "transform_3d": {
     "position": [
-     13.7917,
-     1.9215,
+     22.4396,
+     -1.7653,
      -1.2
     ],
     "rotation": [
@@ -916,8 +916,8 @@
    "name": "Nebula",
    "transform_3d": {
     "position": [
-     16.6421,
-     0.4198,
+     25.29,
+     -3.2671,
      -1.2
     ],
     "rotation": [
@@ -958,8 +958,8 @@
    "name": "Galaxy",
    "transform_3d": {
     "position": [
-     -11.5412,
-     -5.6828,
+     -9.633,
+     -9.2047,
      -1.1
     ],
     "rotation": [
@@ -1110,8 +1110,8 @@
    "name": "Galaxy",
    "transform_3d": {
     "position": [
-     17.7824,
-     12.4123,
+     27.2135,
+     8.4248,
      -1.1
     ],
     "rotation": [
@@ -1262,8 +1262,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -10.9461,
-     -7.5675,
+     -8.8851,
+     -11.041,
      -1.0
     ],
     "rotation": [
@@ -1303,8 +1303,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     1.2433,
-     -0.0234,
+     6.4314,
+     -3.6909,
      -1.0
     ],
     "rotation": [
@@ -1344,8 +1344,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -6.1353,
-     -15.282,
+     -2.8402,
+     -18.557,
      -1.0
     ],
     "rotation": [
@@ -1385,8 +1385,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -7.3676,
-     18.6342,
+     -4.3886,
+     14.4867,
      -1.0
     ],
     "rotation": [
@@ -1426,8 +1426,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -11.516,
-     -9.0977,
+     -9.6012,
+     -12.5318,
      -1.0
     ],
     "rotation": [
@@ -1467,8 +1467,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     11.6461,
-     0.1546,
+     19.5029,
+     -3.5176,
      -1.0
     ],
     "rotation": [
@@ -1508,8 +1508,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     7.5702,
-     10.623,
+     14.3814,
+     6.6816,
      -1.0
     ],
     "rotation": [
@@ -1549,8 +1549,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -8.0928,
-     10.7966,
+     -5.2998,
+     6.8507,
      -1.0
     ],
     "rotation": [
@@ -1590,8 +1590,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     11.9545,
-     -2.267,
+     19.8905,
+     -5.8768,
      -1.0
     ],
     "rotation": [
@@ -1631,8 +1631,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     3.9442,
-     -4.0455,
+     9.8252,
+     -7.6096,
      -1.0
     ],
     "rotation": [
@@ -1672,8 +1672,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     16.8012,
-     -13.3301,
+     25.9805,
+     -16.6553,
      -1.0
     ],
     "rotation": [
@@ -1713,8 +1713,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -4.1376,
-     5.9923,
+     -0.33,
+     2.17,
      -1.0
     ],
     "rotation": [
@@ -1754,8 +1754,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -8.3944,
-     -15.0005,
+     -5.6788,
+     -18.2828,
      -1.0
     ],
     "rotation": [
@@ -1795,8 +1795,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -9.672,
-     23.3363,
+     -7.2842,
+     19.0678,
      -1.0
     ],
     "rotation": [
@@ -1836,8 +1836,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -14.8895,
-     25.4382,
+     -13.8402,
+     21.1157,
      -1.0
     ],
     "rotation": [
@@ -1877,8 +1877,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     21.1388,
-     20.08,
+     31.431,
+     15.8953,
      -1.0
     ],
     "rotation": [
@@ -1918,8 +1918,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     8.8683,
-     12.9445,
+     16.0126,
+     8.9434,
      -1.0
     ],
     "rotation": [
@@ -1959,8 +1959,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -0.9521,
-     -12.7104,
+     3.6727,
+     -16.0516,
      -1.0
     ],
     "rotation": [
@@ -2000,8 +2000,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     19.8189,
-     6.2798,
+     29.7724,
+     2.4501,
      -1.0
     ],
     "rotation": [
@@ -2041,8 +2041,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     4.0247,
-     -4.1846,
+     9.9264,
+     -7.7451,
      -1.0
     ],
     "rotation": [
@@ -2082,8 +2082,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     21.4689,
-     8.4402,
+     31.8457,
+     4.5549,
      -1.0
     ],
     "rotation": [
@@ -2123,8 +2123,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -10.4167,
-     -2.1842,
+     -8.2199,
+     -5.7961,
      -1.0
     ],
     "rotation": [
@@ -2164,8 +2164,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     8.2658,
-     13.2682,
+     15.2555,
+     9.2588,
      -1.0
     ],
     "rotation": [
@@ -2205,8 +2205,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     6.9231,
-     8.1815,
+     13.5683,
+     4.3029,
      -1.0
     ],
     "rotation": [
@@ -2246,8 +2246,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     9.4765,
-     25.0453,
+     16.7767,
+     20.733,
      -1.0
     ],
     "rotation": [
@@ -2287,8 +2287,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -4.3075,
-     -4.0111,
+     -0.5434,
+     -7.5761,
      -1.0
     ],
     "rotation": [
@@ -2328,8 +2328,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     22.6297,
-     5.7203,
+     33.3043,
+     1.905,
      -1.0
     ],
     "rotation": [
@@ -2369,8 +2369,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -7.8299,
-     11.1893,
+     -4.9695,
+     7.2334,
      -1.0
     ],
     "rotation": [
@@ -2410,8 +2410,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     24.1884,
-     1.1061,
+     35.263,
+     -2.5905,
      -1.0
     ],
     "rotation": [
@@ -2451,8 +2451,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -4.8332,
-     -9.5745,
+     -1.204,
+     -12.9964,
      -1.0
     ],
     "rotation": [
@@ -2492,8 +2492,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     12.2778,
-     -16.7781,
+     20.2968,
+     -20.0147,
      -1.0
     ],
     "rotation": [
@@ -2533,8 +2533,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -14.8445,
-     -4.2295,
+     -13.7837,
+     -7.7889,
      -1.0
     ],
     "rotation": [
@@ -2574,8 +2574,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     6.1012,
-     2.5911,
+     12.5355,
+     -1.1437,
      -1.0
     ],
     "rotation": [
@@ -2615,8 +2615,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -11.548,
-     10.3649,
+     -9.6415,
+     6.4301,
      -1.0
     ],
     "rotation": [
@@ -2656,8 +2656,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     19.577,
-     -16.7596,
+     29.4685,
+     -19.9966,
      -1.0
     ],
     "rotation": [
@@ -2697,8 +2697,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     3.9468,
-     -12.5672,
+     9.8285,
+     -15.9121,
      -1.0
     ],
     "rotation": [
@@ -2738,8 +2738,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     7.2106,
-     3.8272,
+     13.9295,
+     0.0606,
      -1.0
     ],
     "rotation": [
@@ -2779,8 +2779,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     24.5526,
-     -4.6117,
+     35.7205,
+     -8.1613,
      -1.0
     ],
     "rotation": [
@@ -2820,8 +2820,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     10.089,
-     9.6254,
+     17.5464,
+     5.7097,
      -1.0
     ],
     "rotation": [
@@ -2861,8 +2861,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     24.5287,
-     2.5701,
+     35.6905,
+     -1.1642,
      -1.0
     ],
     "rotation": [
@@ -2902,8 +2902,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     25.1973,
-     -0.2818,
+     36.5307,
+     -3.9428,
      -1.0
     ],
     "rotation": [
@@ -2943,8 +2943,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     13.4237,
-     -7.5332,
+     21.7366,
+     -11.0076,
      -1.0
     ],
     "rotation": [
@@ -2984,8 +2984,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -4.3643,
-     21.3225,
+     -0.6149,
+     17.1058,
      -1.0
     ],
     "rotation": [
@@ -3025,8 +3025,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     15.7998,
-     -3.9085,
+     24.7222,
+     -7.4761,
      -1.0
     ],
     "rotation": [
@@ -3066,8 +3066,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -9.8146,
-     -4.4677,
+     -7.4633,
+     -8.0209,
      -1.0
     ],
     "rotation": [
@@ -3107,8 +3107,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -11.3394,
-     20.7111,
+     -9.3794,
+     16.5102,
      -1.0
     ],
     "rotation": [
@@ -3148,8 +3148,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     9.7686,
-     11.2318,
+     17.1439,
+     7.2748,
      -1.0
     ],
     "rotation": [
@@ -3189,8 +3189,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -10.0873,
-     -12.6453,
+     -7.806,
+     -15.9882,
      -1.0
     ],
     "rotation": [
@@ -3230,8 +3230,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     22.5811,
-     3.4951,
+     33.2432,
+     -0.263,
      -1.0
     ],
     "rotation": [
@@ -3271,8 +3271,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     20.4259,
-     3.7275,
+     30.5351,
+     -0.0365,
      -1.0
     ],
     "rotation": [
@@ -3312,8 +3312,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     14.8245,
-     23.6501,
+     23.4967,
+     19.3736,
      -1.0
     ],
     "rotation": [
@@ -3353,8 +3353,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -17.7858,
-     -3.1546,
+     -17.4795,
+     -6.7416,
      -1.0
     ],
     "rotation": [
@@ -3394,8 +3394,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     16.6803,
-     22.3202,
+     25.8287,
+     18.0779,
      -1.0
     ],
     "rotation": [
@@ -3435,8 +3435,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     17.6879,
-     6.6179,
+     27.0948,
+     2.7795,
      -1.0
     ],
     "rotation": [
@@ -3476,8 +3476,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     6.6325,
-     -8.9702,
+     13.2031,
+     -12.4076,
      -1.0
     ],
     "rotation": [
@@ -3517,8 +3517,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -3.0088,
-     21.0435,
+     1.0884,
+     16.834,
      -1.0
     ],
     "rotation": [
@@ -3558,8 +3558,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     25.3251,
-     -10.2539,
+     36.6912,
+     -13.6583,
      -1.0
     ],
     "rotation": [
@@ -3599,8 +3599,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     23.6339,
-     19.4579,
+     34.5662,
+     15.2893,
      -1.0
     ],
     "rotation": [
@@ -3640,8 +3640,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     9.3211,
-     9.3866,
+     16.5815,
+     5.477,
      -1.0
     ],
     "rotation": [
@@ -3681,8 +3681,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     19.1786,
-     -4.3957,
+     28.9678,
+     -7.9507,
      -1.0
     ],
     "rotation": [
@@ -3722,8 +3722,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -6.3601,
-     13.1039,
+     -3.1227,
+     9.0987,
      -1.0
     ],
     "rotation": [
@@ -3763,8 +3763,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     20.8726,
-     25.2253,
+     31.0965,
+     20.9083,
      -1.0
     ],
     "rotation": [
@@ -3804,8 +3804,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -1.3945,
-     19.4819,
+     3.1168,
+     15.3126,
      -1.0
     ],
     "rotation": [
@@ -3845,8 +3845,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     5.8691,
-     21.5133,
+     12.2438,
+     17.2917,
      -1.0
     ],
     "rotation": [
@@ -3886,8 +3886,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -10.0171,
-     2.0351,
+     -7.7178,
+     -1.6854,
      -1.0
     ],
     "rotation": [
@@ -3927,8 +3927,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -4.0635,
-     14.7841,
+     -0.2369,
+     10.7357,
      -1.0
     ],
     "rotation": [
@@ -3968,8 +3968,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     24.8671,
-     5.101,
+     36.1158,
+     1.3016,
      -1.0
     ],
     "rotation": [
@@ -4009,8 +4009,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -14.7927,
-     -9.685,
+     -13.7185,
+     -13.104,
      -1.0
     ],
     "rotation": [
@@ -4050,8 +4050,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -2.3518,
-     19.9162,
+     1.914,
+     15.7358,
      -1.0
     ],
     "rotation": [
@@ -4091,8 +4091,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     12.3465,
-     20.2872,
+     20.383,
+     16.0972,
      -1.0
     ],
     "rotation": [
@@ -4132,8 +4132,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     11.4565,
-     -2.8479,
+     19.2647,
+     -6.4428,
      -1.0
     ],
     "rotation": [
@@ -4173,8 +4173,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -9.6016,
-     5.3843,
+     -7.1957,
+     1.5777,
      -1.0
     ],
     "rotation": [
@@ -4214,8 +4214,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -2.1228,
-     -1.3322,
+     2.2017,
+     -4.9661,
      -1.0
     ],
     "rotation": [
@@ -4255,8 +4255,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     24.8524,
-     21.0339,
+     36.0973,
+     16.8247,
      -1.0
     ],
     "rotation": [
@@ -4296,8 +4296,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     22.8998,
-     -16.8456,
+     33.6438,
+     -20.0804,
      -1.0
     ],
     "rotation": [
@@ -4337,8 +4337,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -16.5021,
-     25.7147,
+     -15.8666,
+     21.3851,
      -1.0
     ],
     "rotation": [
@@ -4378,8 +4378,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     6.7096,
-     6.0389,
+     13.3,
+     2.2154,
      -1.0
     ],
     "rotation": [
@@ -4419,8 +4419,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     8.6963,
-     0.0715,
+     15.7964,
+     -3.5985,
      -1.0
     ],
     "rotation": [
@@ -4460,8 +4460,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -4.4903,
-     -9.0298,
+     -0.7731,
+     -12.4657,
      -1.0
     ],
     "rotation": [
@@ -4501,8 +4501,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     18.2885,
-     -2.124,
+     27.8495,
+     -5.7375,
      -1.0
     ],
     "rotation": [
@@ -4542,8 +4542,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     14.1228,
-     -4.3346,
+     22.615,
+     -7.8912,
      -1.0
     ],
     "rotation": [
@@ -4583,8 +4583,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -2.8194,
-     -9.6453,
+     1.3265,
+     -13.0653,
      -1.0
     ],
     "rotation": [
@@ -4624,8 +4624,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     9.1955,
-     16.1407,
+     16.4237,
+     12.0574,
      -1.0
     ],
     "rotation": [
@@ -4665,8 +4665,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     16.5142,
-     4.6808,
+     25.6199,
+     0.8922,
      -1.0
     ],
     "rotation": [
@@ -4706,8 +4706,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     5.79,
-     -0.4215,
+     12.1445,
+     -4.0788,
      -1.0
     ],
     "rotation": [
@@ -4747,8 +4747,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -11.6384,
-     -2.2468,
+     -9.755,
+     -5.8572,
      -1.0
     ],
     "rotation": [
@@ -4788,8 +4788,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     22.88,
-     3.4787,
+     33.6189,
+     -0.2789,
      -1.0
     ],
     "rotation": [
@@ -4829,8 +4829,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     7.8972,
-     7.9265,
+     14.7923,
+     4.0545,
      -1.0
     ],
     "rotation": [
@@ -4870,8 +4870,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -17.8655,
-     -1.5392,
+     -17.5796,
+     -5.1677,
      -1.0
     ],
     "rotation": [
@@ -4911,8 +4911,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     5.5468,
-     -7.8558,
+     11.8389,
+     -11.3219,
      -1.0
     ],
     "rotation": [
@@ -4952,8 +4952,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -17.8094,
-     11.7255,
+     -17.5092,
+     7.7558,
      -1.0
     ],
     "rotation": [
@@ -4993,8 +4993,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     22.5722,
-     9.2037,
+     33.2321,
+     5.2988,
      -1.0
     ],
     "rotation": [
@@ -5034,8 +5034,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     7.422,
-     10.5324,
+     14.1952,
+     6.5933,
      -1.0
     ],
     "rotation": [
@@ -5075,8 +5075,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     21.5108,
-     -6.0008,
+     31.8984,
+     -9.5146,
      -1.0
     ],
     "rotation": [
@@ -5116,8 +5116,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -16.9695,
-     14.6463,
+     -16.4538,
+     10.6014,
      -1.0
     ],
     "rotation": [
@@ -5157,8 +5157,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -15.2221,
-     20.41,
+     -14.2582,
+     16.2168,
      -1.0
     ],
     "rotation": [
@@ -5198,8 +5198,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -1.3888,
-     6.7631,
+     3.124,
+     2.921,
      -1.0
     ],
     "rotation": [
@@ -5239,8 +5239,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -3.4893,
-     19.7692,
+     0.4847,
+     15.5925,
      -1.0
     ],
     "rotation": [
@@ -5280,8 +5280,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     10.0533,
-     -14.1202,
+     17.5015,
+     -17.4251,
      -1.0
     ],
     "rotation": [
@@ -5321,8 +5321,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -9.2477,
-     16.9206,
+     -6.751,
+     12.8172,
      -1.0
     ],
     "rotation": [
@@ -5362,8 +5362,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     22.1214,
-     16.8611,
+     32.6656,
+     12.7592,
      -1.0
     ],
     "rotation": [
@@ -5403,8 +5403,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -10.4329,
-     -7.832,
+     -8.2403,
+     -11.2987,
      -1.0
     ],
     "rotation": [
@@ -5444,8 +5444,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     9.7472,
-     10.1792,
+     17.1169,
+     6.2492,
      -1.0
     ],
     "rotation": [
@@ -5485,8 +5485,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -15.3664,
-     -15.9633,
+     -14.4395,
+     -19.2209,
      -1.0
     ],
     "rotation": [
@@ -5526,8 +5526,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     0.2323,
-     18.0513,
+     5.161,
+     13.9188,
      -1.0
     ],
     "rotation": [
@@ -5567,8 +5567,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     0.2258,
-     9.3556,
+     5.1528,
+     5.4468,
      -1.0
     ],
     "rotation": [
@@ -5608,8 +5608,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     3.9828,
-     0.1462,
+     9.8736,
+     -3.5257,
      -1.0
     ],
     "rotation": [
@@ -5649,8 +5649,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -10.7881,
-     -12.7656,
+     -8.6867,
+     -16.1054,
      -1.0
     ],
     "rotation": [
@@ -5690,8 +5690,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     24.5846,
-     13.9584,
+     35.7608,
+     9.9312,
      -1.0
     ],
     "rotation": [
@@ -5731,8 +5731,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -14.4026,
-     16.5641,
+     -13.2283,
+     12.4698,
      -1.0
     ],
     "rotation": [
@@ -5772,8 +5772,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -13.7292,
-     23.0928,
+     -12.3822,
+     18.8306,
      -1.0
     ],
     "rotation": [
@@ -5813,8 +5813,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -7.7796,
-     -6.6334,
+     -4.9064,
+     -10.1309,
      -1.0
     ],
     "rotation": [
@@ -5854,8 +5854,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -6.052,
-     10.3874,
+     -2.7355,
+     6.4521,
      -1.0
     ],
     "rotation": [
@@ -5895,8 +5895,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -5.48,
-     -8.2901,
+     -2.0168,
+     -11.7451,
      -1.0
     ],
     "rotation": [
@@ -5936,8 +5936,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     21.7701,
-     -2.6894,
+     32.2242,
+     -6.2884,
      -1.0
     ],
     "rotation": [
@@ -5977,8 +5977,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -8.2565,
-     24.4191,
+     -5.5055,
+     20.1228,
      -1.0
     ],
     "rotation": [
@@ -6018,8 +6018,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -5.4299,
-     21.3482,
+     -1.9538,
+     17.1309,
      -1.0
     ],
     "rotation": [
@@ -6059,8 +6059,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -17.7898,
-     20.42,
+     -17.4846,
+     16.2266,
      -1.0
     ],
     "rotation": [
@@ -6100,8 +6100,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -14.4586,
-     -8.8302,
+     -13.2988,
+     -12.2712,
      -1.0
     ],
     "rotation": [
@@ -6141,8 +6141,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     18.2906,
-     24.7734,
+     27.852,
+     20.468,
      -1.0
     ],
     "rotation": [
@@ -6182,8 +6182,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     12.1218,
-     -8.5872,
+     20.1006,
+     -12.0345,
      -1.0
     ],
     "rotation": [
@@ -6223,8 +6223,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     24.8942,
-     6.7387,
+     36.1498,
+     2.8972,
      -1.0
     ],
     "rotation": [
@@ -6264,8 +6264,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     7.4026,
-     -8.3317,
+     14.1708,
+     -11.7855,
      -1.0
     ],
     "rotation": [
@@ -6305,8 +6305,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     2.6703,
-     9.3853,
+     8.2245,
+     5.4757,
      -1.0
     ],
     "rotation": [
@@ -6346,8 +6346,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -1.847,
-     -15.8103,
+     2.5483,
+     -19.0718,
      -1.0
     ],
     "rotation": [
@@ -6387,8 +6387,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -16.0776,
-     17.2139,
+     -15.333,
+     13.103,
      -1.0
     ],
     "rotation": [
@@ -6428,8 +6428,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -17.0557,
-     -15.7272,
+     -16.5622,
+     -18.9908,
      -1.0
     ],
     "rotation": [
@@ -6469,8 +6469,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     17.6723,
-     -12.0014,
+     27.0751,
+     -15.3608,
      -1.0
     ],
     "rotation": [
@@ -6510,8 +6510,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -5.5822,
-     7.4764,
+     -2.1452,
+     3.616,
      -1.0
     ],
     "rotation": [
@@ -6551,8 +6551,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -14.0829,
-     -0.2421,
+     -12.8267,
+     -3.904,
      -1.0
     ],
     "rotation": [
@@ -6592,8 +6592,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -13.2542,
-     8.855,
+     -11.7854,
+     4.9591,
      -1.0
     ],
     "rotation": [
@@ -6633,8 +6633,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     4.6357,
-     10.1892,
+     10.694,
+     6.2589,
      -1.0
     ],
     "rotation": [
@@ -6674,8 +6674,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     4.3462,
-     -1.636,
+     10.3303,
+     -5.2621,
      -1.0
     ],
     "rotation": [
@@ -6715,8 +6715,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -10.7504,
-     14.868,
+     -8.6393,
+     10.8174,
      -1.0
     ],
     "rotation": [
@@ -6756,8 +6756,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -10.5237,
-     -5.237,
+     -8.3543,
+     -8.7704,
      -1.0
     ],
     "rotation": [
@@ -6797,8 +6797,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     11.6272,
-     10.1548,
+     19.4792,
+     6.2254,
      -1.0
     ],
     "rotation": [
@@ -6838,8 +6838,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -0.4074,
-     17.3238,
+     4.3572,
+     13.2101,
      -1.0
     ],
     "rotation": [
@@ -6879,8 +6879,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     21.6565,
-     -17.7587,
+     32.0815,
+     -20.9701,
      -1.0
     ],
     "rotation": [
@@ -6920,8 +6920,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -9.8106,
-     -13.8582,
+     -7.4583,
+     -17.1699,
      -1.0
     ],
     "rotation": [
@@ -6961,8 +6961,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     16.6043,
-     -11.4439,
+     25.7331,
+     -14.8177,
      -1.0
     ],
     "rotation": [
@@ -7002,8 +7002,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     7.3935,
-     -2.6865,
+     14.1594,
+     -6.2856,
      -1.0
     ],
     "rotation": [
@@ -7043,8 +7043,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -5.4477,
-     5.2179,
+     -1.9761,
+     1.4155,
      -1.0
     ],
     "rotation": [
@@ -7084,8 +7084,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -12.4685,
-     -14.6024,
+     -10.7981,
+     -17.895,
      -1.0
     ],
     "rotation": [
@@ -7125,8 +7125,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     1.2759,
-     25.2199,
+     6.4724,
+     20.903,
      -1.0
     ],
     "rotation": [
@@ -7166,8 +7166,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -8.6735,
-     2.4052,
+     -6.0296,
+     -1.3248,
      -1.0
     ],
     "rotation": [
@@ -7207,8 +7207,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     0.6426,
-     13.0758,
+     5.6765,
+     9.0713,
      -1.0
     ],
     "rotation": [
@@ -7248,8 +7248,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -1.6831,
-     -17.1095,
+     2.7543,
+     -20.3376,
      -1.0
     ],
     "rotation": [
@@ -7289,8 +7289,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     8.2563,
-     -17.0119,
+     15.2435,
+     -20.2424,
      -1.0
     ],
     "rotation": [
@@ -7330,8 +7330,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     1.0219,
-     18.8675,
+     6.1532,
+     14.7141,
      -1.0
     ],
     "rotation": [
@@ -7371,8 +7371,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     17.7745,
-     25.0517,
+     27.2036,
+     20.7391,
      -1.0
     ],
     "rotation": [
@@ -7412,8 +7412,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -0.2597,
-     23.4364,
+     4.5428,
+     19.1654,
      -1.0
     ],
     "rotation": [
@@ -7453,8 +7453,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -17.9091,
-     -1.5717,
+     -17.6344,
+     -5.1995,
      -1.0
     ],
     "rotation": [
@@ -7494,8 +7494,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     10.639,
-     -1.4764,
+     18.2375,
+     -5.1065,
      -1.0
     ],
     "rotation": [
@@ -7535,8 +7535,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -4.2623,
-     -13.5879,
+     -0.4867,
+     -16.9065,
      -1.0
     ],
     "rotation": [
@@ -7576,8 +7576,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     7.9587,
-     3.5007,
+     14.8696,
+     -0.2575,
      -1.0
     ],
     "rotation": [
@@ -7617,8 +7617,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -7.1602,
-     -9.4249,
+     -4.128,
+     -12.8506,
      -1.0
     ],
     "rotation": [
@@ -7658,8 +7658,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -7.2436,
-     23.4775,
+     -4.2328,
+     19.2055,
      -1.0
     ],
     "rotation": [
@@ -7699,8 +7699,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -2.0435,
-     12.1437,
+     2.3013,
+     8.1632,
      -1.0
     ],
     "rotation": [
@@ -7740,8 +7740,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -15.3384,
-     15.8457,
+     -14.4043,
+     11.7699,
      -1.0
     ],
     "rotation": [
@@ -7781,8 +7781,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -13.0511,
-     11.5439,
+     -11.5301,
+     7.5788,
      -1.0
     ],
     "rotation": [
@@ -7822,8 +7822,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     14.1052,
-     -15.4422,
+     22.5929,
+     -18.7131,
      -1.0
     ],
     "rotation": [
@@ -7863,8 +7863,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     12.6853,
-     0.4316,
+     20.8087,
+     -3.2477,
      -1.0
     ],
     "rotation": [
@@ -7904,8 +7904,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -12.5292,
-     25.3517,
+     -10.8744,
+     21.0315,
      -1.0
     ],
     "rotation": [
@@ -7945,8 +7945,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     5.8406,
-     4.9459,
+     12.208,
+     1.1506,
      -1.0
     ],
     "rotation": [
@@ -7986,8 +7986,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     19.0614,
-     2.3031,
+     28.8206,
+     -1.4243,
      -1.0
     ],
     "rotation": [
@@ -8027,8 +8027,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -5.0215,
-     22.6734,
+     -1.4406,
+     18.4221,
      -1.0
     ],
     "rotation": [
@@ -8068,8 +8068,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -8.5336,
-     8.2559,
+     -5.8537,
+     4.3753,
      -1.0
     ],
     "rotation": [
@@ -8109,8 +8109,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -13.0244,
-     -8.9986,
+     -11.4966,
+     -12.4352,
      -1.0
     ],
     "rotation": [
@@ -8150,8 +8150,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     0.4107,
-     15.0497,
+     5.3852,
+     10.9944,
      -1.0
     ],
     "rotation": [
@@ -8191,8 +8191,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -0.8064,
-     19.2764,
+     3.8559,
+     15.1124,
      -1.0
     ],
     "rotation": [
@@ -8232,8 +8232,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     22.5299,
-     8.5381,
+     33.179,
+     4.6503,
      -1.0
     ],
     "rotation": [
@@ -8273,8 +8273,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     1.0137,
-     -6.8961,
+     6.1428,
+     -10.3869,
      -1.0
     ],
     "rotation": [
@@ -8314,8 +8314,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     10.1103,
-     5.5701,
+     17.5732,
+     1.7587,
      -1.0
     ],
     "rotation": [
@@ -8355,8 +8355,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -10.8704,
-     -17.0619,
+     -8.79,
+     -20.2912,
      -1.0
     ],
     "rotation": [
@@ -8396,8 +8396,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     13.9543,
-     10.5673,
+     22.4033,
+     6.6273,
      -1.0
     ],
     "rotation": [
@@ -8437,8 +8437,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     18.4401,
-     -3.361,
+     28.0399,
+     -6.9427,
      -1.0
     ],
     "rotation": [
@@ -8478,8 +8478,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -0.2251,
-     -11.4146,
+     4.5863,
+     -14.7892,
      -1.0
     ],
     "rotation": [
@@ -8519,8 +8519,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -1.3664,
-     9.6327,
+     3.1521,
+     5.7168,
      -1.0
     ],
     "rotation": [
@@ -8560,8 +8560,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -3.2393,
-     21.1075,
+     0.7987,
+     16.8964,
      -1.0
     ],
     "rotation": [
@@ -8601,8 +8601,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -14.1051,
-     24.127,
+     -12.8545,
+     19.8383,
      -1.0
     ],
     "rotation": [
@@ -8642,8 +8642,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     13.3679,
-     14.799,
+     21.6665,
+     10.7502,
      -1.0
     ],
     "rotation": [
@@ -8683,8 +8683,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     20.7244,
-     22.7681,
+     30.9102,
+     18.5143,
      -1.0
     ],
     "rotation": [
@@ -8724,8 +8724,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     19.2656,
-     8.157,
+     29.0772,
+     4.279,
      -1.0
     ],
     "rotation": [
@@ -8765,8 +8765,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     23.0148,
-     22.073,
+     33.7883,
+     17.837,
      -1.0
     ],
     "rotation": [
@@ -8806,8 +8806,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     12.5236,
-     7.7785,
+     20.6056,
+     3.9103,
      -1.0
     ],
     "rotation": [
@@ -8847,8 +8847,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     17.8862,
-     16.7907,
+     27.3439,
+     12.6907,
      -1.0
     ],
     "rotation": [
@@ -8888,8 +8888,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     6.4958,
-     14.6036,
+     13.0314,
+     10.5598,
      -1.0
     ],
     "rotation": [
@@ -8929,8 +8929,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     0.249,
-     15.4382,
+     5.182,
+     11.3729,
      -1.0
     ],
     "rotation": [
@@ -8970,8 +8970,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -5.5961,
-     -14.2687,
+     -2.1627,
+     -17.5699,
      -1.0
     ],
     "rotation": [
@@ -9011,8 +9011,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     4.4962,
-     -11.6289,
+     10.5187,
+     -14.9979,
      -1.0
     ],
     "rotation": [
@@ -9052,8 +9052,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -4.663,
-     7.2574,
+     -0.9902,
+     3.4026,
      -1.0
     ],
     "rotation": [
@@ -9093,8 +9093,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     1.9333,
-     -9.5685,
+     7.2983,
+     -12.9906,
      -1.0
     ],
     "rotation": [
@@ -9134,8 +9134,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -17.959,
-     -11.9135,
+     -17.6972,
+     -15.2752,
      -1.0
     ],
     "rotation": [
@@ -9175,8 +9175,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -14.9019,
-     -15.822,
+     -13.8558,
+     -19.0831,
      -1.0
     ],
     "rotation": [
@@ -9216,8 +9216,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     22.228,
-     16.1663,
+     32.7995,
+     12.0823,
      -1.0
     ],
     "rotation": [
@@ -9257,8 +9257,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     19.5829,
-     -5.9317,
+     29.4759,
+     -9.4473,
      -1.0
     ],
     "rotation": [
@@ -9298,8 +9298,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -7.6915,
-     7.2056,
+     -4.7955,
+     3.3521,
      -1.0
     ],
     "rotation": [
@@ -9339,8 +9339,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     0.7336,
-     -3.5494,
+     5.7909,
+     -7.1263,
      -1.0
     ],
     "rotation": [
@@ -9380,8 +9380,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -9.0421,
-     18.7249,
+     -6.4927,
+     14.5751,
      -1.0
     ],
     "rotation": [
@@ -9421,8 +9421,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -6.9451,
-     11.6707,
+     -3.8578,
+     7.7023,
      -1.0
     ],
     "rotation": [
@@ -9462,8 +9462,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -4.1092,
-     -15.1087,
+     -0.2943,
+     -18.3882,
      -1.0
     ],
     "rotation": [
@@ -9503,8 +9503,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     8.0896,
-     15.3276,
+     15.0341,
+     11.2652,
      -1.0
     ],
     "rotation": [
@@ -9544,8 +9544,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -13.5133,
-     -14.1602,
+     -12.111,
+     -17.4641,
      -1.0
     ],
     "rotation": [
@@ -9585,8 +9585,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     23.6337,
-     8.4108,
+     34.5659,
+     4.5263,
      -1.0
     ],
     "rotation": [
@@ -9626,8 +9626,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -12.243,
-     -12.3485,
+     -10.5148,
+     -15.699,
      -1.0
     ],
     "rotation": [
@@ -9667,8 +9667,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -6.5202,
-     14.5966,
+     -3.3239,
+     10.5529,
      -1.0
     ],
     "rotation": [
@@ -9708,8 +9708,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     8.5583,
-     -17.7981,
+     15.623,
+     -21.0084,
      -1.0
     ],
     "rotation": [
@@ -9749,8 +9749,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -5.8602,
-     -18.1912,
+     -2.4944,
+     -21.3914,
      -1.0
     ],
     "rotation": [
@@ -9790,8 +9790,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     14.1918,
-     23.465,
+     22.7018,
+     19.1933,
      -1.0
     ],
     "rotation": [
@@ -9831,8 +9831,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -2.9986,
-     12.3126,
+     1.1012,
+     8.3278,
      -1.0
     ],
     "rotation": [
@@ -9872,8 +9872,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     6.6007,
-     4.5142,
+     13.1632,
+     0.73,
      -1.0
     ],
     "rotation": [
@@ -9913,8 +9913,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -5.3923,
-     -15.4981,
+     -1.9065,
+     -18.7676,
      -1.0
     ],
     "rotation": [
@@ -9954,8 +9954,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     7.1405,
-     -2.6097,
+     13.8414,
+     -6.2108,
      -1.0
     ],
     "rotation": [
@@ -9995,8 +9995,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     12.1094,
-     -5.5303,
+     20.0851,
+     -9.0562,
      -1.0
     ],
     "rotation": [
@@ -10036,8 +10036,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     16.1542,
-     9.8984,
+     25.1676,
+     5.9756,
      -1.0
     ],
     "rotation": [
@@ -10077,8 +10077,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     0.762,
-     10.5803,
+     5.8266,
+     6.64,
      -1.0
     ],
     "rotation": [
@@ -10118,8 +10118,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     9.6274,
-     -14.2776,
+     16.9664,
+     -17.5785,
      -1.0
     ],
     "rotation": [
@@ -10159,8 +10159,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     13.1343,
-     11.5736,
+     21.373,
+     7.6078,
      -1.0
     ],
     "rotation": [
@@ -10200,8 +10200,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -16.6887,
-     -10.1951,
+     -16.101,
+     -13.601,
      -1.0
     ],
     "rotation": [
@@ -10241,8 +10241,8 @@
    "name": "Sky Star",
    "transform_3d": {
     "position": [
-     -2.9666,
-     -7.4123,
+     1.1415,
+     -10.8898,
      -1.0
     ],
     "rotation": [
@@ -10282,8 +10282,8 @@
    "name": "Comet",
    "transform_3d": {
     "position": [
-     -18.2,
-     -16.4065,
+     -18.0,
+     -19.6527,
      -0.9
     ],
     "rotation": [
@@ -10321,9 +10321,9 @@
      "script": "Comet",
      "properties": {
       "speed": 1.28,
-      "centre_x": 3.77,
-      "centre_y": 3.77,
-      "span": 26.36,
+      "centre_x": 9.6,
+      "centre_y": 0.0,
+      "span": 33.12,
       "heading": 0.212
      }
     },
@@ -10393,8 +10393,8 @@
      1.0
     ],
     "scale": [
-     4.4,
-     4.4,
+     4.0,
+     4.0,
      1.0
     ]
    },
@@ -10420,7 +10420,7 @@
      "source": "scripts/game.decay",
      "script": "Body",
      "properties": {
-      "density": 4.0,
+      "density": 1.0,
       "sun": false,
       "home": false,
       "ice": false,
@@ -10452,8 +10452,8 @@
      1.0
     ],
     "scale": [
-     1.5,
-     1.5,
+     1.55,
+     1.55,
      1.0
     ]
    },
@@ -10807,8 +10807,8 @@
    "name": "Planet 0 Trunk",
    "transform_3d": {
     "position": [
-     0.5433,
-     0.0489,
+     0.5478,
+     0.0493,
      0.0
     ],
     "rotation": [
@@ -10818,8 +10818,8 @@
      0.738123
     ],
     "scale": [
-     0.0273,
-     0.1136,
+     0.03,
+     0.125,
      1.0
     ]
    },
@@ -10849,8 +10849,8 @@
    "name": "Planet 0 Leaves",
    "transform_3d": {
     "position": [
-     0.6395,
-     0.0576,
+     0.6536,
+     0.0588,
      0.0
     ],
     "rotation": [
@@ -10860,8 +10860,8 @@
      0.738123
     ],
     "scale": [
-     0.1364,
-     0.125,
+     0.15,
+     0.1375,
      1.0
     ]
    },
@@ -10891,8 +10891,8 @@
    "name": "Planet 0 Tuft",
    "transform_3d": {
     "position": [
-     0.3628,
-     0.3857,
+     0.3649,
+     0.3878,
      0.0
     ],
     "rotation": [
@@ -10902,8 +10902,8 @@
      0.929612
     ],
     "scale": [
-     0.0545,
-     0.0591,
+     0.06,
+     0.065,
      1.0
     ]
    },
@@ -10934,8 +10934,8 @@
    "name": "Planet 0 Tuft",
    "transform_3d": {
     "position": [
-     0.0423,
-     0.5279,
+     0.0425,
+     0.5308,
      0.0
     ],
     "rotation": [
@@ -10945,8 +10945,8 @@
      0.999201
     ],
     "scale": [
-     0.0545,
-     0.0591,
+     0.06,
+     0.065,
      1.0
     ]
    },
@@ -10977,8 +10977,8 @@
    "name": "Planet 0 Trunk",
    "transform_3d": {
     "position": [
-     -0.3815,
-     0.3898,
+     -0.3847,
+     0.3931,
      0.0
     ],
     "rotation": [
@@ -10988,8 +10988,8 @@
      0.925921
     ],
     "scale": [
-     0.0273,
-     0.1136,
+     0.03,
+     0.125,
      1.0
     ]
    },
@@ -11019,8 +11019,8 @@
    "name": "Planet 0 Leaves",
    "transform_3d": {
     "position": [
-     -0.4491,
-     0.4588,
+     -0.459,
+     0.469,
      0.0
     ],
     "rotation": [
@@ -11030,8 +11030,8 @@
      0.925921
     ],
     "scale": [
-     0.1364,
-     0.125,
+     0.15,
+     0.1375,
      1.0
     ]
    },
@@ -11061,8 +11061,8 @@
    "name": "Planet 0 Tuft",
    "transform_3d": {
     "position": [
-     -0.5295,
-     -0.0044,
+     -0.5325,
+     -0.0045,
      0.0
     ],
     "rotation": [
@@ -11072,8 +11072,8 @@
      0.704145
     ],
     "scale": [
-     0.0545,
-     0.0591,
+     0.06,
+     0.065,
      1.0
     ]
    },
@@ -11104,8 +11104,8 @@
    "name": "Planet 0 Tuft",
    "transform_3d": {
     "position": [
-     -0.3426,
-     -0.4038,
+     -0.3445,
+     -0.406,
      0.0
     ],
     "rotation": [
@@ -11115,8 +11115,8 @@
      0.344629
     ],
     "scale": [
-     0.0545,
-     0.0591,
+     0.06,
+     0.065,
      1.0
     ]
    },
@@ -11147,8 +11147,8 @@
    "name": "Planet 0 Trunk",
    "transform_3d": {
     "position": [
-     0.0165,
-     -0.5452,
+     0.0167,
+     -0.5497,
      0.0
     ],
     "rotation": [
@@ -11158,8 +11158,8 @@
      -0.015163
     ],
     "scale": [
-     0.0273,
-     0.1136,
+     0.03,
+     0.125,
      1.0
     ]
    },
@@ -11189,8 +11189,8 @@
    "name": "Planet 0 Leaves",
    "transform_3d": {
     "position": [
-     0.0195,
-     -0.6418,
+     0.0199,
+     -0.6559,
      0.0
     ],
     "rotation": [
@@ -11200,8 +11200,8 @@
      -0.015163
     ],
     "scale": [
-     0.1364,
-     0.125,
+     0.15,
+     0.1375,
      1.0
     ]
    },
@@ -11231,8 +11231,8 @@
    "name": "Planet 0 Tuft",
    "transform_3d": {
     "position": [
-     0.3313,
-     -0.4131,
+     0.3332,
+     -0.4154,
      0.0
     ],
     "rotation": [
@@ -11242,8 +11242,8 @@
      -0.331615
     ],
     "scale": [
-     0.0545,
-     0.0591,
+     0.06,
+     0.065,
      1.0
     ]
    },
@@ -11523,11 +11523,11 @@
   },
   {
    "id": "planet-1",
-   "name": "Home",
+   "name": "Planet 1",
    "transform_3d": {
     "position": [
-     6.23,
-     6.23,
+     13.0,
+     0.0,
      0.0
     ],
     "rotation": [
@@ -11539,6 +11539,490 @@
     "scale": [
      2.8,
      2.8,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.196,
+      0.477,
+      0.9551,
+      1.0
+     ],
+     "stroke": [
+      0.0331,
+      0.1065,
+      0.3424,
+      1.0
+     ],
+     "stroke_width": 0.05,
+     "layer": 2
+    },
+    "sindri.script": {
+     "source": "scripts/game.decay",
+     "script": "Body",
+     "properties": {
+      "density": 6.0,
+      "sun": false,
+      "home": false,
+      "ice": false,
+      "spin": 0.0,
+      "starts_off": false,
+      "field_name": "",
+      "orbit_x": 9,
+      "orbit_y": 0,
+      "orbit_radius": 4.0,
+      "orbit_speed": 0.7,
+      "orbit_phase": 0.0
+     }
+    },
+    "sindri.tags": {
+     "tags": [
+      "planet"
+     ]
+    }
+   }
+  },
+  {
+   "id": "planet-1-air-1",
+   "name": "Planet 1 Air",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.9286,
+     1.9286,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.196,
+      0.477,
+      0.9551,
+      0.12
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1
+    }
+   },
+   "parent": "planet-1"
+  },
+  {
+   "id": "planet-1-band-2",
+   "name": "Planet 1 Band",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.32,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.7376,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2654,
+      0.6524,
+      1.0,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "planet-1"
+  },
+  {
+   "id": "planet-1-band-3",
+   "name": "Planet 1 Band",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.16,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.9095,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.1219,
+      0.2912,
+      0.5771,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "planet-1"
+  },
+  {
+   "id": "planet-1-band-4",
+   "name": "Planet 1 Band",
+   "transform_3d": {
+    "position": [
+     0,
+     0.0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.96,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2654,
+      0.6524,
+      1.0,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "planet-1"
+  },
+  {
+   "id": "planet-1-band-5",
+   "name": "Planet 1 Band",
+   "transform_3d": {
+    "position": [
+     0,
+     0.16,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.9095,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.1219,
+      0.2912,
+      0.5771,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "planet-1"
+  },
+  {
+   "id": "planet-1-band-6",
+   "name": "Planet 1 Band",
+   "transform_3d": {
+    "position": [
+     0,
+     0.32,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.7376,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2654,
+      0.6524,
+      1.0,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "planet-1"
+  },
+  {
+   "id": "planet-1-storm-7",
+   "name": "Planet 1 Storm",
+   "transform_3d": {
+    "position": [
+     0.13,
+     -0.12,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.16,
+     0.09,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.0793,
+      0.1856,
+      0.3635,
+      1.0
+     ],
+     "stroke": [
+      0.2912,
+      0.718,
+      1.0,
+      1.0
+     ],
+     "stroke_width": 0.15,
+     "layer": 3
+    }
+   },
+   "parent": "planet-1"
+  },
+  {
+   "id": "planet-1-light-8",
+   "name": "Planet 1 Light",
+   "transform_3d": {
+    "position": [
+     -0.1,
+     0.12,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.62,
+     0.62,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.12
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "planet-1"
+  },
+  {
+   "id": "planet-1-ring-9",
+   "name": "Planet 1 Ring",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.174108,
+     0.984727
+    ],
+    "scale": [
+     1.75,
+     0.42,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke": [
+      0.3473,
+      0.8605,
+      1.0,
+      0.7
+     ],
+     "stroke_width": 0.03,
+     "layer": 4
+    }
+   },
+   "parent": "planet-1"
+  },
+  {
+   "id": "planet-1-ring-inner-10",
+   "name": "Planet 1 Ring Inner",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.174108,
+     0.984727
+    ],
+    "scale": [
+     1.5,
+     0.34,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke": [
+      0.2409,
+      0.5904,
+      1.0,
+      0.45
+     ],
+     "stroke_width": 0.025,
+     "layer": 4
+    }
+   },
+   "parent": "planet-1"
+  },
+  {
+   "id": "planet-2",
+   "name": "Home",
+   "transform_3d": {
+    "position": [
+     20,
+     3,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     2.4,
+     2.4,
      1.0
     ]
    },
@@ -11581,7 +12065,7 @@
    }
   },
   {
-   "id": "planet-1-air-1",
+   "id": "planet-2-air-1",
    "name": "Home Air",
    "transform_3d": {
     "position": [
@@ -11596,8 +12080,8 @@
      1.0
     ],
     "scale": [
-     1.7857,
-     1.7857,
+     1.9167,
+     1.9167,
      1.0
     ]
    },
@@ -11620,10 +12104,10 @@
      "layer": 1
     }
    },
-   "parent": "planet-1"
+   "parent": "planet-2"
   },
   {
-   "id": "planet-1-field-2",
+   "id": "planet-2-field-2",
    "name": "Home Field",
    "transform_3d": {
     "position": [
@@ -11696,10 +12180,10 @@
      ]
     }
    },
-   "parent": "planet-1"
+   "parent": "planet-2"
   },
   {
-   "id": "planet-1-field-3",
+   "id": "planet-2-field-3",
    "name": "Home Field",
    "transform_3d": {
     "position": [
@@ -11772,10 +12256,10 @@
      ]
     }
    },
-   "parent": "planet-1"
+   "parent": "planet-2"
   },
   {
-   "id": "planet-1-field-4",
+   "id": "planet-2-field-4",
    "name": "Home Field",
    "transform_3d": {
     "position": [
@@ -11848,10 +12332,10 @@
      ]
     }
    },
-   "parent": "planet-1"
+   "parent": "planet-2"
   },
   {
-   "id": "planet-1-light-5",
+   "id": "planet-2-light-5",
    "name": "Home Light",
    "transform_3d": {
     "position": [
@@ -11890,15 +12374,15 @@
      "layer": 3
     }
    },
-   "parent": "planet-1"
+   "parent": "planet-2"
   },
   {
-   "id": "planet-1-house-6",
+   "id": "planet-2-house-6",
    "name": "Home House",
    "transform_3d": {
     "position": [
-     0.5688,
-     -0.0549,
+     0.5806,
+     -0.056,
      0.0
     ],
     "rotation": [
@@ -11908,8 +12392,8 @@
      0.672308
     ],
     "scale": [
-     0.2143,
-     0.1714,
+     0.25,
+     0.2,
      1.0
     ]
    },
@@ -11933,15 +12417,15 @@
      "corner_radius": 0.1
     }
    },
-   "parent": "planet-1"
+   "parent": "planet-2"
   },
   {
-   "id": "planet-1-roof-7",
+   "id": "planet-2-roof-7",
    "name": "Home Roof",
    "transform_3d": {
     "position": [
-     0.711,
-     -0.0686,
+     0.7465,
+     -0.072,
      0.0
     ],
     "rotation": [
@@ -11951,8 +12435,8 @@
      0.672308
     ],
     "scale": [
-     0.2857,
-     0.1286,
+     0.3333,
+     0.15,
      1.0
     ]
    },
@@ -11976,15 +12460,15 @@
      "count": 3.0
     }
    },
-   "parent": "planet-1"
+   "parent": "planet-2"
   },
   {
-   "id": "planet-1-window-8",
+   "id": "planet-2-window-8",
    "name": "Home Window",
    "transform_3d": {
     "position": [
-     0.5706,
-     -0.055,
+     0.5827,
+     -0.0562,
      0.0
     ],
     "rotation": [
@@ -11994,8 +12478,8 @@
      0.672308
     ],
     "scale": [
-     0.0607,
-     0.0607,
+     0.0708,
+     0.0708,
      1.0
     ]
    },
@@ -12018,15 +12502,15 @@
      "layer": 4
     }
    },
-   "parent": "planet-1"
+   "parent": "planet-2"
   },
   {
-   "id": "planet-1-house-9",
+   "id": "planet-2-house-9",
    "name": "Home House",
    "transform_3d": {
     "position": [
-     -0.493,
-     0.2889,
+     -0.5033,
+     0.2949,
      0.0
     ],
     "rotation": [
@@ -12036,8 +12520,8 @@
      0.867642
     ],
     "scale": [
-     0.2143,
-     0.1714,
+     0.25,
+     0.2,
      1.0
     ]
    },
@@ -12061,15 +12545,15 @@
      "corner_radius": 0.1
     }
    },
-   "parent": "planet-1"
+   "parent": "planet-2"
   },
   {
-   "id": "planet-1-roof-10",
+   "id": "planet-2-roof-10",
    "name": "Home Roof",
    "transform_3d": {
     "position": [
-     -0.6163,
-     0.3611,
+     -0.6471,
+     0.3792,
      0.0
     ],
     "rotation": [
@@ -12079,8 +12563,8 @@
      0.867642
     ],
     "scale": [
-     0.2857,
-     0.1286,
+     0.3333,
+     0.15,
      1.0
     ]
    },
@@ -12104,15 +12588,15 @@
      "count": 3.0
     }
    },
-   "parent": "planet-1"
+   "parent": "planet-2"
   },
   {
-   "id": "planet-1-window-11",
+   "id": "planet-2-window-11",
    "name": "Home Window",
    "transform_3d": {
     "position": [
-     -0.4945,
-     0.2898,
+     -0.5051,
+     0.296,
      0.0
     ],
     "rotation": [
@@ -12122,8 +12606,8 @@
      0.867642
     ],
     "scale": [
-     0.0607,
-     0.0607,
+     0.0708,
+     0.0708,
      1.0
     ]
    },
@@ -12146,15 +12630,15 @@
      "layer": 4
     }
    },
-   "parent": "planet-1"
+   "parent": "planet-2"
   },
   {
-   "id": "planet-1-house-12",
+   "id": "planet-2-house-12",
    "name": "Home House",
    "transform_3d": {
     "position": [
-     -0.4911,
-     -0.2922,
+     -0.5013,
+     -0.2983,
      0.0
     ],
     "rotation": [
@@ -12164,8 +12648,8 @@
      0.494316
     ],
     "scale": [
-     0.2143,
-     0.1714,
+     0.25,
+     0.2,
      1.0
     ]
    },
@@ -12189,15 +12673,15 @@
      "corner_radius": 0.1
     }
    },
-   "parent": "planet-1"
+   "parent": "planet-2"
   },
   {
-   "id": "planet-1-roof-13",
+   "id": "planet-2-roof-13",
    "name": "Home Roof",
    "transform_3d": {
     "position": [
-     -0.6139,
-     -0.3652,
+     -0.6446,
+     -0.3835,
      0.0
     ],
     "rotation": [
@@ -12207,8 +12691,8 @@
      0.494316
     ],
     "scale": [
-     0.2857,
-     0.1286,
+     0.3333,
+     0.15,
      1.0
     ]
    },
@@ -12232,15 +12716,15 @@
      "count": 3.0
     }
    },
-   "parent": "planet-1"
+   "parent": "planet-2"
   },
   {
-   "id": "planet-1-window-14",
+   "id": "planet-2-window-14",
    "name": "Home Window",
    "transform_3d": {
     "position": [
-     -0.4926,
-     -0.2931,
+     -0.5031,
+     -0.2993,
      0.0
     ],
     "rotation": [
@@ -12250,8 +12734,8 @@
      0.494316
     ],
     "scale": [
-     0.0607,
-     0.0607,
+     0.0708,
+     0.0708,
      1.0
     ]
    },
@@ -12274,15 +12758,15 @@
      "layer": 4
     }
    },
-   "parent": "planet-1"
+   "parent": "planet-2"
   },
   {
-   "id": "planet-1-house-15",
+   "id": "planet-2-house-15",
    "name": "Home House",
    "transform_3d": {
     "position": [
-     0.1548,
-     -0.5501,
+     0.158,
+     -0.5615,
      0.0
     ],
     "rotation": [
@@ -12292,8 +12776,8 @@
      -0.136746
     ],
     "scale": [
-     0.2143,
-     0.1714,
+     0.25,
+     0.2,
      1.0
     ]
    },
@@ -12317,15 +12801,15 @@
      "corner_radius": 0.1
     }
    },
-   "parent": "planet-1"
+   "parent": "planet-2"
   },
   {
-   "id": "planet-1-roof-16",
+   "id": "planet-2-roof-16",
    "name": "Home Roof",
    "transform_3d": {
     "position": [
-     0.1935,
-     -0.6876,
+     0.2032,
+     -0.722,
      0.0
     ],
     "rotation": [
@@ -12335,8 +12819,8 @@
      -0.136746
     ],
     "scale": [
-     0.2857,
-     0.1286,
+     0.3333,
+     0.15,
      1.0
     ]
    },
@@ -12360,15 +12844,15 @@
      "count": 3.0
     }
    },
-   "parent": "planet-1"
+   "parent": "planet-2"
   },
   {
-   "id": "planet-1-window-17",
+   "id": "planet-2-window-17",
    "name": "Home Window",
    "transform_3d": {
     "position": [
-     0.1553,
-     -0.5518,
+     0.1586,
+     -0.5635,
      0.0
     ],
     "rotation": [
@@ -12378,8 +12862,8 @@
      -0.136746
     ],
     "scale": [
-     0.0607,
-     0.0607,
+     0.0708,
+     0.0708,
      1.0
     ]
    },
@@ -12402,10 +12886,10 @@
      "layer": 4
     }
    },
-   "parent": "planet-1"
+   "parent": "planet-2"
   },
   {
-   "id": "planet-1-pole",
+   "id": "planet-2-pole",
    "name": "Home Pole",
    "transform_3d": {
     "position": [
@@ -12444,10 +12928,10 @@
      "layer": 4
     }
    },
-   "parent": "planet-1"
+   "parent": "planet-2"
   },
   {
-   "id": "planet-1-flag",
+   "id": "planet-2-flag",
    "name": "Home Flag",
    "transform_3d": {
     "position": [
@@ -12486,22 +12970,22 @@
      "layer": 4
     }
    },
-   "parent": "planet-1"
+   "parent": "planet-2"
   },
   {
    "id": "launcher-0",
    "name": "Launcher 0",
    "transform_3d": {
     "position": [
-     1.591,
-     1.591,
+     2.0189,
+     0.356,
      0.0
     ],
     "rotation": [
      0.0,
      0.0,
-     -0.382683,
-     0.92388
+     -0.642788,
+     0.766044
     ],
     "scale": [
      1.0,
@@ -12514,12 +12998,12 @@
      "source": "scripts/world.decay",
      "script": "Launcher",
      "properties": {
-      "power": 6.5,
-      "min_power": 4.0,
-      "max_power": 12.0,
-      "turns": false,
+      "power": 4.5,
+      "min_power": 0.0,
+      "max_power": 0.0,
+      "turns": true,
       "preview": 0.8,
-      "deg": 45.0,
+      "deg": 10.0,
       "rocket_name": "Launcher 0 Rocket",
       "arrow_name": "Launcher 0 Arrow",
       "dead": false,
@@ -12837,1822 +13321,12 @@
    "parent": "launcher-0-rocket"
   },
   {
-   "id": "rock-0",
-   "name": "Rock",
-   "transform_3d": {
-    "position": [
-     8.8281,
-     7.73,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.93398,
-     0.357325
-    ],
-    "scale": [
-     1.036,
-     1.036,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "polygon",
-     "fill": [
-      0.2629,
-      0.2298,
-      0.2092,
-      1.0
-     ],
-     "stroke": [
-      0.0498,
-      0.0436,
-      0.0396,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "layer": 6,
-     "points": [
-      [
-       0.524,
-       0.0
-      ],
-      [
-       0.3701,
-       0.3106
-      ],
-      [
-       0.0968,
-       0.5487
-      ],
-      [
-       -0.254,
-       0.44
-      ],
-      [
-       -0.5102,
-       0.1857
-      ],
-      [
-       -0.4037,
-       -0.1469
-      ],
-      [
-       -0.2238,
-       -0.3876
-      ],
-      [
-       0.0938,
-       -0.5318
-      ],
-      [
-       0.3911,
-       -0.3282
-      ]
-     ]
-    },
-    "sindri.script": {
-     "source": "scripts/game.decay",
-     "script": "Rock",
-     "properties": {
-      "size": 0.518,
-      "orbit_x": 6.23,
-      "orbit_y": 6.23,
-      "orbit_radius": 3.0,
-      "orbit_speed": 0.6,
-      "orbit_phase": 0.523599,
-      "tumble": 0.419
-     }
-    },
-    "sindri.tags": {
-     "tags": [
-      "rock"
-     ]
-    }
-   }
-  },
-  {
-   "id": "rock-0-crater-0",
-   "name": "Rock Crater",
-   "transform_3d": {
-    "position": [
-     0.1129,
-     0.2178,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.1971,
-     0.1971,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.1416,
-      0.1299,
-      0.1225,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 6
-    }
-   },
-   "parent": "rock-0"
-  },
-  {
-   "id": "rock-0-crater-1",
-   "name": "Rock Crater",
-   "transform_3d": {
-    "position": [
-     0.1018,
-     -0.0807,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.1528,
-     0.1528,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.1416,
-      0.1299,
-      0.1225,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 6
-    }
-   },
-   "parent": "rock-0"
-  },
-  {
-   "id": "rock-1",
-   "name": "Rock",
-   "transform_3d": {
-    "position": [
-     7.73,
-     8.8281,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.61988,
-     -0.784697
-    ],
-    "scale": [
-     0.92,
-     0.92,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "polygon",
-     "fill": [
-      0.3148,
-      0.2749,
-      0.25,
-      1.0
-     ],
-     "stroke": [
-      0.0586,
-      0.0511,
-      0.0465,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "layer": 6,
-     "points": [
-      [
-       0.5307,
-       0.0
-      ],
-      [
-       0.3737,
-       0.3136
-      ],
-      [
-       0.0792,
-       0.449
-      ],
-      [
-       -0.2376,
-       0.4116
-      ],
-      [
-       -0.5043,
-       0.1836
-      ],
-      [
-       -0.4686,
-       -0.1706
-      ],
-      [
-       -0.2317,
-       -0.4013
-      ],
-      [
-       0.0911,
-       -0.5168
-      ],
-      [
-       0.3964,
-       -0.3327
-      ]
-     ]
-    },
-    "sindri.script": {
-     "source": "scripts/game.decay",
-     "script": "Rock",
-     "properties": {
-      "size": 0.46,
-      "orbit_x": 6.23,
-      "orbit_y": 6.23,
-      "orbit_radius": 3.0,
-      "orbit_speed": 0.6,
-      "orbit_phase": 1.047198,
-      "tumble": 0.293
-     }
-    },
-    "sindri.tags": {
-     "tags": [
-      "rock"
-     ]
-    }
-   }
-  },
-  {
-   "id": "rock-1-crater-0",
-   "name": "Rock Crater",
-   "transform_3d": {
-    "position": [
-     -0.11,
-     -0.1614,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.1821,
-     0.1821,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.1687,
-      0.1546,
-      0.1457,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 6
-    }
-   },
-   "parent": "rock-1"
-  },
-  {
-   "id": "rock-1-crater-1",
-   "name": "Rock Crater",
-   "transform_3d": {
-    "position": [
-     -0.1726,
-     -0.1472,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.1416,
-     0.1416,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.1687,
-      0.1546,
-      0.1457,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 6
-    }
-   },
-   "parent": "rock-1"
-  },
-  {
-   "id": "rock-2",
-   "name": "Rock",
-   "transform_3d": {
-    "position": [
-     6.23,
-     9.23,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.994309,
-     0.106531
-    ],
-    "scale": [
-     1.106,
-     1.106,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "polygon",
-     "fill": [
-      0.2788,
-      0.2436,
-      0.2217,
-      1.0
-     ],
-     "stroke": [
-      0.0525,
-      0.0459,
-      0.0417,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "layer": 6,
-     "points": [
-      [
-       0.4877,
-       0.0
-      ],
-      [
-       0.367,
-       0.3079
-      ],
-      [
-       0.0881,
-       0.4998
-      ],
-      [
-       -0.2503,
-       0.4336
-      ],
-      [
-       -0.4282,
-       0.1559
-      ],
-      [
-       -0.4739,
-       -0.1725
-      ],
-      [
-       -0.2307,
-       -0.3995
-      ],
-      [
-       0.0845,
-       -0.4795
-      ],
-      [
-       0.4205,
-       -0.3528
-      ]
-     ]
-    },
-    "sindri.script": {
-     "source": "scripts/game.decay",
-     "script": "Rock",
-     "properties": {
-      "size": 0.553,
-      "orbit_x": 6.23,
-      "orbit_y": 6.23,
-      "orbit_radius": 3.0,
-      "orbit_speed": 0.6,
-      "orbit_phase": 1.570796,
-      "tumble": 0.593
-     }
-    },
-    "sindri.tags": {
-     "tags": [
-      "rock"
-     ]
-    }
-   }
-  },
-  {
-   "id": "rock-2-crater-0",
-   "name": "Rock Crater",
-   "transform_3d": {
-    "position": [
-     -0.1708,
-     -0.0503,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.1838,
-     0.1838,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.1499,
-      0.1375,
-      0.1296,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 6
-    }
-   },
-   "parent": "rock-2"
-  },
-  {
-   "id": "rock-2-crater-1",
-   "name": "Rock Crater",
-   "transform_3d": {
-    "position": [
-     -0.0464,
-     0.0925,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.1571,
-     0.1571,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.1499,
-      0.1375,
-      0.1296,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 6
-    }
-   },
-   "parent": "rock-2"
-  },
-  {
-   "id": "rock-3",
-   "name": "Rock",
-   "transform_3d": {
-    "position": [
-     4.73,
-     8.8281,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.403662,
-     0.914908
-    ],
-    "scale": [
-     0.992,
-     0.992,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "polygon",
-     "fill": [
-      0.3104,
-      0.2711,
-      0.2466,
-      1.0
-     ],
-     "stroke": [
-      0.0579,
-      0.0505,
-      0.0459,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "layer": 6,
-     "points": [
-      [
-       0.4305,
-       0.0
-      ],
-      [
-       0.3994,
-       0.3351
-      ],
-      [
-       0.0945,
-       0.5359
-      ],
-      [
-       -0.2136,
-       0.37
-      ],
-      [
-       -0.4832,
-       0.1759
-      ],
-      [
-       -0.4917,
-       -0.179
-      ],
-      [
-       -0.28,
-       -0.4849
-      ],
-      [
-       0.0905,
-       -0.5133
-      ],
-      [
-       0.4211,
-       -0.3534
-      ]
-     ]
-    },
-    "sindri.script": {
-     "source": "scripts/game.decay",
-     "script": "Rock",
-     "properties": {
-      "size": 0.496,
-      "orbit_x": 6.23,
-      "orbit_y": 6.23,
-      "orbit_radius": 3.0,
-      "orbit_speed": 0.6,
-      "orbit_phase": 2.094395,
-      "tumble": -0.552
-     }
-    },
-    "sindri.tags": {
-     "tags": [
-      "rock"
-     ]
-    }
-   }
-  },
-  {
-   "id": "rock-3-crater-0",
-   "name": "Rock Crater",
-   "transform_3d": {
-    "position": [
-     0.2033,
-     0.1152,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.1652,
-     0.1652,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.1664,
-      0.1525,
-      0.1437,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 6
-    }
-   },
-   "parent": "rock-3"
-  },
-  {
-   "id": "rock-3-crater-1",
-   "name": "Rock Crater",
-   "transform_3d": {
-    "position": [
-     -0.0879,
-     0.1644,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.1479,
-     0.1479,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.1664,
-      0.1525,
-      0.1437,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 6
-    }
-   },
-   "parent": "rock-3"
-  },
-  {
-   "id": "rock-4",
-   "name": "Rock",
-   "transform_3d": {
-    "position": [
-     3.6319,
-     7.73,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.840328,
-     0.542078
-    ],
-    "scale": [
-     0.876,
-     0.876,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "polygon",
-     "fill": [
-      0.283,
-      0.2473,
-      0.225,
-      1.0
-     ],
-     "stroke": [
-      0.0532,
-      0.0465,
-      0.0423,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "layer": 6,
-     "points": [
-      [
-       0.4389,
-       0.0
-      ],
-      [
-       0.4107,
-       0.3446
-      ],
-      [
-       0.0841,
-       0.4772
-      ],
-      [
-       -0.2166,
-       0.3752
-      ],
-      [
-       -0.4862,
-       0.177
-      ],
-      [
-       -0.4852,
-       -0.1766
-      ],
-      [
-       -0.2704,
-       -0.4684
-      ],
-      [
-       0.0803,
-       -0.4557
-      ],
-      [
-       0.402,
-       -0.3373
-      ]
-     ]
-    },
-    "sindri.script": {
-     "source": "scripts/game.decay",
-     "script": "Rock",
-     "properties": {
-      "size": 0.438,
-      "orbit_x": 6.23,
-      "orbit_y": 6.23,
-      "orbit_radius": 3.0,
-      "orbit_speed": 0.6,
-      "orbit_phase": 2.617994,
-      "tumble": 0.55
-     }
-    },
-    "sindri.tags": {
-     "tags": [
-      "rock"
-     ]
-    }
-   }
-  },
-  {
-   "id": "rock-4-crater-0",
-   "name": "Rock Crater",
-   "transform_3d": {
-    "position": [
-     -0.0844,
-     -0.1768,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.2159,
-     0.2159,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.1521,
-      0.1395,
-      0.1314,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 6
-    }
-   },
-   "parent": "rock-4"
-  },
-  {
-   "id": "rock-4-crater-1",
-   "name": "Rock Crater",
-   "transform_3d": {
-    "position": [
-     0.1539,
-     0.1469,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.1822,
-     0.1822,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.1521,
-      0.1395,
-      0.1314,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 6
-    }
-   },
-   "parent": "rock-4"
-  },
-  {
-   "id": "rock-5",
-   "name": "Rock",
-   "transform_3d": {
-    "position": [
-     3.6319,
-     4.73,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.606204,
-     -0.795309
-    ],
-    "scale": [
-     0.948,
-     0.948,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "polygon",
-     "fill": [
-      0.2261,
-      0.1978,
-      0.1802,
-      1.0
-     ],
-     "stroke": [
-      0.0435,
-      0.0381,
-      0.0347,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "layer": 6,
-     "points": [
-      [
-       0.4443,
-       0.0
-      ],
-      [
-       0.386,
-       0.3239
-      ],
-      [
-       0.0758,
-       0.4298
-      ],
-      [
-       -0.2577,
-       0.4463
-      ],
-      [
-       -0.4766,
-       0.1735
-      ],
-      [
-       -0.4114,
-       -0.1497
-      ],
-      [
-       -0.2262,
-       -0.3917
-      ],
-      [
-       0.0877,
-       -0.4973
-      ],
-      [
-       0.3343,
-       -0.2805
-      ]
-     ]
-    },
-    "sindri.script": {
-     "source": "scripts/game.decay",
-     "script": "Rock",
-     "properties": {
-      "size": 0.474,
-      "orbit_x": 6.23,
-      "orbit_y": 6.23,
-      "orbit_radius": 3.0,
-      "orbit_speed": 0.6,
-      "orbit_phase": 3.665191,
-      "tumble": -0.621
-     }
-    },
-    "sindri.tags": {
-     "tags": [
-      "rock"
-     ]
-    }
-   }
-  },
-  {
-   "id": "rock-5-crater-0",
-   "name": "Rock Crater",
-   "transform_3d": {
-    "position": [
-     0.0838,
-     -0.1811,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.1622,
-     0.1622,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.1224,
-      0.1123,
-      0.1059,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 6
-    }
-   },
-   "parent": "rock-5"
-  },
-  {
-   "id": "rock-5-crater-1",
-   "name": "Rock Crater",
-   "transform_3d": {
-    "position": [
-     -0.2264,
-     0.0273,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.143,
-     0.143,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.1224,
-      0.1123,
-      0.1059,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 6
-    }
-   },
-   "parent": "rock-5"
-  },
-  {
-   "id": "rock-6",
-   "name": "Rock",
-   "transform_3d": {
-    "position": [
-     4.73,
-     3.6319,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.814784,
-     0.579765
-    ],
-    "scale": [
-     1.134,
-     1.134,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "polygon",
-     "fill": [
-      0.22,
-      0.1925,
-      0.1754,
-      1.0
-     ],
-     "stroke": [
-      0.0425,
-      0.0372,
-      0.0339,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "layer": 6,
-     "points": [
-      [
-       0.4596,
-       0.0
-      ],
-      [
-       0.3364,
-       0.2823
-      ],
-      [
-       0.0943,
-       0.5346
-      ],
-      [
-       -0.2513,
-       0.4353
-      ],
-      [
-       -0.4868,
-       0.1772
-      ],
-      [
-       -0.5214,
-       -0.1898
-      ],
-      [
-       -0.2704,
-       -0.4684
-      ],
-      [
-       0.0817,
-       -0.4635
-      ],
-      [
-       0.3401,
-       -0.2854
-      ]
-     ]
-    },
-    "sindri.script": {
-     "source": "scripts/game.decay",
-     "script": "Rock",
-     "properties": {
-      "size": 0.567,
-      "orbit_x": 6.23,
-      "orbit_y": 6.23,
-      "orbit_radius": 3.0,
-      "orbit_speed": 0.6,
-      "orbit_phase": 4.18879,
-      "tumble": 1.029
-     }
-    },
-    "sindri.tags": {
-     "tags": [
-      "rock"
-     ]
-    }
-   }
-  },
-  {
-   "id": "rock-6-crater-0",
-   "name": "Rock Crater",
-   "transform_3d": {
-    "position": [
-     -0.1404,
-     -0.1352,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.219,
-     0.219,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.1191,
-      0.1094,
-      0.1032,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 6
-    }
-   },
-   "parent": "rock-6"
-  },
-  {
-   "id": "rock-6-crater-1",
-   "name": "Rock Crater",
-   "transform_3d": {
-    "position": [
-     0.1824,
-     -0.0959,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.151,
-     0.151,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.1191,
-      0.1094,
-      0.1032,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 6
-    }
-   },
-   "parent": "rock-6"
-  },
-  {
-   "id": "rock-7",
-   "name": "Rock",
-   "transform_3d": {
-    "position": [
-     6.23,
-     3.23,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.994033,
-     -0.109077
-    ],
-    "scale": [
-     1.018,
-     1.018,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "polygon",
-     "fill": [
-      0.2694,
-      0.2354,
-      0.2142,
-      1.0
-     ],
-     "stroke": [
-      0.0509,
-      0.0445,
-      0.0405,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "layer": 6,
-     "points": [
-      [
-       0.4963,
-       0.0
-      ],
-      [
-       0.4159,
-       0.349
-      ],
-      [
-       0.0871,
-       0.4942
-      ],
-      [
-       -0.2143,
-       0.3712
-      ],
-      [
-       -0.517,
-       0.1882
-      ],
-      [
-       -0.513,
-       -0.1867
-      ],
-      [
-       -0.2174,
-       -0.3766
-      ],
-      [
-       0.0965,
-       -0.5475
-      ],
-      [
-       0.3811,
-       -0.3198
-      ]
-     ]
-    },
-    "sindri.script": {
-     "source": "scripts/game.decay",
-     "script": "Rock",
-     "properties": {
-      "size": 0.509,
-      "orbit_x": 6.23,
-      "orbit_y": 6.23,
-      "orbit_radius": 3.0,
-      "orbit_speed": 0.6,
-      "orbit_phase": 4.712389,
-      "tumble": 0.948
-     }
-    },
-    "sindri.tags": {
-     "tags": [
-      "rock"
-     ]
-    }
-   }
-  },
-  {
-   "id": "rock-7-crater-0",
-   "name": "Rock Crater",
-   "transform_3d": {
-    "position": [
-     0.1548,
-     0.117,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.176,
-     0.176,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.145,
-      0.133,
-      0.1253,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 6
-    }
-   },
-   "parent": "rock-7"
-  },
-  {
-   "id": "rock-7-crater-1",
-   "name": "Rock Crater",
-   "transform_3d": {
-    "position": [
-     -0.1764,
-     0.1154,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.21,
-     0.21,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.145,
-      0.133,
-      0.1253,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 6
-    }
-   },
-   "parent": "rock-7"
-  },
-  {
-   "id": "rock-8",
-   "name": "Rock",
-   "transform_3d": {
-    "position": [
-     7.73,
-     3.6319,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.631206,
-     -0.775615
-    ],
-    "scale": [
-     0.904,
-     0.904,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "polygon",
-     "fill": [
-      0.3407,
-      0.2974,
-      0.2704,
-      1.0
-     ],
-     "stroke": [
-      0.063,
-      0.0549,
-      0.0499,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "layer": 6,
-     "points": [
-      [
-       0.4332,
-       0.0
-      ],
-      [
-       0.3271,
-       0.2745
-      ],
-      [
-       0.0882,
-       0.5001
-      ],
-      [
-       -0.2596,
-       0.4496
-      ],
-      [
-       -0.5194,
-       0.189
-      ],
-      [
-       -0.4771,
-       -0.1736
-      ],
-      [
-       -0.2175,
-       -0.3768
-      ],
-      [
-       0.0952,
-       -0.5397
-      ],
-      [
-       0.3659,
-       -0.307
-      ]
-     ]
-    },
-    "sindri.script": {
-     "source": "scripts/game.decay",
-     "script": "Rock",
-     "properties": {
-      "size": 0.452,
-      "orbit_x": 6.23,
-      "orbit_y": 6.23,
-      "orbit_radius": 3.0,
-      "orbit_speed": 0.6,
-      "orbit_phase": 5.235988,
-      "tumble": -0.893
-     }
-    },
-    "sindri.tags": {
-     "tags": [
-      "rock"
-     ]
-    }
-   }
-  },
-  {
-   "id": "rock-8-crater-0",
-   "name": "Rock Crater",
-   "transform_3d": {
-    "position": [
-     -0.2039,
-     0.0555,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.1443,
-     0.1443,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.1822,
-      0.1669,
-      0.1572,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 6
-    }
-   },
-   "parent": "rock-8"
-  },
-  {
-   "id": "rock-8-crater-1",
-   "name": "Rock Crater",
-   "transform_3d": {
-    "position": [
-     -0.1954,
-     0.0452,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.2007,
-     0.2007,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.1822,
-      0.1669,
-      0.1572,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 6
-    }
-   },
-   "parent": "rock-8"
-  },
-  {
-   "id": "rock-9",
-   "name": "Rock",
-   "transform_3d": {
-    "position": [
-     8.8281,
-     4.73,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.834208,
-     0.551449
-    ],
-    "scale": [
-     1.09,
-     1.09,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "polygon",
-     "fill": [
-      0.3326,
-      0.2903,
-      0.264,
-      1.0
-     ],
-     "stroke": [
-      0.0616,
-      0.0537,
-      0.0488,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "layer": 6,
-     "points": [
-      [
-       0.5064,
-       0.0
-      ],
-      [
-       0.4196,
-       0.3521
-      ],
-      [
-       0.0949,
-       0.538
-      ],
-      [
-       -0.2711,
-       0.4696
-      ],
-      [
-       -0.4306,
-       0.1567
-      ],
-      [
-       -0.4287,
-       -0.156
-      ],
-      [
-       -0.2398,
-       -0.4153
-      ],
-      [
-       0.0954,
-       -0.5411
-      ],
-      [
-       0.3912,
-       -0.3282
-      ]
-     ]
-    },
-    "sindri.script": {
-     "source": "scripts/game.decay",
-     "script": "Rock",
-     "properties": {
-      "size": 0.545,
-      "orbit_x": 6.23,
-      "orbit_y": 6.23,
-      "orbit_radius": 3.0,
-      "orbit_speed": 0.6,
-      "orbit_phase": 5.759587,
-      "tumble": 0.59
-     }
-    },
-    "sindri.tags": {
-     "tags": [
-      "rock"
-     ]
-    }
-   }
-  },
-  {
-   "id": "rock-9-crater-0",
-   "name": "Rock Crater",
-   "transform_3d": {
-    "position": [
-     0.2203,
-     0.1051,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.158,
-     0.158,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.178,
-      0.1631,
-      0.1536,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 6
-    }
-   },
-   "parent": "rock-9"
-  },
-  {
-   "id": "rock-9-crater-1",
-   "name": "Rock Crater",
-   "transform_3d": {
-    "position": [
-     0.1142,
-     -0.2155,
-     0.0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.1786,
-     0.1786,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.178,
-      0.1631,
-      0.1536,
-      1.0
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 6
-    }
-   },
-   "parent": "rock-9"
-  },
-  {
    "id": "star-walk-0-sparkle",
    "name": "Star Sparkle",
    "transform_3d": {
     "position": [
-     -0.9577,
-     -2.6311,
+     -2.2517,
+     -1.3,
      0.0
     ],
     "rotation": [
@@ -14723,8 +13397,8 @@
    "name": "Star",
    "transform_3d": {
     "position": [
-     -0.9577,
-     -2.6311,
+     -2.2517,
+     -1.3,
      0.0
     ],
     "rotation": [
@@ -14815,8 +13489,8 @@
    "name": "Star Sparkle",
    "transform_3d": {
     "position": [
-     3.2319,
-     3.2319,
+     6.5215,
+     -2.6543,
      0.0
     ],
     "rotation": [
@@ -14887,8 +13561,8 @@
    "name": "Star",
    "transform_3d": {
     "position": [
-     3.2319,
-     3.2319,
+     6.5215,
+     -2.6543,
      0.0
     ],
     "rotation": [
@@ -14979,8 +13653,8 @@
    "name": "Star Sparkle",
    "transform_3d": {
     "position": [
-     4.0898,
-     4.0898,
+     14.5483,
+     -3.0363,
      0.0
     ],
     "rotation": [
@@ -15051,8 +13725,8 @@
    "name": "Star",
    "transform_3d": {
     "position": [
-     4.0898,
-     4.0898,
+     14.5483,
+     -3.0363,
      0.0
     ],
     "rotation": [
@@ -17326,15 +16000,15 @@
    "name": "Hero",
    "transform_3d": {
     "position": [
-     -2.295,
-     1.325,
+     -1.225,
+     2.1218,
      0.6
     ],
     "rotation": [
      0.0,
      0.0,
-     0.5,
-     0.866025
+     0.258819,
+     0.965926
     ],
     "scale": [
      1.0,
@@ -17347,10 +16021,10 @@
      "source": "scripts/hero.decay",
      "script": "Hero",
      "properties": {
-      "min_x": -2.2,
-      "min_y": -2.2,
-      "max_x": 9.73,
-      "max_y": 9.73
+      "min_x": -2.0,
+      "min_y": -5.4,
+      "max_x": 21.2,
+      "max_y": 5.4
      }
     }
    }
@@ -18020,8 +16694,8 @@
      "script": "Hud",
      "properties": {
       "level": 13.0,
-      "title": "Last Stop",
-      "hint": "Home is ringed with rocks. Power decides when you get there"
+      "title": "Gravity Assist",
+      "hint": "Too weak to get there alone. Borrow a push from the moon"
      }
     }
    }

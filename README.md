@@ -10,35 +10,61 @@ launcher throws, riding a spinning world round, switching a planet's pull off,
 keeping your footing on ice, fetching a battery for a dead launcher, and
 picking up a stranded friend on the way.
 
-Eighteen levels, each teaching one idea:
+Twenty-five levels in four worlds, each level teaching one idea.
+
+**World 1, The Cradle**: the rocket and the pull of planets and suns, used
+every way we could think of.
 
 1. **Small Steps**: no rocket yet; walk, and jump from world to world.
 2. **First Flight**: aim and launch.
 3. **In the Way**: a planet's pull bends the flight round it.
 4. **Stepping Stones**: land on a middle world and launch again from there.
-5. **Slingshot**: home is behind a heavy world, so let it swing you round.
-6. **Sun Dance**: the sun pulls hard and burns.
-7. **Moving Target**: home is a moon, so launch when it comes round.
-8. **Rock Ring**: asteroids circle home; launch when a gap comes round.
-9. **Two Rings**: belts round both worlds, turning opposite ways; wait until
-   both gaps line up.
-10. **Gauntlet**: swing round a heavy world and through a fast belt.
-11. **More Power**: a launcher that cannot turn; power up until the shot
+5. **Wrong Way**: the launcher faces away from home; home's own pull brings
+   the rocket back round.
+6. **Slingshot**: home is behind a heavy world, so let it swing you round.
+7. **Boomerang**: home is just below you, and the only way there is out round
+   a heavy world and back.
+8. **S-Bend**: weave between two heavy worlds.
+9. **Long Way Round**: home hides under a big world; go over the top and
+   round its back.
+10. **Sun Dance**: the sun pulls hard and burns.
+11. **Between Fires**: one narrow way between two suns.
+12. **Moving Target**: home is a moon, so launch when it comes round.
+13. **Gravity Assist**: the launcher is too weak to get home alone; time the
+    launch to borrow speed from a passing moon.
+14. **More Power**: a launcher that cannot turn; power up until the shot
     reaches home.
-12. **Easy Does It**: full power flies into the sun; only a gentle shot
+15. **Escape**: a heavy world holds on; only near full power breaks free.
+16. **Easy Does It**: full power flies into the sun; only a gentle shot
     curls round it.
-13. **Last Stop**: home is ringed with rocks, and power decides when you get
+
+**World 2, Rock Belt**: belts of asteroids, crossed through their gaps.
+
+17. **Rock Ring**: asteroids circle home; launch when a gap comes round.
+18. **Two Rings**: belts round both worlds, turning opposite ways; wait until
+    both gaps line up.
+19. **Gauntlet**: swing round a heavy world and through a fast belt.
+20. **Last Stop**: home is ringed with rocks, and power decides when you get
     there.
-14. **Turntable**: your world spins and carries the launcher round; launch
+
+**World 3, Odd Worlds**: worlds that spin, switch off or are slippery.
+
+21. **Turntable**: your world spins and carries the launcher round; launch
     when it faces home.
-15. **Off Switch**: a heavy world drags every rocket onto it; flip the switch
+22. **Off Switch**: a heavy world drags every rocket onto it; flip the switch
     that turns its pull off.
-16. **Thin Ice**: the middle world is ice, and Pip slides; ease onto its
+23. **Thin Ice**: the middle world is ice, and Pip slides; ease onto its
     launcher.
-17. **Spare Part**: the launcher is dead; jump to the little world next door
+
+**World 4, Lost & Found**: things to fetch and people to find.
+
+24. **Spare Part**: the launcher is dead; jump to the little world next door
     for a battery and carry it back.
-18. **Stranded**: someone is stuck on the crystal world; home only counts
+25. **Stranded**: someone is stuck on the crystal world; home only counts
     once they are with you.
+
+The worlds after the first are only begun: each will grow a full page of
+levels built round its own idea.
 
 Each kind of world looks its own: meadow worlds with trees, lakes and clouds,
 dry rocky ones with craters and boulders, banded giants with a ring, crystal
@@ -121,7 +147,7 @@ flight. If you change a constant, change it in
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-18.scene`: written by `tools/level.py`,
+- `title.scene`, `level-1.scene` … `level-25.scene`: written by `tools/level.py`,
   with `tools/scene.py` (writing scene files) and `tools/looks.py` (how each
   kind of planet is drawn).
 - `audio/`: the sounds and music, made by `tools/sounds.py` from plain waves.

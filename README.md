@@ -11,7 +11,7 @@ which has to be changed until a shot exists at all: slide a planet out of the
 way (or a sun into it), switch a planet's pull off, fetch a battery for a dead
 launcher, pick up a stranded friend.
 
-Thirty-five levels in four worlds, gently harder as they go. Levels are
+Thirty-eight levels in four worlds, gently harder as they go. Levels are
 numbered by world and stage: 2-3 is the third level of World 2. Each world has
 its own sky and its own kinds of planet.
 
@@ -62,7 +62,9 @@ planets, which swing round each other on the way.
 - 2-9 **Sunny Side**: someone put a sun on a track. Drag it over and swing
   round it to the home behind you.
 
-**World 3, Odd Worlds**: planets whose pull switches off, and slippery ones.
+**World 3, Odd Worlds**: planets whose pull switches off, big buttons that a
+rocket rings by landing on them (it comes back, but what the button moved stays
+moved), and slippery worlds.
 
 - 3-1 **Off Switch**: a heavy world drags every rocket onto it; flip the switch
   that turns its pull off.
@@ -70,9 +72,15 @@ planets, which swing round each other on the way.
   switch it on.
 - 3-3 **Both Ways**: the heavy world's pull swings you onto the middle world,
   then gets in the way; switch it off for the last leg.
-- 3-4 **Thin Ice**: the middle world is ice, and Pip slides; ease onto its
+- 3-4 **Doorbell**: the launcher only fires at the pink button. Ring it, and
+  the same shot goes somewhere else.
+- 3-5 **Ding Dong**: the heavy world drags every rocket in, and it has a button
+  that turns its own pull off.
+- 3-6 **Knock Knock**: who's there? Each knock moves a world out of the way,
+  until home answers.
+- 3-7 **Thin Ice**: the middle world is ice, and Pip slides; ease onto its
   launcher.
-- 3-5 **Minefield**: a still ring of rocks round a heavy world, with gaps only
+- 3-8 **Minefield**: a still ring of rocks round a heavy world, with gaps only
   where one slingshot crosses it.
 
 **World 4, Lost & Found**: batteries for dead launchers and friends to find,
@@ -154,7 +162,8 @@ and a solution. Run
 `python3 tools/level.py` to write `title.scene` and `level-N.scene`; don't edit
 the scenes by hand. A planet may spin, be
 icy, have a pull that a switch turns on and off, or sit on a track that a
-lever slides it along (or swaps it with another planet); a level marked `needs_flips` is checked to have no
+lever slides it along (or swaps it with another planet); a button does the
+same as a switch or lever when a rocket lands on its world; a level marked `needs_flips` is checked to have no
 shot home at all until something is switched or moved; a level
 with no launchers is crossed on foot. A launcher may be dead until Pip brings
 it a battery, and stranded friends must all be found before home counts. A planet's look names how
@@ -178,7 +187,7 @@ flight. If you change a constant, change it in
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-35.scene`: written by `tools/level.py`,
+- `title.scene`, `level-1.scene` … `level-38.scene`: written by `tools/level.py`,
   with `tools/scene.py` (writing scene files) and `tools/looks.py` (how each
   kind of planet is drawn).
 - `audio/`: the sounds and music, made by `tools/sounds.py` from plain waves.

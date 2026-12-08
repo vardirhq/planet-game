@@ -222,25 +222,8 @@ script Hero {
         if pad == null && lever != null && this.grounded {
             if Switch.on(lever).moves { say("Space to pull the lever", 0.2); }
             else { say("Space to flip the switch", 0.2); }
-            if jump {
-                let sw = Switch.on(lever);
-                let target = Body.on(sw.target);
-                Audio.play("audio/switch.wav", 0.5);
-                if sw.moves {
-                    if sliding() { return; }
-                    target.slide_to = 1.0 - target.slide_to;
-                    if sw.also != null {
-                        let other = Body.on(sw.also);
-                        other.slide_to = 1.0 - other.slide_to;
-                        say("Swap!", 2.0);
-                    } else {
-                        say("The planet slides along its track", 2.0);
-                    }
-                } else {
-                    target.off = !target.off;
-                    if target.off { say("Its pull is off", 2.0); }
-                    else { say("Its pull is back on", 2.0); }
-                }
+            if jump && !sliding() {
+                say(throw_switch(lever), 2.0);
                 Camera.impact(0.15);
                 return;
             }
@@ -303,6 +286,25 @@ script Hero {
             Audio.play("audio/home.wav", 0.6);
             Camera.impact(0.4);
         }
+    }
+
+    // Flips a switch, pulls a lever or presses a button; says what happened.
+    fn throw_switch(lever: Entity) -> String {
+        let sw = Switch.on(lever);
+        let target = Body.on(sw.target);
+        Audio.play("audio/switch.wav", 0.5);
+        if !sw.moves {
+            target.off = !target.off;
+            if target.off { return "Its pull is off"; }
+            return "Its pull is back on";
+        }
+        target.slide_to = 1.0 - target.slide_to;
+        if sw.also != null {
+            let other = Body.on(sw.also);
+            other.slide_to = 1.0 - other.slide_to;
+            return "Swap!";
+        }
+        return "The planet slides along its track";
     }
 
     fn launcher_here(pos: Vec2) -> Entity {
@@ -377,12 +379,17 @@ script Hero {
             l.strength = clamp(l.strength + read_power() * POWER_RATE * FLIGHT_STEP,
                 l.min_power, l.max_power);
         }
-        if read_go() {
-            launch();
-            return;
-        }
         if Input.just_pressed("S") || Input.just_pressed("ArrowDown") || pressed("Out Button") {
             step_out();
+            return;
+        }
+        if sliding() {
+            // Nothing launches, and no path is shown, while a planet moves.
+            hide_dots();
+            return;
+        }
+        if read_go() {
+            launch();
             return;
         }
         preview();
@@ -533,6 +540,20 @@ script Hero {
         }
         if planet == this.source {
             fail("Back where you started. Try another aim");
+            return;
+        }
+        // A rocket that lands on a button world presses its buttons, and
+        // whatever they move stays moved when the rocket comes back.
+        var rang = false;
+        for button in World.with_tag("button") {
+            if Switch.on(button).planet == planet {
+                throw_switch(button);
+                Switch.on(button).press_left = 1.0;
+                rang = true;
+            }
+        }
+        if rang && !can_launch_from(planet) {
+            fail("Ding! Something moved. Your rocket comes back");
             return;
         }
         if !Body.on(planet).home && !can_launch_from(planet) {

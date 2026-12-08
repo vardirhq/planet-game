@@ -20,6 +20,7 @@ AIM_LIMIT = 75.0           # degrees either side of straight up
 POWER_RATE = 3.0           # power a second while Q or E is held
 STAR_REACH = 0.75
 BOUNDS_MARGIN = 7.0
+SPOT_HALF = 14.0           # degrees either side of a boss's sore spot that hit it
 
 
 def body_pos(body, t):
@@ -35,7 +36,7 @@ def surface_angle(body, degrees, t):
 
     A spinning planet carries its launchers, switches and Pip round with it.
     """
-    return math.radians(degrees) + body.get("spin", 0.0) * t
+    return math.radians(degrees + body.get("turned", 0.0)) + body.get("spin", 0.0) * t
 
 
 def inside_shell(body, x, y, t):
@@ -48,11 +49,29 @@ def inside_shell(body, x, y, t):
 
 def in_door(body, x, y, t):
     """Whether (x, y) lines up with the gap in a hollow planet's shell."""
+    if body.get("shut"):
+        return False    # a boss keeps its mouth shut until it is beaten
     bx, by = body_pos(body, t)
-    centre = math.radians(body.get("door", 0.0)) + body.get("spin", 0.0) * t
+    centre = surface_angle(body, body.get("door", 0.0), t)
     a = math.atan2(y - by, x - bx) - centre
     a = (a + math.pi) % (2 * math.pi) - math.pi
     return abs(a) < math.radians(body.get("door_width", 50.0)) / 2
+
+
+def spot_hit(body, x, y, t):
+    """The sore spot on a boss that a rocket landing at (x, y) hits, or None.
+
+    `spots` are degrees round the boss as the level begins; `hit` those
+    already hit, by index.
+    """
+    bx, by = body_pos(body, t)
+    for i, deg in enumerate(body.get("spots", [])):
+        if i in body.get("hit", ()):
+            continue
+        a = math.atan2(y - by, x - bx) - surface_angle(body, deg, t)
+        if abs((a + math.pi) % (2 * math.pi) - math.pi) < math.radians(SPOT_HALF):
+            return i
+    return None
 
 
 def mass(body):
@@ -107,7 +126,7 @@ def _fly(bodies, start, stars, bounds, t0, source, rocks, off, shark):
     still solid. Returns (outcome, body or rock index or None, stars taken,
     path, seconds). outcome is "land", "sun", "home"
     (back on its own planet), "rock", "eaten" (by the shark), "wall" (the
-    inside of a hollow planet's shell) or "lost".
+    inside of a hollow planet's shell), "hit" (a boss's sore spot) or "lost".
     """
     x, y, vx, vy = start
     t = t0
@@ -152,6 +171,8 @@ def _fly(bodies, start, stars, bounds, t0, source, rocks, off, shark):
                         return "wall", i, taken, path, t - t0, shark
                     if i == source:
                         return "home", i, taken, path, t - t0, shark
+                    if spot_hit(b, x, y, t) is not None:
+                        return "hit", i, taken, path, t - t0, shark
                     return "land", i, taken, path, t - t0, shark
                 continue
             if d < b["r"] + SHIP_RADIUS:

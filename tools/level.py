@@ -134,15 +134,57 @@ def shell(s, pid, b):
     r, wall = b["r"], flight.WALL
     count = max(24, int(2 * math.pi * r / 0.3))
     mid = 0.5 - wall / (4 * r)      # the wall's middle, in the planet's own unit circle
+    if b.get("spots"):
+        s.add(f"{pid}-mouth", f"{b['name']} Mouth", transform(0, 0, 0), parent=pid)
     for j in range(count):
         a = 2 * math.pi * j / count
-        if flight.in_door(dict(b, x=0, y=0, spin=0.0), math.cos(a) * r, math.sin(a) * r, 0.0):
+        piece = transform(math.cos(a) * mid, math.sin(a) * mid, 0, wall / (2 * r) + 0.01,
+                          2 * math.pi * mid / count * 1.2, a)
+        if flight.in_door(dict(b, x=0, y=0, spin=0.0, shut=False), math.cos(a) * r,
+                          math.sin(a) * r, 0.0):
+            if b.get("spots"):
+                # A boss's door is its mouth: lips pressed shut until it is beaten.
+                s.add(f"{pid}-lip-{j}", "Lip", piece, parent=f"{pid}-mouth",
+                      look=shape("rect", (0.75, 0.2, 0.3), (0.4, 0.05, 0.12), 0.02, layer=2))
             continue
-        s.add(f"{pid}-wall-{j}", "Shell", transform(math.cos(a) * mid, math.sin(a) * mid, 0,
-                                                     wall / (2 * r) + 0.01,
-                                                     2 * math.pi * mid / count * 1.2,
-                                                     a),
+        s.add(f"{pid}-wall-{j}", "Shell", piece,
               parent=pid, look=shape("rect", b["fill"], b["stroke"], 0.02, layer=2))
+
+
+def boss_face(s, pid, name, b):
+    """A boss's eyes, teeth either side of its mouth, and its sore spots."""
+    r = b["r"]
+    door = math.radians(b["door"])
+    half = math.radians(b.get("door_width", 50.0)) / 2
+    for side in (-1, 1):
+        # Eyes a little in from the rim, either side of the mouth's far side.
+        a = door + math.pi + side * 0.5
+        ex, ey = math.cos(a) * 0.36, math.sin(a) * 0.36
+        eye = f"{pid}-eye-{side + 1}"
+        s.add(eye, "Boss Eye", transform(ex, ey, 0, 0.16, 0.16), parent=pid,
+              look=shape("ellipse", (1.0, 1.0, 0.95), (0.2, 0.05, 0.1), 0.06, layer=3))
+        s.add(f"{eye}-pupil", "Boss Pupil", transform(0, 0, 0, 0.45, 0.45), parent=eye,
+              look=shape("ellipse", (0.1, 0.05, 0.1), layer=4),
+              brain=script("scripts/world.decay", "Eye", boss_name=name))
+        # An angry brow over each eye.
+        s.add(f"{eye}-brow", "Boss Brow", transform(ex * 1.3, ey * 1.3, 0, 0.035, 0.1,
+                                                       a - side * 0.4),
+              parent=pid, look=shape("rect", (0.25, 0.05, 0.12), layer=4))
+        for k in range(3):
+            # Teeth just outside the mouth's corners, pointing in.
+            t = door + side * (half + 0.05 + k * 0.09)
+            s.add(f"{pid}-tooth-{side + 1}-{k}", "Boss Tooth",
+                  transform(math.cos(t) * 0.47, math.sin(t) * 0.47, 0, 0.05, 0.06, t + math.pi / 2),
+                  parent=pid, look=shape("polygon", (1.0, 1.0, 0.95), (0.4, 0.4, 0.4), 0.04,
+                                         layer=4, count=3.0))
+    for i, deg in enumerate(b["spots"]):
+        a = math.radians(deg)
+        k = 1.1 / (2 * r)
+        s.add(f"{pid}-spot-{i}", "Sore Spot", transform(math.cos(a) * 0.5, math.sin(a) * 0.5, 0.1,
+                                                        k, k * 0.8, a - math.pi / 2),
+              parent=pid, tags=["spot"],
+              look=shape("ellipse", (1.0, 0.35, 0.45), (1.0, 0.85, 0.3), 0.12, layer=5),
+              brain=script("scripts/world.decay", "Spot", deg=float(deg), boss_name=name))
 
 
 def on_surface(b, degrees, height, t=0.0):
@@ -188,9 +230,24 @@ def thrown(level, k):
     return out
 
 
+def comes_back(level, k):
+    """Whether launch `k` is fired at a button world or a boss's sore spot,
+    and so comes back to its pad."""
+    return k in level.get("rings", {}) or k in level.get("hits", {})
+
+
 def at_launch(level, k):
     """The level as it stands when launch `k` goes: the levers flipped by then
-    have slid their planets to the other ends of their tracks."""
+    have slid their planets to the other ends of their tracks, and a boss has
+    turned once for each sore spot hit, opening its mouth after the last."""
+    hit = {level["hits"][j] for j in level.get("hits", {}) if j < k}
+    if hit:
+        level = dict(level, bodies=[dict(b) for b in level["bodies"]])
+        for b in level["bodies"]:
+            if b.get("spots"):
+                b["hit"] = hit
+                b["turned"] = b.get("turn", 0.0) * len(hit)
+                b["shut"] = len(hit) < len(b["spots"])
     moved = set()
     for sw in thrown(level, k):
         if level["switches"][sw].get("moves"):
@@ -290,8 +347,12 @@ def solve(n, level):
         launcher = level["launchers"][li]
         last = k == len(plan) - 1
         target = level["home"] if last else level["launchers"][plan[k + 1][0]]["body"]
-        ring = k in level.get("rings", {})
-        if ring:
+        ring = comes_back(level, k)
+        if k in level.get("hits", {}):
+            # Fired at a boss's sore spot: it hits, the boss turns, and the
+            # rocket comes back.
+            target = next(i for i, b in enumerate(bodies) if b.get("spots"))
+        elif ring:
             # Fired at a button world: it presses the buttons and comes back.
             target = level["rings"][k]
             assert not any(l["body"] == target for l in level["launchers"]), \
@@ -307,7 +368,13 @@ def solve(n, level):
         want, path, secs, lo, hi, shark_end = window(now, launcher, frames, t0, push,
                                                      switched_off(level, k))
         name = f"level {n + 1} launch {k + 1}"
-        assert want == ("land", target), f"{name} ends {want}, not on body {target}"
+        if k in level.get("hits", {}):
+            assert want == ("hit", target), f"{name} ends {want}, not on a sore spot"
+            end = path[-1]
+            spot = flight.spot_hit(now["bodies"][target], end[0], end[1], t0 + secs)
+            assert spot == level["hits"][k], f"{name} hits sore spot {spot}, not {level['hits'][k]}"
+        else:
+            assert want == ("land", target), f"{name} ends {want}, not on body {target}"
         assert frames - lo >= MARGIN and hi - frames >= MARGIN, \
             f"{name}: aim {frames} is too near the edge of {lo}..{hi}"
         flights.append((path, secs, t0))
@@ -317,7 +384,7 @@ def solve(n, level):
     moving = level.get("belts") or level.get("shark") or any(
         b.get("spin") or b.get("orbit") for b in bodies)
     for k in range(len(plan) - 1):
-        if not moving or k in level.get("rings", {}):
+        if not moving or comes_back(level, k):
             continue
         # The world turns while a rocket flies, so how long one flight takes
         # sets up the next. A slightly different aim must still leave the
@@ -326,7 +393,7 @@ def solve(n, level):
         nli, nframes, npush = plan[k + 1]
         launcher, nxt = level["launchers"][li], level["launchers"][nli]
         target = level["home"] if k + 1 == len(plan) - 1 else level["launchers"][plan[k + 2][0]]["body"]
-        if k + 1 in level.get("rings", {}):
+        if comes_back(level, k + 1):
             continue
         now, later = at_launch(level, k), at_launch(level, k + 1)
         for f in range(frames - STAR_SLACK, frames + STAR_SLACK + 1):
@@ -446,9 +513,9 @@ def steps_for(level, flights):
             go(f"release:{key}", 0)
         go("key:Space", 1 / 60)
         go(f"wait:{flights[k][1] + 0.6:.2f}", flights[k][1] + 0.6)
-        if k in level.get("rings", {}):
-            # The rocket rang the buttons and came back: wait for what they
-            # move, and step off the launcher again.
+        if comes_back(level, k):
+            # The rocket rang the buttons or hit the boss and came back: wait
+            # for what moves, and step off the launcher again.
             go("wait:1.7", 1.7)
             go("key:S", 1 / 60)
             go("wait:0.3", 0.3)
@@ -743,7 +810,12 @@ def level_scene(n, level):
             # Where two planets swap, each draws only the end it starts at.
             swapped = any(o is not b and o.get("slide") == (b["x"], b["y"]) for o in bodies)
             track(s, pid, dict(b, swapped=swapped))
+        if b.get("spots"):
+            b = dict(b, name=name)
+            props.update(boss=True, turn=float(b.get("turn", 0.0)), mouth_name=f"{name} Mouth")
         planet(s, rng, pid, name, b, ["planet"], script("scripts/game.decay", "Body", **props))
+        if b.get("spots"):
+            boss_face(s, pid, name, b)
         if targeted:
             # The pull a switch turns on and off, drawn as a ring round the planet.
             k = 1 + 3.2 / (2 * b["r"])

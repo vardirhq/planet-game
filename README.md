@@ -108,6 +108,10 @@ its door.
   one in the middle.
 - 5-4 **Inside Job**: the button is in the bottle; ring it to move the world
   in the way of home.
+- 5-5 **Big Gulp** (boss): a giant hollow creature has swallowed home and
+  shut its mouth. Land rockets on its three glowing sore spots: each hit makes
+  it turn round in a huff, bringing the next one into reach, and the last makes
+  it open wide. Its eyes follow your rocket.
 
 **World 6, Rock Belt**: asteroids and spinning worlds. They only move while a
 rocket flies, so how long one flight takes decides where everything is for the
@@ -231,7 +235,7 @@ flight. If you change a constant, change it in
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-50.scene`: written by `tools/level.py`,
+- `title.scene`, `level-1.scene` … `level-51.scene`: written by `tools/level.py`,
   with `tools/scene.py` (writing scene files) and `tools/looks.py` (how each
   kind of planet is drawn).
 - `audio/`: the sounds and music, made by `tools/sounds.py` from plain waves.

@@ -46,6 +46,12 @@ reached that way.
 A level may have a `shark` (x, y): it swims after a flying rocket and eats it
 if it gets near, and stays wherever it got to when the rocket lands.
 
+A boss is a hollow planet with `spots`, sore spots given in degrees round
+it. Its mouth, the door, is shut until every spot is hit. A rocket that lands
+on a sore spot hurts it and comes back to its pad, and the boss turns `turn`
+degrees; `hits` maps a launch of the solution to the spot it hits. Landing on
+it anywhere else does nothing.
+
 A `rush` level gives that many seconds to get home, counted on the real
 clock, aiming and all; then home flies off and the level starts again.
 `clocks` are placed like space stars, and each one flown through is worth five
@@ -328,6 +334,25 @@ LEVELS = [
         walk_stars=[(0, 220)],
         solution=[(0, 6, 100)],
         space_stars=[(0, 0.3), (0, 0.65)],
+    ),
+    dict(
+        title="Big Gulp",
+        hint="Big Gulp swallowed your home! Land on its sore spots",
+        # A boss: a hollow creature with home inside and its mouth shut. Each
+        # sore spot hit turns it a quarter round, bringing the next one into
+        # reach; after the third its mouth opens, facing Pip.
+        bodies=[body(0, 0, 2.0, GREEN),
+                body(12.0, 0, 4.0, PURPLE, hollow=True, door=255, door_width=70,
+                     spots=[180, 45, 320], turn=90),
+                body(12.0, 0, 1.5, HOME)],
+        start=(0, 150),
+        home=2,
+        launchers=[dict(body=0, deg=0, power=5.0)],
+        needs_flips=True,
+        walk_stars=[(0, 100), (0, 250)],
+        solution=[(0, 0), (0, -54), (0, -49), (0, -8)],
+        hits={0: 0, 1: 1, 2: 2},
+        space_stars=[(3, 0.45)],
     ),
     dict(
         title="Minefield",
@@ -832,7 +857,7 @@ WORLD_LEVELS = [
           nebulae=[(0.8, 0.3, 0.9), (0.95, 0.4, 0.6), (0.5, 0.3, 0.95)],
           galaxies=(1.0, 0.75, 0.95), looks={"meadow": GREY, "desert": PURPLE})),
     ("Inside Out", (0.4, 0.95, 0.75), [
-        "Ship in a Bottle", "Mail Slot", "Nesting Dolls", "Inside Job"],
+        "Ship in a Bottle", "Mail Slot", "Nesting Dolls", "Inside Job", "Big Gulp"],
      dict(space=(0.02, 0.07, 0.05),
           nebulae=[(0.3, 0.95, 0.6), (0.2, 0.7, 0.9), (0.7, 0.9, 0.3)],
           galaxies=(0.8, 1.0, 0.85), looks={})),
@@ -852,6 +877,10 @@ WORLD_LEVELS = [
           nebulae=[(0.95, 0.4, 0.25), (0.9, 0.6, 0.2), (0.8, 0.3, 0.5)],
           galaxies=(1.0, 0.8, 0.7), looks={"meadow": TEAL})),
 ]
+for _level in LEVELS:
+    for _b in _level["bodies"]:
+        if _b.get("spots"):
+            _b.setdefault("shut", True)   # a boss's mouth is shut to begin with
 LEVELS = []
 WORLDS = []     # (name, colour, first, last level number)
 for w, (name, rgb, titles, theme) in enumerate(WORLD_LEVELS):

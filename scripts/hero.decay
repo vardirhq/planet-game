@@ -4,6 +4,7 @@
 // so Pip can walk all the way round a world. Pip's feet turn to face it.
 // A spinning world carries Pip round, and ice barely grips. A switch turns
 // another planet's pull on rockets on or off; Pip still walks on it either way.
+// A lever slides a planet along its track, carrying Pip along if aboard.
 //
 // Asteroids have no pull, but a rocket that touches one is smashed.
 // A rocket that lands on a world with no rocket left to launch would strand
@@ -13,7 +14,7 @@
 // launchers are adjustable: Q and E set how hard they throw. Every
 // planet then pulls on the rocket at once, stronger the heavier and nearer it
 // is, stepped at a fixed rate so a launch always flies the same way. The
-// dotted preview is that same flight worked out ahead. tools/flight.py is the
+// dotted preview is that same flight worked out ahead, to its end. tools/flight.py is the
 // same flight in Python; the level generator uses it to prove each level.
 
 struct Flight {
@@ -64,6 +65,17 @@ script Hero {
     var rocks: List<Entity> = [];
     var stars: List<Entity> = [];
     var dots: List<Entity> = [];
+    // Where the shown path ends: a ring on a world it lands on, a cross where
+    // it burns, breaks up or is lost.
+    var end_land: Entity = null;
+    var end_fail: Entity = null;
+    // The aim, power and clock the shown path was worked out for.
+    var shown_for: number = -1.0;
+    // The world's clock when the rocket in flight left its pad.
+    var launched_at: number = 0.0;
+    // Seconds since the level began, for looks only: the world's own clock
+    // stands still unless a rocket is flying.
+    var anim: number = 0.0;
     var look: Entity = null;
     var ship: Entity = null;
     var flame: Entity = null;
@@ -105,6 +117,10 @@ script Hero {
         this.stars = World.with_tag("star");
         this.dots = World.with_tag("dot");
         for dot in this.dots { World.set_active(dot, false); }
+        this.end_land = World.find("Aim End Land");
+        this.end_fail = World.find("Aim End Fail");
+        World.set_active(this.end_land, false);
+        World.set_active(this.end_fail, false);
         World.set_active(this.ship, false);
         this.placed = here();
         Game.time = 0.0;
@@ -120,7 +136,9 @@ script Hero {
     }
 
     fn update(dt: number) {
-        Game.time += dt;
+        // Moons, rocks and spinning worlds only move while a rocket flies, so
+        // nothing ever has to be timed: the world waits while Pip thinks.
+        this.anim += dt;
         this.last_dt = dt;
         this.message_time = max(0.0, this.message_time - dt);
         match this.mode {
@@ -194,7 +212,7 @@ script Hero {
                 say("No power. Find a battery for this launcher", 0.2);
             } else {
                 say("Space to board the rocket", 0.2);
-                if jump {
+                if jump && !sliding() {
                     board(pad);
                     return;
                 }
@@ -202,13 +220,21 @@ script Hero {
         }
         let lever = switch_here(pos);
         if pad == null && lever != null && this.grounded {
-            say("Space to flip the switch", 0.2);
+            if Switch.on(lever).moves { say("Space to pull the lever", 0.2); }
+            else { say("Space to flip the switch", 0.2); }
             if jump {
-                let target = Body.on(Switch.on(lever).target);
-                target.off = !target.off;
+                let sw = Switch.on(lever);
+                let target = Body.on(sw.target);
                 Audio.play("audio/switch.wav", 0.5);
-                if target.off { say("Its pull is off", 2.0); }
-                else { say("Its pull is back on", 2.0); }
+                if sw.moves {
+                    if sliding() { return; }
+                    target.slide_to = 1.0 - target.slide_to;
+                    say("The planet slides along its track", 2.0);
+                } else {
+                    target.off = !target.off;
+                    if target.off { say("Its pull is off", 2.0); }
+                    else { say("Its pull is back on", 2.0); }
+                }
                 Camera.impact(0.15);
                 return;
             }
@@ -308,7 +334,7 @@ script Hero {
         var shiver = 0.0;
         for s in this.suns {
             if here().distance(body_pos(s, Game.time)) - body_radius(s) < 2.5 {
-                shiver = sin(Game.time * 70.0) * 0.035;
+                shiver = sin(this.anim * 70.0) * 0.035;
             }
         }
         this.look.transform.position.x = shiver;
@@ -322,8 +348,10 @@ script Hero {
         this.mode = Mode.Aim;
         Launcher.on(pad).aiming = true;
         World.set_active(this.look, false);
-        if !Launcher.on(pad).turns {
+        if !Launcher.on(pad).turns && adjustable(pad) {
             say("This one cannot turn. Q and E for power, Space to launch", 3.0);
+        } else if !Launcher.on(pad).turns {
+            say("This one cannot turn. Space to launch, S to step out", 3.0);
         } else if adjustable(pad) {
             say("A and D to aim, Q and E for power, Space to launch", 3.0);
         } else {
@@ -373,17 +401,27 @@ script Hero {
             vel: Vec2(cos(d), sin(d)) * l.strength, t: t);
     }
 
+    // The whole flight the rocket would make, to wherever it ends. The world
+    // is still while Pip aims, so this is exactly the flight a launch makes.
     fn preview() {
+        let l = Launcher.on(this.launcher);
+        let key = this.aim * 1000.0 + l.strength + Game.time * 0.001;
+        if key == this.shown_for { return; }
+        this.shown_for = key;
         var f = start_of_flight(Game.time);
-        let steps = floor(Launcher.on(this.launcher).preview / FLIGHT_STEP);
+        let steps = floor(MAX_FLIGHT / FLIGHT_STEP);
         var shown = 0;
+        var landed = false;
         var ended = false;
         for i in 0..steps {
-            if ended { break; }
             f = advance(f, this.planets);
-            if touching(f, this.planets) != null || smashed(f, this.rocks) != null {
+            let hit = touching(f, this.planets);
+            if hit != null {
                 ended = true;
+                landed = !Body.on(hit).sun && hit != l.planet;
             }
+            if smashed(f, this.rocks) != null || out_of_bounds(f.pos) { ended = true; }
+            if ended { break; }
             if (i + 1) % 6 == 0 && shown < this.dots.length {
                 let dot = this.dots[shown];
                 World.set_active(dot, true);
@@ -393,10 +431,24 @@ script Hero {
             }
         }
         for i in shown..this.dots.length { World.set_active(this.dots[i], false); }
+        var end = this.end_fail;
+        if landed { end = this.end_land; }
+        World.set_active(this.end_land, landed);
+        World.set_active(this.end_fail, !landed);
+        end.transform.position.x = f.pos.x;
+        end.transform.position.y = f.pos.y;
+    }
+
+    fn out_of_bounds(p: Vec2) -> bool {
+        return p.x < this.min_x - BOUNDS_MARGIN || p.x > this.max_x + BOUNDS_MARGIN
+            || p.y < this.min_y - BOUNDS_MARGIN || p.y > this.max_y + BOUNDS_MARGIN;
     }
 
     fn hide_dots() {
         for dot in this.dots { World.set_active(dot, false); }
+        World.set_active(this.end_land, false);
+        World.set_active(this.end_fail, false);
+        this.shown_for = -1.0;
     }
 
     // ---- Flying --------------------------------------------------------
@@ -408,6 +460,7 @@ script Hero {
         l.aiming = false;
         this.source = l.planet;
         this.flight = start_of_flight(Game.time);
+        this.launched_at = Game.time;
         this.flown = 0.0;
         this.owed = 0.0;
         this.taken = [];
@@ -431,6 +484,8 @@ script Hero {
             this.owed -= FLIGHT_STEP;
             this.flight = advance(this.flight, this.planets);
             this.flown += FLIGHT_STEP;
+            // The world's clock runs with the rocket.
+            Game.time = this.flight.t;
             let p = this.flight.pos;
             for star in World.within_radius("star", Vec3(p.x, p.y, 0.0), STAR_REACH) {
                 World.set_active(star, false);
@@ -448,14 +503,12 @@ script Hero {
                 arrive(hit);
                 return;
             }
-            if p.x < this.min_x - BOUNDS_MARGIN || p.x > this.max_x + BOUNDS_MARGIN
-                || p.y < this.min_y - BOUNDS_MARGIN || p.y > this.max_y + BOUNDS_MARGIN
-                || this.flown >= MAX_FLIGHT {
+            if out_of_bounds(p) || this.flown >= MAX_FLIGHT {
                 fail("Lost in space! Try another aim");
                 return;
             }
         }
-        this.flame.transform.scale.y = 0.6 + 0.3 * abs(sin(Game.time * 30.0));
+        this.flame.transform.scale.y = 0.6 + 0.3 * abs(sin(this.anim * 30.0));
         show_ship();
     }
 
@@ -521,8 +574,10 @@ script Hero {
 
     fn fail(why: String) {
         this.last_end = why + " (after " + steps_flown(this.flown) + " steps)";
-        // The rocket returns to its pad, and the stars it took go back.
+        // The rocket returns to its pad, the stars it took go back, and the
+        // world turns back to how it stood at the launch.
         Game.falls += 1.0;
+        Game.time = this.launched_at;
         for star in this.taken {
             World.set_active(star, true);
             Game.stars -= 1.0;

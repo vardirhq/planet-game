@@ -62,25 +62,29 @@ run "level 30: Knock Knock" level-30.scene \
     "wait:0.3 place:hero=-2.443,-0.889 wait:0.4 place:hero=2.252,-1.300 wait:0.4 place:hero=2.252,1.300 wait:0.4 place:hero=0.000,2.450 wait:0.4 key:Space wait:0.2 key:Space wait:0.87 wait:1.7 key:S wait:0.3 place:hero=0.000,2.450 wait:0.4 key:Space wait:0.2 key:Space wait:1.58 wait:1.7 key:S wait:0.3 place:hero=0.000,2.450 wait:0.4 key:Space wait:0.2 key:Space wait:1.52 expect:won=1 expect:stars=3 wait:1.5 shot"
 run "level 31: Thin Ice" level-31.scene \
     "wait:0.3 place:hero=2.302,0.838 wait:0.4 key:Space wait:0.2 key:Space wait:0.90 place:hero=5.542,5.131 wait:0.4 place:hero=8.530,0.797 wait:0.4 key:Space wait:0.2 hold:A wait:0.2833 release:A key:Space wait:1.72 expect:won=1 expect:stars=3 wait:1.5 shot"
-run "level 32: Minefield" level-32.scene \
-    "wait:0.3 place:hero=-1.839,-1.543 wait:0.4 place:hero=1.724,1.446 wait:0.4 key:Space wait:0.2 hold:A wait:0.1167 release:A key:Space wait:3.92 expect:won=1 expect:stars=3 wait:1.5 shot"
-run "level 33: Spare Part" level-33.scene \
+run "level 32: Spare Part" level-32.scene \
     "wait:0.3 place:hero=-2.631,-0.958 wait:0.4 place:hero=5.125,-4.856 wait:0.4 place:hero=2.171,1.520 wait:0.4 key:Space wait:0.2 hold:D wait:0.5000 release:D key:Space wait:1.75 expect:won=1 expect:stars=3 wait:1.5 shot"
-run "level 34: Bring a Spare" level-34.scene \
+run "level 33: Bring a Spare" level-33.scene \
     "wait:0.3 place:hero=-2.302,-0.838 wait:0.4 place:hero=2.413,-0.425 wait:0.4 key:Space wait:0.2 hold:D wait:0.3333 release:D key:Space wait:1.18 place:hero=7.179,-5.255 wait:0.4 place:hero=9.949,-1.875 wait:0.4 key:Space wait:0.2 key:Space wait:1.22 expect:won=1 expect:stars=3 wait:1.5 shot"
-run "level 35: Stranded" level-35.scene \
+run "level 34: Stranded" level-34.scene \
     "wait:0.3 place:hero=2.413,0.425 wait:0.4 key:Space wait:0.2 key:Space wait:1.10 place:hero=10.078,0.300 wait:0.4 place:hero=7.230,-0.614 wait:0.4 place:hero=8.770,3.614 wait:0.4 key:Space wait:0.2 hold:A wait:0.3333 release:A key:Space wait:1.22 expect:won=1 expect:stars=3 wait:1.5 shot"
-run "level 36: Detour" level-36.scene \
+run "level 35: Detour" level-35.scene \
     "wait:0.3 place:hero=1.877,1.575 wait:0.4 key:Space wait:0.2 hold:A wait:0.2333 release:A key:Space wait:1.28 place:hero=8.100,7.905 wait:0.4 place:hero=5.975,7.775 wait:0.4 place:hero=8.775,4.975 wait:0.4 key:Space wait:0.2 hold:A wait:0.0833 release:A key:Space wait:1.40 expect:won=1 expect:stars=3 wait:1.5 shot"
-run "level 37: Stuck Together" level-37.scene \
+run "level 36: Stuck Together" level-36.scene \
     "wait:0.3 place:hero=-1.575,-1.877 wait:0.4 place:hero=2.302,0.838 wait:0.4 key:Space wait:0.2 hold:A wait:0.2500 release:A key:Space wait:1.32 place:hero=6.745,3.179 wait:0.4 place:hero=7.554,5.724 wait:0.4 place:hero=11.250,4.000 wait:0.4 key:Space wait:0.2 hold:D wait:0.2833 release:D key:Space wait:2.48 expect:won=1 expect:stars=3 wait:1.5 shot"
-run "level 38: Round Trip" level-38.scene \
+run "level 37: Round Trip" level-37.scene \
     "wait:0.3 place:hero=-1.839,-1.543 wait:0.4 place:hero=1.446,1.724 wait:0.4 key:Space wait:0.2 hold:D wait:0.2667 release:D key:Space wait:1.17 place:hero=5.075,6.602 wait:0.4 place:hero=7.417,3.811 wait:0.4 key:Space wait:0.2 key:Space wait:1.22 place:hero=11.367,-1.738 wait:0.4 place:hero=13.189,1.417 wait:0.4 key:Space wait:0.2 hold:D wait:0.3167 release:D key:Space wait:1.15 expect:won=1 expect:stars=3 wait:1.5 shot"
-run "level 39: Ship in a Bottle" level-39.scene \
+run "level 38: Ship in a Bottle" level-38.scene \
     "wait:0.3 place:hero=-0.000,-1.900 wait:0.4 place:hero=1.516,0.875 wait:0.4 key:Space wait:0.2 hold:D wait:0.6667 release:D key:Space wait:2.28 expect:won=1 expect:stars=3 wait:1.5 shot"
-run "level 40: Mail Slot" level-40.scene \
+run "level 39: Mail Slot" level-39.scene \
     "wait:0.3 place:hero=-0.451,2.561 wait:0.4 place:hero=-0.889,-2.443 wait:0.4 place:hero=2.122,1.225 wait:0.4 key:Space wait:0.2 hold:D wait:0.5500 release:D key:Space wait:1.42 expect:won=1 expect:stars=3 wait:1.5 shot"
-run "level 41: Nesting Dolls" level-41.scene \
+run "level 40: Nesting Dolls" level-40.scene \
     "wait:0.3 place:hero=-0.451,2.561 wait:0.4 place:hero=-0.889,-2.443 wait:0.4 place:hero=2.122,1.225 wait:0.4 key:Space wait:0.2 hold:D wait:0.6667 release:D key:Space wait:1.50 expect:won=1 expect:stars=3 wait:1.5 shot"
-run "level 42: Inside Job" level-42.scene \
+run "level 41: Inside Job" level-41.scene \
     "wait:0.3 place:hero=-0.451,2.561 wait:0.4 place:hero=-0.889,-2.443 wait:0.4 place:hero=2.122,1.225 wait:0.4 key:Space wait:0.2 hold:D wait:0.5500 release:D key:Space wait:1.43 wait:1.7 key:S wait:0.3 place:hero=2.122,1.225 wait:0.4 key:Space wait:0.2 hold:A wait:0.2333 release:A key:Space wait:10.75 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 42: Minefield" level-42.scene \
+    "wait:0.3 place:hero=-1.839,-1.543 wait:0.4 place:hero=1.724,1.446 wait:0.4 key:Space wait:0.2 hold:A wait:0.1167 release:A key:Space wait:3.92 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 43: Waiting Room" level-43.scene \
+    "wait:0.3 place:hero=-0.889,-2.443 wait:0.4 place:hero=1.732,1.732 wait:0.4 key:Space wait:0.2 hold:A wait:0.6167 release:A key:Space wait:1.38 place:hero=3.300,11.305 wait:0.4 place:hero=6.450,9.400 wait:0.4 key:Space wait:0.2 hold:D wait:0.8000 release:D key:Space wait:1.63 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 44: Turntable" level-44.scene \
+    "wait:0.3 place:hero=-0.889,-2.443 wait:0.4 place:hero=1.732,1.732 wait:0.4 key:Space wait:0.2 hold:D wait:1.0500 release:D key:Space wait:1.38 place:hero=9.387,-3.172 wait:0.4 key:Space wait:0.2 key:Space wait:1.18 expect:won=1 expect:stars=3 wait:1.5 shot"

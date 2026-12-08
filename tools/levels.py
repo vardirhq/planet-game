@@ -671,6 +671,34 @@ LEVELS = [
         solution=[(0, 40)],
         space_stars=[(0, 0.3)],
     ),
+    dict(
+        title="Turntable",
+        hint="The teal world turns while you fly. Its arrow shows where it will point",
+        bodies=[body(0, 0, 2.0, GREEN), body(8.8, -1.0, 1.8, TEAL, spin=-1.0),
+                body(8.7, -9.3, 1.8, HOME)],
+        start=(0, 150),
+        home=2,
+        launchers=[dict(body=0, deg=45, power=8.0),
+                   dict(body=1, deg=330, power=8.0, turns=False)],
+        needs_flips=True,
+        walk_stars=[(0, 250)],
+        solution=[(0, 63), (1, 0)],
+        space_stars=[(0, 0.5), (1, 0.5)],
+    ),
+    dict(
+        title="Waiting Room",
+        hint="Rocks only move while you fly. No way through yet. Stop off somewhere first",
+        bodies=[body(0, 0, 2.0, GREEN), body(4.4, 9.4, 1.6, ORANGE),
+                body(12.2, 2.3, 1.6, HOME)],
+        belts=[belt(12.2, 2.3, 3.4, 0.35, 16, [0, 1], phase=0.875, size=0.45)],
+        start=(0, 150),
+        home=2,
+        launchers=[dict(body=0, deg=45, power=8.0), dict(body=1, deg=0, power=8.0)],
+        needs_flips=True,
+        walk_stars=[(0, 250), (1, 120)],
+        solution=[(0, -37), (1, 48)],
+        space_stars=[(1, 0.5)],
+    ),
 ]
 
 
@@ -700,7 +728,7 @@ WORLD_LEVELS = [
           nebulae=[(0.9, 0.6, 0.2), (0.8, 0.4, 0.2), (0.6, 0.7, 0.35)],
           galaxies=(1.0, 0.88, 0.65), looks={"meadow": ORANGE, "ocean": GREY})),
     ("Odd Worlds", (0.5, 0.9, 1.0), [
-        "Off Switch", "On Switch", "Both Ways", "Doorbell", "Ding Dong", "Knock Knock", "Thin Ice", "Minefield"],
+        "Off Switch", "On Switch", "Both Ways", "Doorbell", "Ding Dong", "Knock Knock", "Thin Ice"],
      dict(space=(0.02, 0.06, 0.09),
           nebulae=[(0.2, 0.9, 0.7), (0.2, 0.6, 0.95), (0.4, 0.95, 0.5)],
           galaxies=(0.7, 1.0, 0.95), looks={"meadow": TEAL, "desert": PURPLE})),
@@ -715,6 +743,11 @@ WORLD_LEVELS = [
      dict(space=(0.02, 0.07, 0.05),
           nebulae=[(0.3, 0.95, 0.6), (0.2, 0.7, 0.9), (0.7, 0.9, 0.3)],
           galaxies=(0.8, 1.0, 0.85), looks={})),
+    ("Rock Belt", (0.75, 0.75, 0.85), [
+        "Minefield", "Waiting Room", "Turntable"],
+     dict(space=(0.08, 0.05, 0.04),
+          nebulae=[(0.9, 0.5, 0.2), (0.8, 0.35, 0.15), (0.75, 0.6, 0.35)],
+          galaxies=(1.0, 0.85, 0.65), looks={"meadow": ORANGE, "ocean": GREY})),
 ]
 LEVELS = []
 WORLDS = []     # (name, colour, first, last level number)

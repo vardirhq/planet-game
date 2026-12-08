@@ -42,6 +42,7 @@ script Hero {
     var grounded: bool = false;
     var home: Entity = null;
     var home_was: Vec2 = Vec2(0.0, 0.0);
+    var clock_was: number = 0.0;
     var facing: number = 1.0;
     var angle: number = 0.0;
     var stride: number = 0.0;
@@ -121,6 +122,7 @@ script Hero {
         this.end_fail = World.find("Aim End Fail");
         World.set_active(this.end_land, false);
         World.set_active(this.end_fail, false);
+        hide_ghosts();
         World.set_active(this.ship, false);
         this.placed = here();
         Game.time = 0.0;
@@ -161,7 +163,8 @@ script Hero {
         // Standing on a moon: ride along with it; on a spinning world, turn with it.
         if this.grounded && this.home != null {
             pos = pos + (body_pos(this.home, Game.time) - this.home_was);
-            let turn = Body.on(this.home).spin * dt;
+            // The world turns only while a rocket flies: by its clock, not dt.
+            let turn = Body.on(this.home).spin * (Game.time - this.clock_was);
             if turn != 0.0 {
                 let c = body_pos(this.home, Game.time);
                 let d = pos - c;
@@ -276,6 +279,7 @@ script Hero {
             pos = centre + (pos - centre).normalized * (radius + this.half_height);
         }
         if this.home != null { this.home_was = body_pos(this.home, Game.time); }
+        this.clock_was = Game.time;
         put(pos);
         take_stars(pos);
         pick_up(pos);
@@ -446,6 +450,7 @@ script Hero {
             }
         }
         for i in shown..this.dots.length { World.set_active(this.dots[i], false); }
+        show_ghosts(f.t);
         var end = this.end_fail;
         if landed { end = this.end_land; }
         World.set_active(this.end_land, landed);
@@ -459,7 +464,48 @@ script Hero {
             || p.y < this.min_y - BOUNDS_MARGIN || p.y > this.max_y + BOUNDS_MARGIN;
     }
 
+    // The world only moves while a rocket flies, so what moves is shown as
+    // it will stand when the aimed flight ends: the rocks, moons, and
+    // launchers on spinning worlds, faintly.
+    fn show_ghosts(t: number) {
+        for rock in this.rocks {
+            let name = Rock.on(rock).ghost_name;
+            if name == "" { continue; }
+            let g = World.find(name);
+            let p = rock_pos(rock, t);
+            g.transform.position.x = p.x;
+            g.transform.position.y = p.y;
+            World.set_active(g, true);
+        }
+        for planet in this.planets {
+            let name = Body.on(planet).ghost_name;
+            if name == "" { continue; }
+            let g = World.find(name);
+            let p = body_pos(planet, t);
+            g.transform.position.x = p.x;
+            g.transform.position.y = p.y;
+            World.set_active(g, true);
+        }
+        for pad in World.with_tag("launcher") {
+            let l = Launcher.on(pad);
+            if l.ghost_name == "" { continue; }
+            let g = World.find(l.ghost_name);
+            let a = surface_angle(l.planet, l.deg, t);
+            let c = body_pos(l.planet, t);
+            let r = body_radius(l.planet) + 0.05;
+            g.transform.position.x = c.x + cos(a) * r;
+            g.transform.position.y = c.y + sin(a) * r;
+            g.transform.rotation_z = a - PI * 0.5;
+            World.set_active(g, !l.used);
+        }
+    }
+
+    fn hide_ghosts() {
+        for g in World.with_tag("ghost") { World.set_active(g, false); }
+    }
+
     fn hide_dots() {
+        hide_ghosts();
         for dot in this.dots { World.set_active(dot, false); }
         World.set_active(this.end_land, false);
         World.set_active(this.end_fail, false);
@@ -593,6 +639,7 @@ script Hero {
         put(pos);
         this.home = planet;
         this.home_was = body_pos(planet, Game.time);
+        this.clock_was = Game.time;
         this.grounded = true;
         this.vel = Vec2(0.0, 0.0);
         this.mode = Mode.Walk;

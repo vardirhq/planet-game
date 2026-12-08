@@ -11,7 +11,7 @@ which has to be changed until a shot exists at all: slide a planet out of the
 way (or a sun into it), switch a planet's pull off, fetch a battery for a dead
 launcher, pick up a stranded friend.
 
-Forty-two levels in five worlds, gently harder as they go. Levels are
+Forty-four levels in six worlds, gently harder as they go. Levels are
 numbered by world and stage: 2-3 is the third level of World 2. Each world has
 its own sky and its own kinds of planet.
 
@@ -80,8 +80,6 @@ moved), and slippery worlds.
   until home answers.
 - 3-7 **Thin Ice**: the middle world is ice, and Pip slides; ease onto its
   launcher.
-- 3-8 **Minefield**: a still ring of rocks round a heavy world, with gaps only
-  where one slingshot crosses it.
 
 **World 4, Lost & Found**: batteries for dead launchers and friends to find,
 so each level is an errand as much as a flight.
@@ -111,9 +109,21 @@ its door.
 - 5-4 **Inside Job**: the button is in the bottle; ring it to move the world
   in the way of home.
 
+**World 6, Rock Belt**: asteroids and spinning worlds. They only move while a
+rocket flies, so how long one flight takes decides where everything is for the
+next. While you aim, faint outlines show where the rocks, moons and turning
+launchers will be when the rocket lands.
+
+- 6-1 **Minefield**: a still ring of rocks round a heavy world, with gaps only
+  where one slingshot crosses it.
+- 6-2 **Waiting Room**: home's ring of rocks has no way through yet; stop off
+  on another world and the gap comes round.
+- 6-3 **Turntable**: the next world spins while you fly and its launcher
+  cannot turn; pick the flight that lands it facing home.
+
 Each world has its own sky: purple-blue for the Cradle, warm dusty gold for
 Moving Day, deep teal with green aurorae for the Odd Worlds, violet
-twilight for Lost & Found, and deep green for Inside Out; and its ordinary
+twilight for Lost & Found, deep green for Inside Out, and dusty brown for the Rock Belt; and its ordinary
 planets take the world's looks.
 Each kind of planet looks its own: meadow worlds with trees, lakes and clouds,
 dry rocky ones with craters and boulders, banded giants with a ring, crystal
@@ -186,7 +196,9 @@ it a battery, and stranded friends must all be found before home counts. A plane
 
 The generator flies each solution through `tools/flight.py`, a Python copy of
 the game's flight. It refuses a level whose solution doesn't land where it
-should, or whose aim or power is too close to the edge of what works. Each
+should, or whose aim or power is too close to the edge of what works. Where
+things move, a launch aimed a couple of frames off must still leave the next
+one working. Each
 launch goes at the clock the flights before it left, since the world only
 moves while a rocket flies. It places the space stars on the solution's own path, and writes `tests/solutions.sh` so
 the tests can replay each solution in the real game. CI fails if the scenes and
@@ -201,7 +213,7 @@ flight. If you change a constant, change it in
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-42.scene`: written by `tools/level.py`,
+- `title.scene`, `level-1.scene` … `level-44.scene`: written by `tools/level.py`,
   with `tools/scene.py` (writing scene files) and `tools/looks.py` (how each
   kind of planet is drawn).
 - `audio/`: the sounds and music, made by `tools/sounds.py` from plain waves.

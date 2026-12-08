@@ -15206,7 +15206,7 @@
    "name": "Page Dot 1",
    "transform_3d": {
     "position": [
-     -0.1,
+     -0.125,
      -0.47,
      0
     ],
@@ -15242,7 +15242,7 @@
    "name": "Page Dot 1 On",
    "transform_3d": {
     "position": [
-     -0.1,
+     -0.125,
      -0.47,
      0
     ],
@@ -21721,7 +21721,7 @@
    "name": "Page Dot 2",
    "transform_3d": {
     "position": [
-     -0.05,
+     -0.075,
      -0.47,
      0
     ],
@@ -21757,7 +21757,7 @@
    "name": "Page Dot 2 On",
    "transform_3d": {
     "position": [
-     -0.05,
+     -0.075,
      -0.47,
      0
     ],
@@ -21815,7 +21815,7 @@
      "script": "MapPage",
      "properties": {
       "first": 25.0,
-      "last": 32.0
+      "last": 31.0
      }
     }
    }
@@ -26168,43 +26168,6 @@
    "parent": "page-3"
   },
   {
-   "id": "page-3-path-6",
-   "name": "Page 3 Path 6",
-   "transform_3d": {
-    "position": [
-     0.095,
-     0.14,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.19,
-     0.02,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.shape": {
-     "kind": "rect",
-     "fill": [
-      0.2633,
-      0.214,
-      0.6921,
-      0.6
-     ],
-     "layer": 104,
-     "corner_radius": 0.0,
-     "anchor": "center"
-    }
-   },
-   "parent": "page-3"
-  },
-  {
    "id": "level-25-here",
    "name": "Level 25 Here",
    "transform_3d": {
@@ -27822,242 +27785,11 @@
    "parent": "page-3"
   },
   {
-   "id": "level-32-here",
-   "name": "Level 32 Here",
-   "transform_3d": {
-    "position": [
-     0.0,
-     0.14,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.15,
-     0.15,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.shape": {
-     "kind": "rect",
-     "fill": [
-      1.0,
-      0.7106,
-      0.0732,
-      0.95
-     ],
-     "layer": 106,
-     "corner_radius": 0.5,
-     "anchor": "center"
-    }
-   },
-   "parent": "page-3"
-  },
-  {
-   "id": "level-32",
-   "name": "Level 32",
-   "transform_3d": {
-    "position": [
-     0.0,
-     0.14,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.125,
-     0.125,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.shape": {
-     "kind": "rect",
-     "fill": [
-      0.0196,
-      0.0593,
-      0.0732,
-      1.0
-     ],
-     "layer": 108,
-     "corner_radius": 0.5,
-     "anchor": "center"
-    },
-    "sindri.ui.button": {
-     "label": ""
-    }
-   },
-   "parent": "page-3"
-  },
-  {
-   "id": "level-32-number",
-   "name": "Level 32 Number",
-   "transform_3d": {
-    "position": [
-     0.0,
-     0.153,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "8",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.048,
-     "line_height": 0.0576,
-     "anchor": "center",
-     "color": [
-      0.214,
-      0.7874,
-      1.0,
-      1.0
-     ],
-     "layer": 121
-    }
-   },
-   "parent": "page-3"
-  },
-  {
-   "id": "level-32-stars",
-   "name": "Level 32 Stars",
-   "transform_3d": {
-    "position": [
-     0.0,
-     0.107,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.022,
-     "line_height": 0.0264,
-     "anchor": "center",
-     "color": [
-      1.0,
-      0.7106,
-      0.0732,
-      1.0
-     ],
-     "layer": 121
-    }
-   },
-   "parent": "page-3"
-  },
-  {
-   "id": "level-32-lock",
-   "name": "Level 32 Lock",
-   "transform_3d": {
-    "position": [
-     0.0,
-     0.14,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.125,
-     0.125,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.shape": {
-     "kind": "rect",
-     "fill": [
-      0.0031,
-      0.0023,
-      0.01,
-      0.72
-     ],
-     "layer": 122,
-     "corner_radius": 0.5,
-     "anchor": "center"
-    }
-   },
-   "parent": "page-3"
-  },
-  {
-   "id": "level-32-info",
-   "name": "Level 32 Info",
-   "transform_3d": {
-    "position": [
-     0,
-     -0.33,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "3-8  Minefield",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.045,
-     "line_height": 0.054,
-     "anchor": "center",
-     "color": [
-      0.214,
-      0.7874,
-      1.0,
-      1.0
-     ],
-     "layer": 121
-    }
-   },
-   "parent": "page-3"
-  },
-  {
    "id": "page-dot-3",
    "name": "Page Dot 3",
    "transform_3d": {
     "position": [
-     0.0,
+     -0.025,
      -0.47,
      0
     ],
@@ -28093,7 +27825,7 @@
    "name": "Page Dot 3 On",
    "transform_3d": {
     "position": [
-     0.0,
+     -0.025,
      -0.47,
      0
     ],
@@ -28150,8 +27882,8 @@
      "source": "scripts/hud.decay",
      "script": "MapPage",
      "properties": {
-      "first": 33.0,
-      "last": 38.0
+      "first": 32.0,
+      "last": 37.0
      }
     }
    }
@@ -32612,11 +32344,242 @@
    "parent": "page-4"
   },
   {
+   "id": "level-32-here",
+   "name": "Level 32 Here",
+   "transform_3d": {
+    "position": [
+     -0.38,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.15,
+     0.15,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.7106,
+      0.0732,
+      0.95
+     ],
+     "layer": 106,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-4"
+  },
+  {
+   "id": "level-32",
+   "name": "Level 32",
+   "transform_3d": {
+    "position": [
+     -0.38,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.047,
+      0.0272,
+      0.0732,
+      1.0
+     ],
+     "layer": 108,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    }
+   },
+   "parent": "page-4"
+  },
+  {
+   "id": "level-32-number",
+   "name": "Level 32 Number",
+   "transform_3d": {
+    "position": [
+     -0.38,
+     0.323,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "1",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.048,
+     "line_height": 0.0576,
+     "anchor": "center",
+     "color": [
+      0.6038,
+      0.3185,
+      1.0,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-4"
+  },
+  {
+   "id": "level-32-stars",
+   "name": "Level 32 Stars",
+   "transform_3d": {
+    "position": [
+     -0.38,
+     0.277,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.022,
+     "line_height": 0.0264,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-4"
+  },
+  {
+   "id": "level-32-lock",
+   "name": "Level 32 Lock",
+   "transform_3d": {
+    "position": [
+     -0.38,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0031,
+      0.0023,
+      0.01,
+      0.72
+     ],
+     "layer": 122,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-4"
+  },
+  {
+   "id": "level-32-info",
+   "name": "Level 32 Info",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.33,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "4-1  Spare Part",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.045,
+     "line_height": 0.054,
+     "anchor": "center",
+     "color": [
+      0.6038,
+      0.3185,
+      1.0,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-4"
+  },
+  {
    "id": "level-33-here",
    "name": "Level 33 Here",
    "transform_3d": {
     "position": [
-     -0.38,
+     -0.19,
      0.31,
      0
     ],
@@ -32653,7 +32616,7 @@
    "name": "Level 33",
    "transform_3d": {
     "position": [
-     -0.38,
+     -0.19,
      0.31,
      0
     ],
@@ -32693,7 +32656,7 @@
    "name": "Level 33 Number",
    "transform_3d": {
     "position": [
-     -0.38,
+     -0.19,
      0.323,
      0
     ],
@@ -32711,7 +32674,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "1",
+     "text": "2",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.048,
      "line_height": 0.0576,
@@ -32732,7 +32695,7 @@
    "name": "Level 33 Stars",
    "transform_3d": {
     "position": [
-     -0.38,
+     -0.19,
      0.277,
      0
     ],
@@ -32771,7 +32734,7 @@
    "name": "Level 33 Lock",
    "transform_3d": {
     "position": [
-     -0.38,
+     -0.19,
      0.31,
      0
     ],
@@ -32826,7 +32789,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "4-1  Spare Part",
+     "text": "4-2  Bring a Spare",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.045,
      "line_height": 0.054,
@@ -32847,7 +32810,7 @@
    "name": "Level 34 Here",
    "transform_3d": {
     "position": [
-     -0.19,
+     0.0,
      0.31,
      0
     ],
@@ -32884,7 +32847,7 @@
    "name": "Level 34",
    "transform_3d": {
     "position": [
-     -0.19,
+     0.0,
      0.31,
      0
     ],
@@ -32924,7 +32887,7 @@
    "name": "Level 34 Number",
    "transform_3d": {
     "position": [
-     -0.19,
+     0.0,
      0.323,
      0
     ],
@@ -32942,7 +32905,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "2",
+     "text": "3",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.048,
      "line_height": 0.0576,
@@ -32963,7 +32926,7 @@
    "name": "Level 34 Stars",
    "transform_3d": {
     "position": [
-     -0.19,
+     0.0,
      0.277,
      0
     ],
@@ -33002,7 +32965,7 @@
    "name": "Level 34 Lock",
    "transform_3d": {
     "position": [
-     -0.19,
+     0.0,
      0.31,
      0
     ],
@@ -33057,7 +33020,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "4-2  Bring a Spare",
+     "text": "4-3  Stranded",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.045,
      "line_height": 0.054,
@@ -33078,7 +33041,7 @@
    "name": "Level 35 Here",
    "transform_3d": {
     "position": [
-     0.0,
+     0.19,
      0.31,
      0
     ],
@@ -33115,7 +33078,7 @@
    "name": "Level 35",
    "transform_3d": {
     "position": [
-     0.0,
+     0.19,
      0.31,
      0
     ],
@@ -33155,7 +33118,7 @@
    "name": "Level 35 Number",
    "transform_3d": {
     "position": [
-     0.0,
+     0.19,
      0.323,
      0
     ],
@@ -33173,7 +33136,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "3",
+     "text": "4",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.048,
      "line_height": 0.0576,
@@ -33194,7 +33157,7 @@
    "name": "Level 35 Stars",
    "transform_3d": {
     "position": [
-     0.0,
+     0.19,
      0.277,
      0
     ],
@@ -33233,7 +33196,7 @@
    "name": "Level 35 Lock",
    "transform_3d": {
     "position": [
-     0.0,
+     0.19,
      0.31,
      0
     ],
@@ -33288,7 +33251,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "4-3  Stranded",
+     "text": "4-4  Detour",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.045,
      "line_height": 0.054,
@@ -33309,7 +33272,7 @@
    "name": "Level 36 Here",
    "transform_3d": {
     "position": [
-     0.19,
+     0.38,
      0.31,
      0
     ],
@@ -33346,7 +33309,7 @@
    "name": "Level 36",
    "transform_3d": {
     "position": [
-     0.19,
+     0.38,
      0.31,
      0
     ],
@@ -33386,7 +33349,7 @@
    "name": "Level 36 Number",
    "transform_3d": {
     "position": [
-     0.19,
+     0.38,
      0.323,
      0
     ],
@@ -33404,7 +33367,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "4",
+     "text": "5",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.048,
      "line_height": 0.0576,
@@ -33425,7 +33388,7 @@
    "name": "Level 36 Stars",
    "transform_3d": {
     "position": [
-     0.19,
+     0.38,
      0.277,
      0
     ],
@@ -33464,7 +33427,7 @@
    "name": "Level 36 Lock",
    "transform_3d": {
     "position": [
-     0.19,
+     0.38,
      0.31,
      0
     ],
@@ -33519,7 +33482,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "4-4  Detour",
+     "text": "4-5  Stuck Together",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.045,
      "line_height": 0.054,
@@ -33541,7 +33504,7 @@
    "transform_3d": {
     "position": [
      0.38,
-     0.31,
+     0.14,
      0
     ],
     "rotation": [
@@ -33578,7 +33541,7 @@
    "transform_3d": {
     "position": [
      0.38,
-     0.31,
+     0.14,
      0
     ],
     "rotation": [
@@ -33618,7 +33581,7 @@
    "transform_3d": {
     "position": [
      0.38,
-     0.323,
+     0.153,
      0
     ],
     "rotation": [
@@ -33635,7 +33598,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "5",
+     "text": "6",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.048,
      "line_height": 0.0576,
@@ -33657,7 +33620,7 @@
    "transform_3d": {
     "position": [
      0.38,
-     0.277,
+     0.107,
      0
     ],
     "rotation": [
@@ -33696,7 +33659,7 @@
    "transform_3d": {
     "position": [
      0.38,
-     0.31,
+     0.14,
      0
     ],
     "rotation": [
@@ -33750,237 +33713,6 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "4-5  Stuck Together",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.045,
-     "line_height": 0.054,
-     "anchor": "center",
-     "color": [
-      0.6038,
-      0.3185,
-      1.0,
-      1.0
-     ],
-     "layer": 121
-    }
-   },
-   "parent": "page-4"
-  },
-  {
-   "id": "level-38-here",
-   "name": "Level 38 Here",
-   "transform_3d": {
-    "position": [
-     0.38,
-     0.14,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.15,
-     0.15,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.shape": {
-     "kind": "rect",
-     "fill": [
-      1.0,
-      0.7106,
-      0.0732,
-      0.95
-     ],
-     "layer": 106,
-     "corner_radius": 0.5,
-     "anchor": "center"
-    }
-   },
-   "parent": "page-4"
-  },
-  {
-   "id": "level-38",
-   "name": "Level 38",
-   "transform_3d": {
-    "position": [
-     0.38,
-     0.14,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.125,
-     0.125,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.shape": {
-     "kind": "rect",
-     "fill": [
-      0.047,
-      0.0272,
-      0.0732,
-      1.0
-     ],
-     "layer": 108,
-     "corner_radius": 0.5,
-     "anchor": "center"
-    },
-    "sindri.ui.button": {
-     "label": ""
-    }
-   },
-   "parent": "page-4"
-  },
-  {
-   "id": "level-38-number",
-   "name": "Level 38 Number",
-   "transform_3d": {
-    "position": [
-     0.38,
-     0.153,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "6",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.048,
-     "line_height": 0.0576,
-     "anchor": "center",
-     "color": [
-      0.6038,
-      0.3185,
-      1.0,
-      1.0
-     ],
-     "layer": 121
-    }
-   },
-   "parent": "page-4"
-  },
-  {
-   "id": "level-38-stars",
-   "name": "Level 38 Stars",
-   "transform_3d": {
-    "position": [
-     0.38,
-     0.107,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.022,
-     "line_height": 0.0264,
-     "anchor": "center",
-     "color": [
-      1.0,
-      0.7106,
-      0.0732,
-      1.0
-     ],
-     "layer": 121
-    }
-   },
-   "parent": "page-4"
-  },
-  {
-   "id": "level-38-lock",
-   "name": "Level 38 Lock",
-   "transform_3d": {
-    "position": [
-     0.38,
-     0.14,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.125,
-     0.125,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.shape": {
-     "kind": "rect",
-     "fill": [
-      0.0031,
-      0.0023,
-      0.01,
-      0.72
-     ],
-     "layer": 122,
-     "corner_radius": 0.5,
-     "anchor": "center"
-    }
-   },
-   "parent": "page-4"
-  },
-  {
-   "id": "level-38-info",
-   "name": "Level 38 Info",
-   "transform_3d": {
-    "position": [
-     0,
-     -0.33,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
      "text": "4-6  Round Trip",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.045,
@@ -34002,7 +33734,7 @@
    "name": "Page Dot 4",
    "transform_3d": {
     "position": [
-     0.05,
+     0.025,
      -0.47,
      0
     ],
@@ -34038,7 +33770,7 @@
    "name": "Page Dot 4 On",
    "transform_3d": {
     "position": [
-     0.05,
+     0.025,
      -0.47,
      0
     ],
@@ -34095,8 +33827,8 @@
      "source": "scripts/hud.decay",
      "script": "MapPage",
      "properties": {
-      "first": 39.0,
-      "last": 42.0
+      "first": 38.0,
+      "last": 41.0
      }
     }
    }
@@ -38611,11 +38343,242 @@
    "parent": "page-5"
   },
   {
+   "id": "level-38-here",
+   "name": "Level 38 Here",
+   "transform_3d": {
+    "position": [
+     -0.38,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.15,
+     0.15,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.7106,
+      0.0732,
+      0.95
+     ],
+     "layer": 106,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-5"
+  },
+  {
+   "id": "level-38",
+   "name": "Level 38",
+   "transform_3d": {
+    "position": [
+     -0.38,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0134,
+      0.066,
+      0.0414,
+      1.0
+     ],
+     "layer": 108,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    }
+   },
+   "parent": "page-5"
+  },
+  {
+   "id": "level-38-number",
+   "name": "Level 38 Number",
+   "transform_3d": {
+    "position": [
+     -0.38,
+     0.323,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "1",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.048,
+     "line_height": 0.0576,
+     "anchor": "center",
+     "color": [
+      0.1329,
+      0.89,
+      0.5225,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-5"
+  },
+  {
+   "id": "level-38-stars",
+   "name": "Level 38 Stars",
+   "transform_3d": {
+    "position": [
+     -0.38,
+     0.277,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.022,
+     "line_height": 0.0264,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-5"
+  },
+  {
+   "id": "level-38-lock",
+   "name": "Level 38 Lock",
+   "transform_3d": {
+    "position": [
+     -0.38,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0031,
+      0.0023,
+      0.01,
+      0.72
+     ],
+     "layer": 122,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-5"
+  },
+  {
+   "id": "level-38-info",
+   "name": "Level 38 Info",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.33,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "5-1  Ship in a Bottle",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.045,
+     "line_height": 0.054,
+     "anchor": "center",
+     "color": [
+      0.1329,
+      0.89,
+      0.5225,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-5"
+  },
+  {
    "id": "level-39-here",
    "name": "Level 39 Here",
    "transform_3d": {
     "position": [
-     -0.38,
+     -0.19,
      0.31,
      0
     ],
@@ -38652,7 +38615,7 @@
    "name": "Level 39",
    "transform_3d": {
     "position": [
-     -0.38,
+     -0.19,
      0.31,
      0
     ],
@@ -38692,7 +38655,7 @@
    "name": "Level 39 Number",
    "transform_3d": {
     "position": [
-     -0.38,
+     -0.19,
      0.323,
      0
     ],
@@ -38710,7 +38673,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "1",
+     "text": "2",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.048,
      "line_height": 0.0576,
@@ -38731,7 +38694,7 @@
    "name": "Level 39 Stars",
    "transform_3d": {
     "position": [
-     -0.38,
+     -0.19,
      0.277,
      0
     ],
@@ -38770,7 +38733,7 @@
    "name": "Level 39 Lock",
    "transform_3d": {
     "position": [
-     -0.38,
+     -0.19,
      0.31,
      0
     ],
@@ -38825,7 +38788,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "5-1  Ship in a Bottle",
+     "text": "5-2  Mail Slot",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.045,
      "line_height": 0.054,
@@ -38846,7 +38809,7 @@
    "name": "Level 40 Here",
    "transform_3d": {
     "position": [
-     -0.19,
+     0.0,
      0.31,
      0
     ],
@@ -38883,7 +38846,7 @@
    "name": "Level 40",
    "transform_3d": {
     "position": [
-     -0.19,
+     0.0,
      0.31,
      0
     ],
@@ -38923,7 +38886,7 @@
    "name": "Level 40 Number",
    "transform_3d": {
     "position": [
-     -0.19,
+     0.0,
      0.323,
      0
     ],
@@ -38941,7 +38904,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "2",
+     "text": "3",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.048,
      "line_height": 0.0576,
@@ -38962,7 +38925,7 @@
    "name": "Level 40 Stars",
    "transform_3d": {
     "position": [
-     -0.19,
+     0.0,
      0.277,
      0
     ],
@@ -39001,7 +38964,7 @@
    "name": "Level 40 Lock",
    "transform_3d": {
     "position": [
-     -0.19,
+     0.0,
      0.31,
      0
     ],
@@ -39056,7 +39019,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "5-2  Mail Slot",
+     "text": "5-3  Nesting Dolls",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.045,
      "line_height": 0.054,
@@ -39077,7 +39040,7 @@
    "name": "Level 41 Here",
    "transform_3d": {
     "position": [
-     0.0,
+     0.19,
      0.31,
      0
     ],
@@ -39114,7 +39077,7 @@
    "name": "Level 41",
    "transform_3d": {
     "position": [
-     0.0,
+     0.19,
      0.31,
      0
     ],
@@ -39154,7 +39117,7 @@
    "name": "Level 41 Number",
    "transform_3d": {
     "position": [
-     0.0,
+     0.19,
      0.323,
      0
     ],
@@ -39172,7 +39135,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "3",
+     "text": "4",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.048,
      "line_height": 0.0576,
@@ -39193,7 +39156,7 @@
    "name": "Level 41 Stars",
    "transform_3d": {
     "position": [
-     0.0,
+     0.19,
      0.277,
      0
     ],
@@ -39232,7 +39195,7 @@
    "name": "Level 41 Lock",
    "transform_3d": {
     "position": [
-     0.0,
+     0.19,
      0.31,
      0
     ],
@@ -39287,237 +39250,6 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "5-3  Nesting Dolls",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.045,
-     "line_height": 0.054,
-     "anchor": "center",
-     "color": [
-      0.1329,
-      0.89,
-      0.5225,
-      1.0
-     ],
-     "layer": 121
-    }
-   },
-   "parent": "page-5"
-  },
-  {
-   "id": "level-42-here",
-   "name": "Level 42 Here",
-   "transform_3d": {
-    "position": [
-     0.19,
-     0.31,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.15,
-     0.15,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.shape": {
-     "kind": "rect",
-     "fill": [
-      1.0,
-      0.7106,
-      0.0732,
-      0.95
-     ],
-     "layer": 106,
-     "corner_radius": 0.5,
-     "anchor": "center"
-    }
-   },
-   "parent": "page-5"
-  },
-  {
-   "id": "level-42",
-   "name": "Level 42",
-   "transform_3d": {
-    "position": [
-     0.19,
-     0.31,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.125,
-     0.125,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.shape": {
-     "kind": "rect",
-     "fill": [
-      0.0134,
-      0.066,
-      0.0414,
-      1.0
-     ],
-     "layer": 108,
-     "corner_radius": 0.5,
-     "anchor": "center"
-    },
-    "sindri.ui.button": {
-     "label": ""
-    }
-   },
-   "parent": "page-5"
-  },
-  {
-   "id": "level-42-number",
-   "name": "Level 42 Number",
-   "transform_3d": {
-    "position": [
-     0.19,
-     0.323,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "4",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.048,
-     "line_height": 0.0576,
-     "anchor": "center",
-     "color": [
-      0.1329,
-      0.89,
-      0.5225,
-      1.0
-     ],
-     "layer": 121
-    }
-   },
-   "parent": "page-5"
-  },
-  {
-   "id": "level-42-stars",
-   "name": "Level 42 Stars",
-   "transform_3d": {
-    "position": [
-     0.19,
-     0.277,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.022,
-     "line_height": 0.0264,
-     "anchor": "center",
-     "color": [
-      1.0,
-      0.7106,
-      0.0732,
-      1.0
-     ],
-     "layer": 121
-    }
-   },
-   "parent": "page-5"
-  },
-  {
-   "id": "level-42-lock",
-   "name": "Level 42 Lock",
-   "transform_3d": {
-    "position": [
-     0.19,
-     0.31,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.125,
-     0.125,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.shape": {
-     "kind": "rect",
-     "fill": [
-      0.0031,
-      0.0023,
-      0.01,
-      0.72
-     ],
-     "layer": 122,
-     "corner_radius": 0.5,
-     "anchor": "center"
-    }
-   },
-   "parent": "page-5"
-  },
-  {
-   "id": "level-42-info",
-   "name": "Level 42 Info",
-   "transform_3d": {
-    "position": [
-     0,
-     -0.33,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
      "text": "5-4  Inside Job",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.045,
@@ -39539,7 +39271,7 @@
    "name": "Page Dot 5",
    "transform_3d": {
     "position": [
-     0.1,
+     0.075,
      -0.47,
      0
     ],
@@ -39575,7 +39307,7 @@
    "name": "Page Dot 5 On",
    "transform_3d": {
     "position": [
-     0.1,
+     0.075,
      -0.47,
      0
     ],
@@ -39598,6 +39330,3793 @@
       0.1329,
       0.89,
       0.5225,
+      1.0
+     ],
+     "layer": 111,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   }
+  },
+  {
+   "id": "page-6",
+   "name": "Page 6",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/hud.decay",
+     "script": "MapPage",
+     "properties": {
+      "first": 42.0,
+      "last": 44.0
+     }
+    }
+   }
+  },
+  {
+   "id": "page-6-space",
+   "name": "Page 6 Space",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     -2.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     60,
+     60,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0072,
+      0.0039,
+      0.0031,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": -1
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "page-6-world-0",
+   "name": "Page 6 World 0",
+   "transform_3d": {
+    "position": [
+     0,
+     -11.5,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     13.0,
+     13.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.3424,
+      0.3424,
+      0.448,
+      1.0
+     ],
+     "stroke": [
+      0.0835,
+      0.0835,
+      0.1329,
+      1.0
+     ],
+     "stroke_width": 0.05,
+     "layer": 2
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "page-6-world-0-crater-1",
+   "name": "Page 6 World 0 Crater",
+   "transform_3d": {
+    "position": [
+     0.0199,
+     -0.0626,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1689,
+     0.1689,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-0"
+  },
+  {
+   "id": "page-6-world-0-crater-2",
+   "name": "Page 6 World 0 Crater",
+   "transform_3d": {
+    "position": [
+     -0.1195,
+     0.0682,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1257,
+     0.1257,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-0"
+  },
+  {
+   "id": "page-6-world-0-crater-3",
+   "name": "Page 6 World 0 Crater",
+   "transform_3d": {
+    "position": [
+     -0.0762,
+     -0.2745,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1329,
+     0.1329,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-0"
+  },
+  {
+   "id": "page-6-world-0-crater-4",
+   "name": "Page 6 World 0 Crater",
+   "transform_3d": {
+    "position": [
+     -0.1441,
+     -0.0236,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1603,
+     0.1603,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-0"
+  },
+  {
+   "id": "page-6-world-0-crater-5",
+   "name": "Page 6 World 0 Crater",
+   "transform_3d": {
+    "position": [
+     0.028,
+     0.2591,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1674,
+     0.1674,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-0"
+  },
+  {
+   "id": "page-6-world-0-crater-6",
+   "name": "Page 6 World 0 Crater",
+   "transform_3d": {
+    "position": [
+     -0.2886,
+     -0.0113,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1158,
+     0.1158,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-0"
+  },
+  {
+   "id": "page-6-world-0-light-7",
+   "name": "Page 6 World 0 Light",
+   "transform_3d": {
+    "position": [
+     -0.1,
+     0.12,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.62,
+     0.62,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.12
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-0"
+  },
+  {
+   "id": "page-6-world-1",
+   "name": "Page 6 World 1",
+   "transform_3d": {
+    "position": [
+     -7.6,
+     4.4,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     2.0,
+     2.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.9551,
+      0.2957,
+      0.055,
+      1.0
+     ],
+     "stroke": [
+      0.2957,
+      0.055,
+      0.01,
+      1.0
+     ],
+     "stroke_width": 0.05,
+     "layer": 2
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "page-6-world-1-air-1",
+   "name": "Page 6 World 1 Air",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.8,
+     1.8,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.9551,
+      0.2957,
+      0.055,
+      0.08
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1
+    }
+   },
+   "parent": "page-6-world-1"
+  },
+  {
+   "id": "page-6-world-1-dune-2",
+   "name": "Page 6 World 1 Dune",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.25,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.7967,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      0.3647,
+      0.0665,
+      0.5
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-1"
+  },
+  {
+   "id": "page-6-world-1-dune-3",
+   "name": "Page 6 World 1 Dune",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.03,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.9183,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      0.3647,
+      0.0665,
+      0.5
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-1"
+  },
+  {
+   "id": "page-6-world-1-dune-4",
+   "name": "Page 6 World 1 Dune",
+   "transform_3d": {
+    "position": [
+     0,
+     0.19,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.851,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      0.3647,
+      0.0665,
+      0.5
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-1"
+  },
+  {
+   "id": "page-6-world-1-crater-5",
+   "name": "Page 6 World 1 Crater",
+   "transform_3d": {
+    "position": [
+     0.0354,
+     -0.1768,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1165,
+     0.1165,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.4995,
+      0.1587,
+      0.0316,
+      1.0
+     ],
+     "stroke": [
+      1.0,
+      0.5288,
+      0.0935,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-1"
+  },
+  {
+   "id": "page-6-world-1-crater-6",
+   "name": "Page 6 World 1 Crater",
+   "transform_3d": {
+    "position": [
+     0.2109,
+     -0.104,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1084,
+     0.1084,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.4995,
+      0.1587,
+      0.0316,
+      1.0
+     ],
+     "stroke": [
+      1.0,
+      0.5288,
+      0.0935,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-1"
+  },
+  {
+   "id": "page-6-world-1-crater-7",
+   "name": "Page 6 World 1 Crater",
+   "transform_3d": {
+    "position": [
+     0.2135,
+     -0.1077,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.0811,
+     0.0811,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.4995,
+      0.1587,
+      0.0316,
+      1.0
+     ],
+     "stroke": [
+      1.0,
+      0.5288,
+      0.0935,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-1"
+  },
+  {
+   "id": "page-6-world-1-crater-8",
+   "name": "Page 6 World 1 Crater",
+   "transform_3d": {
+    "position": [
+     -0.1213,
+     0.0086,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1519,
+     0.1519,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.4995,
+      0.1587,
+      0.0316,
+      1.0
+     ],
+     "stroke": [
+      1.0,
+      0.5288,
+      0.0935,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-1"
+  },
+  {
+   "id": "page-6-world-1-light-9",
+   "name": "Page 6 World 1 Light",
+   "transform_3d": {
+    "position": [
+     -0.1,
+     0.12,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.62,
+     0.62,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.12
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-1"
+  },
+  {
+   "id": "page-6-world-1-boulder-10",
+   "name": "Page 6 World 1 Boulder",
+   "transform_3d": {
+    "position": [
+     0.5937,
+     -0.0658,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.745053,
+     0.667005
+    ],
+    "scale": [
+     0.318,
+     0.2446,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.4401,
+       0.0
+      ],
+      [
+       0.3046,
+       0.382
+      ],
+      [
+       -0.0998,
+       0.4374
+      ],
+      [
+       -0.4515,
+       0.2175
+      ],
+      [
+       -0.4189,
+       -0.2017
+      ],
+      [
+       -0.131,
+       -0.5741
+      ],
+      [
+       0.2586,
+       -0.3242
+      ]
+     ]
+    }
+   },
+   "parent": "page-6-world-1"
+  },
+  {
+   "id": "page-6-world-1-boulder-11",
+   "name": "Page 6 World 1 Boulder",
+   "transform_3d": {
+    "position": [
+     0.2145,
+     0.5386,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.188337,
+     0.982104
+    ],
+    "scale": [
+     0.2723,
+     0.2094,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.4375,
+       0.0
+      ],
+      [
+       0.3271,
+       0.4102
+      ],
+      [
+       -0.1315,
+       0.5763
+      ],
+      [
+       -0.4651,
+       0.224
+      ],
+      [
+       -0.471,
+       -0.2268
+      ],
+      [
+       -0.1052,
+       -0.4608
+      ],
+      [
+       0.3102,
+       -0.3889
+      ]
+     ]
+    }
+   },
+   "parent": "page-6-world-1"
+  },
+  {
+   "id": "page-6-world-1-boulder-12",
+   "name": "Page 6 World 1 Boulder",
+   "transform_3d": {
+    "position": [
+     -0.513,
+     0.3043,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.494903,
+     0.868948
+    ],
+    "scale": [
+     0.3159,
+     0.243,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.5318,
+       0.0
+      ],
+      [
+       0.3215,
+       0.4031
+      ],
+      [
+       -0.1166,
+       0.5108
+      ],
+      [
+       -0.5128,
+       0.247
+      ],
+      [
+       -0.5095,
+       -0.2453
+      ],
+      [
+       -0.1149,
+       -0.5035
+      ],
+      [
+       0.2917,
+       -0.3657
+      ]
+     ]
+    }
+   },
+   "parent": "page-6-world-1"
+  },
+  {
+   "id": "page-6-world-1-boulder-13",
+   "name": "Page 6 World 1 Boulder",
+   "transform_3d": {
+    "position": [
+     -0.4691,
+     -0.345,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.892327,
+     0.45139
+    ],
+    "scale": [
+     0.2791,
+     0.2147,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.4391,
+       0.0
+      ],
+      [
+       0.3135,
+       0.3931
+      ],
+      [
+       -0.111,
+       0.4864
+      ],
+      [
+       -0.5121,
+       0.2466
+      ],
+      [
+       -0.4699,
+       -0.2263
+      ],
+      [
+       -0.1184,
+       -0.5187
+      ],
+      [
+       0.3666,
+       -0.4597
+      ]
+     ]
+    }
+   },
+   "parent": "page-6-world-1"
+  },
+  {
+   "id": "page-6-world-1-boulder-14",
+   "name": "Page 6 World 1 Boulder",
+   "transform_3d": {
+    "position": [
+     0.1385,
+     -0.5764,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.99306,
+     -0.117605
+    ],
+    "scale": [
+     0.3062,
+     0.2355,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.52,
+       0.0
+      ],
+      [
+       0.3415,
+       0.4282
+      ],
+      [
+       -0.1293,
+       0.5665
+      ],
+      [
+       -0.4988,
+       0.2402
+      ],
+      [
+       -0.4692,
+       -0.2259
+      ],
+      [
+       -0.0964,
+       -0.4222
+      ],
+      [
+       0.2828,
+       -0.3547
+      ]
+     ]
+    }
+   },
+   "parent": "page-6-world-1"
+  },
+  {
+   "id": "page-6-world-2",
+   "name": "Page 6 World 2",
+   "transform_3d": {
+    "position": [
+     7.8,
+     4.6,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.2,
+     1.2,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.3424,
+      0.3424,
+      0.448,
+      1.0
+     ],
+     "stroke": [
+      0.0835,
+      0.0835,
+      0.1329,
+      1.0
+     ],
+     "stroke_width": 0.05,
+     "layer": 2
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "page-6-world-2-crater-1",
+   "name": "Page 6 World 2 Crater",
+   "transform_3d": {
+    "position": [
+     0.0789,
+     -0.1692,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1465,
+     0.1465,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-2"
+  },
+  {
+   "id": "page-6-world-2-crater-2",
+   "name": "Page 6 World 2 Crater",
+   "transform_3d": {
+    "position": [
+     -0.1987,
+     0.1513,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.0955,
+     0.0955,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-2"
+  },
+  {
+   "id": "page-6-world-2-crater-3",
+   "name": "Page 6 World 2 Crater",
+   "transform_3d": {
+    "position": [
+     0.2946,
+     0.0272,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1482,
+     0.1482,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-2"
+  },
+  {
+   "id": "page-6-world-2-crater-4",
+   "name": "Page 6 World 2 Crater",
+   "transform_3d": {
+    "position": [
+     -0.1956,
+     0.0534,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1208,
+     0.1208,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-2"
+  },
+  {
+   "id": "page-6-world-2-crater-5",
+   "name": "Page 6 World 2 Crater",
+   "transform_3d": {
+    "position": [
+     0.0596,
+     0.2269,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1036,
+     0.1036,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-2"
+  },
+  {
+   "id": "page-6-world-2-crater-6",
+   "name": "Page 6 World 2 Crater",
+   "transform_3d": {
+    "position": [
+     0.1291,
+     -0.0093,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1562,
+     0.1562,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-2"
+  },
+  {
+   "id": "page-6-world-2-light-7",
+   "name": "Page 6 World 2 Light",
+   "transform_3d": {
+    "position": [
+     -0.1,
+     0.12,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.62,
+     0.62,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.12
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-2"
+  },
+  {
+   "id": "page-6-world-3",
+   "name": "Page 6 World 3",
+   "transform_3d": {
+    "position": [
+     6.4,
+     3.0,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.7,
+     0.7,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.3424,
+      0.3424,
+      0.448,
+      1.0
+     ],
+     "stroke": [
+      0.0835,
+      0.0835,
+      0.1329,
+      1.0
+     ],
+     "stroke_width": 0.05,
+     "layer": 2
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "page-6-world-3-crater-1",
+   "name": "Page 6 World 3 Crater",
+   "transform_3d": {
+    "position": [
+     0.1069,
+     0.0379,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1572,
+     0.1572,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-3"
+  },
+  {
+   "id": "page-6-world-3-crater-2",
+   "name": "Page 6 World 3 Crater",
+   "transform_3d": {
+    "position": [
+     0.1483,
+     -0.0871,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1241,
+     0.1241,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-3"
+  },
+  {
+   "id": "page-6-world-3-crater-3",
+   "name": "Page 6 World 3 Crater",
+   "transform_3d": {
+    "position": [
+     0.1973,
+     0.0697,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1024,
+     0.1024,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-3"
+  },
+  {
+   "id": "page-6-world-3-crater-4",
+   "name": "Page 6 World 3 Crater",
+   "transform_3d": {
+    "position": [
+     -0.1151,
+     0.2971,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1524,
+     0.1524,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-3"
+  },
+  {
+   "id": "page-6-world-3-crater-5",
+   "name": "Page 6 World 3 Crater",
+   "transform_3d": {
+    "position": [
+     0.2739,
+     0.0885,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1029,
+     0.1029,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-3"
+  },
+  {
+   "id": "page-6-world-3-crater-6",
+   "name": "Page 6 World 3 Crater",
+   "transform_3d": {
+    "position": [
+     -0.1459,
+     -0.2713,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.0766,
+     0.0766,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-3"
+  },
+  {
+   "id": "page-6-world-3-light-7",
+   "name": "Page 6 World 3 Light",
+   "transform_3d": {
+    "position": [
+     -0.1,
+     0.12,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.62,
+     0.62,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.12
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-3"
+  },
+  {
+   "id": "page-6-world-4",
+   "name": "Page 6 World 4",
+   "transform_3d": {
+    "position": [
+     9.0,
+     3.2,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.6,
+     0.6,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.3424,
+      0.3424,
+      0.448,
+      1.0
+     ],
+     "stroke": [
+      0.0835,
+      0.0835,
+      0.1329,
+      1.0
+     ],
+     "stroke_width": 0.05,
+     "layer": 2
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "page-6-world-4-crater-1",
+   "name": "Page 6 World 4 Crater",
+   "transform_3d": {
+    "position": [
+     0.0358,
+     -0.1809,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.111,
+     0.111,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-4"
+  },
+  {
+   "id": "page-6-world-4-crater-2",
+   "name": "Page 6 World 4 Crater",
+   "transform_3d": {
+    "position": [
+     -0.0303,
+     0.0472,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1344,
+     0.1344,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-4"
+  },
+  {
+   "id": "page-6-world-4-crater-3",
+   "name": "Page 6 World 4 Crater",
+   "transform_3d": {
+    "position": [
+     -0.1094,
+     -0.2745,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1457,
+     0.1457,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-4"
+  },
+  {
+   "id": "page-6-world-4-crater-4",
+   "name": "Page 6 World 4 Crater",
+   "transform_3d": {
+    "position": [
+     -0.0003,
+     -0.2722,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1003,
+     0.1003,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-4"
+  },
+  {
+   "id": "page-6-world-4-crater-5",
+   "name": "Page 6 World 4 Crater",
+   "transform_3d": {
+    "position": [
+     -0.2358,
+     0.2271,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1673,
+     0.1673,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-4"
+  },
+  {
+   "id": "page-6-world-4-crater-6",
+   "name": "Page 6 World 4 Crater",
+   "transform_3d": {
+    "position": [
+     0.1172,
+     -0.2923,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.164,
+     0.164,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-4"
+  },
+  {
+   "id": "page-6-world-4-light-7",
+   "name": "Page 6 World 4 Light",
+   "transform_3d": {
+    "position": [
+     -0.1,
+     0.12,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.62,
+     0.62,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.12
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-4"
+  },
+  {
+   "id": "page-6-world-5",
+   "name": "Page 6 World 5",
+   "transform_3d": {
+    "position": [
+     -9.2,
+     -1.0,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.9,
+     0.9,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.3424,
+      0.3424,
+      0.448,
+      1.0
+     ],
+     "stroke": [
+      0.0835,
+      0.0835,
+      0.1329,
+      1.0
+     ],
+     "stroke_width": 0.05,
+     "layer": 2
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "page-6-world-5-crater-1",
+   "name": "Page 6 World 5 Crater",
+   "transform_3d": {
+    "position": [
+     -0.1369,
+     0.0897,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.0742,
+     0.0742,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-5"
+  },
+  {
+   "id": "page-6-world-5-crater-2",
+   "name": "Page 6 World 5 Crater",
+   "transform_3d": {
+    "position": [
+     0.0094,
+     0.1608,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1413,
+     0.1413,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-5"
+  },
+  {
+   "id": "page-6-world-5-crater-3",
+   "name": "Page 6 World 5 Crater",
+   "transform_3d": {
+    "position": [
+     -0.1947,
+     0.1843,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.142,
+     0.142,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-5"
+  },
+  {
+   "id": "page-6-world-5-crater-4",
+   "name": "Page 6 World 5 Crater",
+   "transform_3d": {
+    "position": [
+     -0.0878,
+     0.2746,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.106,
+     0.106,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-5"
+  },
+  {
+   "id": "page-6-world-5-crater-5",
+   "name": "Page 6 World 5 Crater",
+   "transform_3d": {
+    "position": [
+     -0.0655,
+     -0.2742,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1144,
+     0.1144,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-5"
+  },
+  {
+   "id": "page-6-world-5-crater-6",
+   "name": "Page 6 World 5 Crater",
+   "transform_3d": {
+    "position": [
+     0.062,
+     0.1143,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1692,
+     0.1692,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-5"
+  },
+  {
+   "id": "page-6-world-5-light-7",
+   "name": "Page 6 World 5 Light",
+   "transform_3d": {
+    "position": [
+     -0.1,
+     0.12,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.62,
+     0.62,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.12
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-5"
+  },
+  {
+   "id": "page-6-world-6",
+   "name": "Page 6 World 6",
+   "transform_3d": {
+    "position": [
+     9.4,
+     -1.6,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.8,
+     0.8,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.3424,
+      0.3424,
+      0.448,
+      1.0
+     ],
+     "stroke": [
+      0.0835,
+      0.0835,
+      0.1329,
+      1.0
+     ],
+     "stroke_width": 0.05,
+     "layer": 2
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "page-6-world-6-crater-1",
+   "name": "Page 6 World 6 Crater",
+   "transform_3d": {
+    "position": [
+     -0.1834,
+     0.0767,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1501,
+     0.1501,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-6"
+  },
+  {
+   "id": "page-6-world-6-crater-2",
+   "name": "Page 6 World 6 Crater",
+   "transform_3d": {
+    "position": [
+     -0.3288,
+     0.0213,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.0812,
+     0.0812,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-6"
+  },
+  {
+   "id": "page-6-world-6-crater-3",
+   "name": "Page 6 World 6 Crater",
+   "transform_3d": {
+    "position": [
+     -0.1863,
+     -0.2428,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1363,
+     0.1363,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-6"
+  },
+  {
+   "id": "page-6-world-6-crater-4",
+   "name": "Page 6 World 6 Crater",
+   "transform_3d": {
+    "position": [
+     -0.2819,
+     0.1337,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1452,
+     0.1452,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-6"
+  },
+  {
+   "id": "page-6-world-6-crater-5",
+   "name": "Page 6 World 6 Crater",
+   "transform_3d": {
+    "position": [
+     -0.0742,
+     -0.0882,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.0921,
+     0.0921,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-6"
+  },
+  {
+   "id": "page-6-world-6-crater-6",
+   "name": "Page 6 World 6 Crater",
+   "transform_3d": {
+    "position": [
+     -0.2148,
+     -0.168,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1673,
+     0.1673,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-6"
+  },
+  {
+   "id": "page-6-world-6-light-7",
+   "name": "Page 6 World 6 Light",
+   "transform_3d": {
+    "position": [
+     -0.1,
+     0.12,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.62,
+     0.62,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.12
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-6-world-6"
+  },
+  {
+   "id": "page-6-number",
+   "name": "Page 6 Number",
+   "transform_3d": {
+    "position": [
+     0,
+     0.53,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "WORLD 6",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.028,
+     "line_height": 0.0336,
+     "anchor": "center",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      0.6
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "page-6-name",
+   "name": "Page 6 Name",
+   "transform_3d": {
+    "position": [
+     0,
+     0.46,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "ROCK BELT",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.06,
+     "line_height": 0.072,
+     "anchor": "center",
+     "color": [
+      0.5225,
+      0.5225,
+      0.6921,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "page-6-path-0",
+   "name": "Page 6 Path 0",
+   "transform_3d": {
+    "position": [
+     -0.285,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.19,
+     0.02,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.2633,
+      0.214,
+      0.6921,
+      0.6
+     ],
+     "layer": 104,
+     "corner_radius": 0.0,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "page-6-path-1",
+   "name": "Page 6 Path 1",
+   "transform_3d": {
+    "position": [
+     -0.095,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.19,
+     0.02,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.2633,
+      0.214,
+      0.6921,
+      0.6
+     ],
+     "layer": 104,
+     "corner_radius": 0.0,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "level-42-here",
+   "name": "Level 42 Here",
+   "transform_3d": {
+    "position": [
+     -0.38,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.15,
+     0.15,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.7106,
+      0.0732,
+      0.95
+     ],
+     "layer": 106,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "level-42",
+   "name": "Level 42",
+   "transform_3d": {
+    "position": [
+     -0.38,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0414,
+      0.0414,
+      0.0529,
+      1.0
+     ],
+     "layer": 108,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "level-42-number",
+   "name": "Level 42 Number",
+   "transform_3d": {
+    "position": [
+     -0.38,
+     0.323,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "1",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.048,
+     "line_height": 0.0576,
+     "anchor": "center",
+     "color": [
+      0.5225,
+      0.5225,
+      0.6921,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "level-42-stars",
+   "name": "Level 42 Stars",
+   "transform_3d": {
+    "position": [
+     -0.38,
+     0.277,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.022,
+     "line_height": 0.0264,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "level-42-lock",
+   "name": "Level 42 Lock",
+   "transform_3d": {
+    "position": [
+     -0.38,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0031,
+      0.0023,
+      0.01,
+      0.72
+     ],
+     "layer": 122,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "level-42-info",
+   "name": "Level 42 Info",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.33,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "6-1  Minefield",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.045,
+     "line_height": 0.054,
+     "anchor": "center",
+     "color": [
+      0.5225,
+      0.5225,
+      0.6921,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "level-43-here",
+   "name": "Level 43 Here",
+   "transform_3d": {
+    "position": [
+     -0.19,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.15,
+     0.15,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.7106,
+      0.0732,
+      0.95
+     ],
+     "layer": 106,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "level-43",
+   "name": "Level 43",
+   "transform_3d": {
+    "position": [
+     -0.19,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0414,
+      0.0414,
+      0.0529,
+      1.0
+     ],
+     "layer": 108,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "level-43-number",
+   "name": "Level 43 Number",
+   "transform_3d": {
+    "position": [
+     -0.19,
+     0.323,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "2",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.048,
+     "line_height": 0.0576,
+     "anchor": "center",
+     "color": [
+      0.5225,
+      0.5225,
+      0.6921,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "level-43-stars",
+   "name": "Level 43 Stars",
+   "transform_3d": {
+    "position": [
+     -0.19,
+     0.277,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.022,
+     "line_height": 0.0264,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "level-43-lock",
+   "name": "Level 43 Lock",
+   "transform_3d": {
+    "position": [
+     -0.19,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0031,
+      0.0023,
+      0.01,
+      0.72
+     ],
+     "layer": 122,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "level-43-info",
+   "name": "Level 43 Info",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.33,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "6-2  Waiting Room",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.045,
+     "line_height": 0.054,
+     "anchor": "center",
+     "color": [
+      0.5225,
+      0.5225,
+      0.6921,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "level-44-here",
+   "name": "Level 44 Here",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.15,
+     0.15,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.7106,
+      0.0732,
+      0.95
+     ],
+     "layer": 106,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "level-44",
+   "name": "Level 44",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0414,
+      0.0414,
+      0.0529,
+      1.0
+     ],
+     "layer": 108,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "level-44-number",
+   "name": "Level 44 Number",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.323,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "3",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.048,
+     "line_height": 0.0576,
+     "anchor": "center",
+     "color": [
+      0.5225,
+      0.5225,
+      0.6921,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "level-44-stars",
+   "name": "Level 44 Stars",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.277,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.022,
+     "line_height": 0.0264,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "level-44-lock",
+   "name": "Level 44 Lock",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0031,
+      0.0023,
+      0.01,
+      0.72
+     ],
+     "layer": 122,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "level-44-info",
+   "name": "Level 44 Info",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.33,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "6-3  Turntable",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.045,
+     "line_height": 0.054,
+     "anchor": "center",
+     "color": [
+      0.5225,
+      0.5225,
+      0.6921,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-6"
+  },
+  {
+   "id": "page-dot-6",
+   "name": "Page Dot 6",
+   "transform_3d": {
+    "position": [
+     0.125,
+     -0.47,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.022,
+     0.022,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.3
+     ],
+     "layer": 110,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   }
+  },
+  {
+   "id": "page-dot-6-on",
+   "name": "Page Dot 6 On",
+   "transform_3d": {
+    "position": [
+     0.125,
+     -0.47,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.034,
+     0.034,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.5225,
+      0.5225,
+      0.6921,
       1.0
      ],
      "layer": 111,

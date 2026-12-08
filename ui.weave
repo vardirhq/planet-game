@@ -1,0 +1,7 @@
+@use "ui/theme.weave";
+@use "ui/hud.weave";
+@use "ui/title.weave";
+
+/* Tiny Worlds' screen UI. The scenes only say what each element is (its
+   `weave.style` classes, written by tools/level.py); how it looks and where
+   it sits on screen is here. */

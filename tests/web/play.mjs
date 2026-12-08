@@ -85,8 +85,11 @@ try {
       await touch('touchEnd', []);
       await page.waitForTimeout(2500);
       level = await canvas.screenshot({ path: `${out}/${name}-level.png` });
-      // Hold the on-screen right button, as a thumb would.
-      const [rx, ry] = at(-0.16, -0.82);
+      // Hold the on-screen right button, as a thumb would. ui/hud.weave puts
+      // it 24 and 10 of its `--u` from the bottom-left corner, where `--u` is
+      // a hundredth of the height on a wide screen, 0.9% of the width on a tall one.
+      const u = box.width < box.height ? box.width * 0.009 : box.height * 0.01;
+      const [rx, ry] = [box.x + 24 * u, box.y + box.height - 10 * u];
       await touch('touchStart', [{ x: rx, y: ry, id: 2 }]);
       await page.waitForTimeout(900);
       await touch('touchEnd', []);

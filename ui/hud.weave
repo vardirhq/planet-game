@@ -1,0 +1,131 @@
+/* A level's screen. The playfield is the star of it, so the frame keeps to
+   the edges: the level's card at the top middle, menu and restart in the top
+   corners, walking and aiming bottom left, launching bottom right. Sizes are
+   in `--u`: a hundredth of the screen's height when it is wide, and a little
+   under a hundredth of its width when it is tall, so the frame keeps its
+   proportions and its buttons stay big enough for a thumb. */
+
+:root { --u: 1vh; }
+@media (orientation: portrait) {
+    :root { --u: 0.9vw; }
+}
+
+/* -- The card at the top ------------------------------------------------- */
+
+.top-card {
+    anchor: top; x: 0; y: calc(var(--u) * -7.5);
+    width: calc(var(--u) * 50); height: calc(var(--u) * 11.5);
+    padding: calc(var(--u) * 1) calc(var(--u) * 2); gap: calc(var(--u) * 0.6);
+    direction: column; justify-content: center; align-items: center;
+    background: linear-gradient(to bottom, var(--glass-top), var(--glass));
+    border: 2px solid var(--glass-edge);
+    border-radius: calc(var(--u) * 2.2);
+    box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) #00000099;
+}
+.level-title {
+    width: calc(var(--u) * 46); height: calc(var(--u) * 4.4);
+    font-size: calc(var(--u) * 3.3); line-height: calc(var(--u) * 4); letter-spacing: 1px;
+    color: var(--ink);
+}
+.stat-row {
+    width: calc(var(--u) * 46); height: calc(var(--u) * 3.6);
+    direction: row; justify-content: center; align-items: center; gap: calc(var(--u) * 4);
+}
+.stat { width: calc(var(--u) * 18); height: calc(var(--u) * 3.4); font-size: calc(var(--u) * 2.5); line-height: calc(var(--u) * 3); letter-spacing: 1px; }
+.stars { color: var(--gold); }
+.rockets { color: var(--mint); }
+
+/* -- What Pip says, and the clock on a rush level ------------------------ */
+
+.message {
+    anchor: top; x: 0; y: calc(var(--u) * -18);
+    width: calc(var(--u) * 120); height: calc(var(--u) * 4);
+    font-size: calc(var(--u) * 2.8); line-height: calc(var(--u) * 3.4);
+    color: var(--ink);
+}
+.debug {
+    anchor: top; x: 0; y: calc(var(--u) * -21.5);
+    width: calc(var(--u) * 120); height: calc(var(--u) * 2.4);
+    font-size: calc(var(--u) * 1.5); line-height: calc(var(--u) * 2);
+    color: var(--faint);
+}
+.clock {
+    anchor: top; x: 0; y: calc(var(--u) * -25.5);
+    width: calc(var(--u) * 60); height: calc(var(--u) * 4.4);
+    font-size: calc(var(--u) * 3.4); line-height: calc(var(--u) * 4); letter-spacing: 2px;
+    color: var(--coral);
+}
+
+/* -- Corners ------------------------------------------------------------- */
+
+.corner { width: calc(var(--u) * 7.5); height: calc(var(--u) * 7.5); border-radius: calc(var(--u) * 2); }
+.corner-label { width: calc(var(--u) * 7.5); height: calc(var(--u) * 7.5); font-size: calc(var(--u) * 2.4); line-height: calc(var(--u) * 7.5); }
+.button.menu { anchor: top-left; x: calc(var(--u) * 10); y: calc(var(--u) * -6.5); width: calc(var(--u) * 15); }
+.menu-label { width: calc(var(--u) * 15); letter-spacing: 2px; }
+.button.restart { anchor: top-right; x: calc(var(--u) * -6.5); y: calc(var(--u) * -6.5); }
+.restart-label { font-size: calc(var(--u) * 3.4); }
+
+/* -- Walking and aiming, bottom left ------------------------------------ */
+
+.pad { width: calc(var(--u) * 12); height: calc(var(--u) * 12); border-radius: calc(var(--u) * 3); }
+.pad-label { width: calc(var(--u) * 12); height: calc(var(--u) * 12); font-size: calc(var(--u) * 5.5); line-height: calc(var(--u) * 12); }
+.button.left { anchor: bottom-left; x: calc(var(--u) * 10); y: calc(var(--u) * 10); }
+.button.right { anchor: bottom-left; x: calc(var(--u) * 24); y: calc(var(--u) * 10); }
+
+.small { width: calc(var(--u) * 12); height: calc(var(--u) * 6); border-radius: calc(var(--u) * 1.8); }
+.small-label { width: calc(var(--u) * 12); height: calc(var(--u) * 6); font-size: calc(var(--u) * 3.4); line-height: calc(var(--u) * 6); }
+.button.less { anchor: bottom-left; x: calc(var(--u) * 10); y: calc(var(--u) * 22); }
+.button.more { anchor: bottom-left; x: calc(var(--u) * 24); y: calc(var(--u) * 22); }
+.power {
+    anchor: bottom-left; x: calc(var(--u) * 17); y: calc(var(--u) * 28.5);
+    width: calc(var(--u) * 28); height: calc(var(--u) * 3);
+    font-size: calc(var(--u) * 2.3); line-height: calc(var(--u) * 3); letter-spacing: 1px;
+    color: var(--gold);
+}
+
+/* -- Launching, bottom right -------------------------------------------- */
+
+.button.jump {
+    anchor: bottom-right; x: calc(var(--u) * -17); y: calc(var(--u) * 10);
+    width: calc(var(--u) * 26); height: calc(var(--u) * 12); border-radius: calc(var(--u) * 3);
+}
+.jump-label { width: calc(var(--u) * 26); height: calc(var(--u) * 12); font-size: calc(var(--u) * 4); line-height: calc(var(--u) * 12); letter-spacing: 2px; }
+.button.out { anchor: bottom-right; x: calc(var(--u) * -17); y: calc(var(--u) * 22); }
+.out-label { font-size: calc(var(--u) * 2.4); letter-spacing: 2px; }
+
+/* -- The card at the end ------------------------------------------------- */
+
+.done-card {
+    anchor: center; x: 0; y: calc(var(--u) * 3);
+    width: calc(var(--u) * 74); height: calc(var(--u) * 36);
+    padding: calc(var(--u) * 3); gap: calc(var(--u) * 2.2);
+    direction: column; justify-content: center; align-items: center;
+    background: radial-gradient(ellipse, #2f2774f2, #110d30f2);
+    border: 2px solid #ffd16688;
+    border-radius: calc(var(--u) * 3);
+    box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 6) #000000cc;
+}
+.done-title {
+    width: calc(var(--u) * 68); height: calc(var(--u) * 7);
+    font-size: calc(var(--u) * 4.6); line-height: calc(var(--u) * 6); letter-spacing: 2px;
+    color: var(--gold);
+}
+.done-detail {
+    width: calc(var(--u) * 68); height: calc(var(--u) * 4);
+    font-size: calc(var(--u) * 2.8); line-height: calc(var(--u) * 3.4);
+    color: var(--muted);
+}
+.done-actions {
+    width: calc(var(--u) * 68); height: calc(var(--u) * 9);
+    direction: row; justify-content: center; align-items: center; gap: calc(var(--u) * 3);
+}
+.done-button { width: calc(var(--u) * 22); height: calc(var(--u) * 8); border-radius: calc(var(--u) * 2.4); }
+.done-button-label { width: calc(var(--u) * 22); height: calc(var(--u) * 8); font-size: calc(var(--u) * 3.2); line-height: calc(var(--u) * 8); letter-spacing: 2px; }
+
+/* -- A tall screen: long lines get the whole width --------------------- */
+
+@media (orientation: portrait) {
+    .message, .debug { width: 94vw; }
+    .message { font-size: 3.6vw; line-height: 4.4vw; }
+    .debug { y: calc(var(--u) * -24); }
+}

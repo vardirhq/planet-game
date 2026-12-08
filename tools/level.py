@@ -774,49 +774,70 @@ def battery_look(s, parent, layer=6):
 
 
 def hud(s, n, level):
+    """The level's screen: a card at the top with its name, stars and rockets;
+    menu and restart in the top corners; the controls along the bottom; and
+    the card that comes up at the end. Where each goes and how it looks is
+    `ui.weave`'s; the values here are a plain fallback."""
     s.add("hud", "Hud", hud=script("scripts/hud.decay", "Hud", level=float(n + 1),
                                     label=level["label"], title=level["title"],
                                     hint=level["hint"], rush=float(level.get("rush", 0))))
-    s.add("top-panel", "Top Panel", transform(0, 0.855, 0, 0.7, 0.21),
-          panel=ui_shape((0.05, 0.04, 0.14, 0.75), radius=0.25))
-    s.add("level-title", "Level Title", transform(0, 0.91, 0),
-          label=text("", 0.05, (1.0, 1.0, 1.0)))
-    s.add("star-count", "Star Count", transform(-0.15, 0.8, 0),
-          label=text("STARS {}/{}", 0.045, (1.0, 0.86, 0.3)))
-    s.add("rocket-count", "Rocket Count", transform(0.16, 0.8, 0),
-          label=text("ROCKETS {}", 0.045, (0.7, 0.95, 0.9)))
-    s.add("message", "Message", transform(0, 0.62, 0),
+    s.add("top-panel", "Top Panel", transform(0, 0.855, 0, 0.7, 0.21), classes=["top-card"],
+          panel=ui_shape((0.05, 0.04, 0.14, 0.75), radius=0.25),
+          layout={"sindri.ui.layout": {"direction": "column", "spacing": 0.0,
+                                       "justify": "center", "align": "center"}})
+    s.add("level-title", "Level Title", transform(0, 0, 0, 0.66, 0.07), parent="top-panel",
+          classes=["level-title"], label=text("", 0.05, (1.0, 1.0, 1.0)))
+    s.add("stat-row", "Stat Row", transform(0, 0, 0, 0.66, 0.06), parent="top-panel",
+          classes=["stat-row"], panel=ui_shape((0, 0, 0, 0)),
+          layout={"sindri.ui.layout": {"direction": "row", "spacing": 0.0,
+                                       "justify": "center", "align": "center"}})
+    s.add("star-count", "Star Count", transform(0, 0, 0, 0.3, 0.06), parent="stat-row",
+          classes=["stat", "stars"], label=text("STARS {}/{}", 0.045, (1.0, 0.86, 0.3)))
+    s.add("rocket-count", "Rocket Count", transform(0, 0, 0, 0.3, 0.06), parent="stat-row",
+          classes=["stat", "rockets"], label=text("ROCKETS {}", 0.045, (0.7, 0.95, 0.9)))
+    s.add("message", "Message", transform(0, 0.62, 0, 1.6, 0.07), classes=["message"],
           label=text("", 0.042, (1.0, 1.0, 1.0)))
-    s.add("clock-label", "Clock Label", transform(0, 0.71, 0),
+    s.add("clock-label", "Clock Label", transform(0, 0.71, 0, 0.8, 0.07), classes=["clock"],
           label=text("HOME LEAVES IN {}", 0.05, (1.0, 0.6, 0.3)))
-    s.add("debug-label", "Debug Label", transform(0, 0.55, 0),
+    s.add("debug-label", "Debug Label", transform(0, 0.55, 0, 1.6, 0.04), classes=["debug"],
           label=text("", 0.028, (0.6, 0.65, 0.75)))
-    s.button("menu-button", "Menu Button", -0.46, 0.9, 0.14, 0.1, "MENU", size=0.035)
-    s.button("restart-button", "Restart Button", 0.46, 0.9, 0.14, 0.1, "R", size=0.05)
-    s.button("left-button", "Left Button", -0.42, -0.82, 0.2, 0.2, "<", size=0.07)
-    s.button("right-button", "Right Button", -0.16, -0.82, 0.2, 0.2, ">", size=0.07)
-    s.button("jump-button", "Jump Button", 0.32, -0.82, 0.36, 0.2, "JUMP", size=0.06)
-    s.button("out-button", "Out Button", 0.32, -0.6, 0.2, 0.1, "OUT", size=0.04)
+    s.button("menu-button", "Menu Button", -0.46, 0.9, 0.14, 0.1, "MENU", size=0.035,
+             classes=["corner", "menu"])
+    s.button("restart-button", "Restart Button", 0.46, 0.9, 0.14, 0.1, "R", size=0.05,
+             classes=["corner", "restart"])
+    s.button("left-button", "Left Button", -0.42, -0.82, 0.2, 0.2, "<", size=0.07,
+             classes=["pad", "left"])
+    s.button("right-button", "Right Button", -0.16, -0.82, 0.2, 0.2, ">", size=0.07,
+             classes=["pad", "right"])
+    s.button("jump-button", "Jump Button", 0.32, -0.82, 0.36, 0.2, "JUMP", size=0.06,
+             classes=["primary", "jump"])
+    s.button("out-button", "Out Button", 0.32, -0.6, 0.2, 0.1, "OUT", size=0.04,
+             classes=["small", "out"])
     # Shown on adjustable launchers only.
-    s.button("less-button", "Less Button", -0.42, -0.6, 0.2, 0.1, "-", size=0.06)
-    s.button("more-button", "More Button", -0.16, -0.6, 0.2, 0.1, "+", size=0.06)
-    s.add("power-label", "Power Label", transform(-0.29, -0.49, 0),
+    s.button("less-button", "Less Button", -0.42, -0.6, 0.2, 0.1, "-", size=0.06,
+             classes=["small", "less"])
+    s.button("more-button", "More Button", -0.16, -0.6, 0.2, 0.1, "+", size=0.06,
+             classes=["small", "more"])
+    s.add("power-label", "Power Label", transform(-0.29, -0.49, 0, 0.5, 0.05), classes=["power"],
           label=text("POWER {}%", 0.04, (1.0, 0.75, 0.4)))
 
     s.add("done-panel", "Done Panel", transform(0, 0, 0))
     s.add("done-back", "Done Back", transform(0, 0.13, 0, 1.1, 0.5), parent="done-panel",
-          panel=ui_shape((0.05, 0.04, 0.14, 0.9), layer=130, radius=0.12))
-    s.add("done-title", "Done Title", transform(0, 0.3, 0), parent="done-panel",
-          label=text("HOME!", 0.06, (1.0, 0.86, 0.3), layer=131))
-    s.add("done-detail", "Done Detail", transform(0, 0.17, 0), parent="done-panel",
-          label=text("", 0.045, (1.0, 1.0, 1.0), layer=131))
-    for id, name, x, label in [("retry-button", "Retry Button", -0.2, "RETRY"),
-                               ("next-button", "Next Button", 0.2, "NEXT")]:
-        s.add(id, name, transform(x, -0.02, 0, 0.32, 0.12), parent="done-panel",
-              panel=ui_shape((1.0, 1.0, 1.0, 0.18), layer=132, radius=0.4),
-              button={"sindri.ui.button": {"label": ""}})
-        s.add(f"{id}-label", f"{name} Label", transform(x, -0.02, 0), parent="done-panel",
-              label=text(label, 0.05, (1.0, 1.0, 1.0), layer=133))
+          classes=["done-card"], panel=ui_shape((0.05, 0.04, 0.14, 0.9), layer=130, radius=0.12),
+          layout={"sindri.ui.layout": {"direction": "column", "spacing": 0.03,
+                                       "justify": "center", "align": "center"}})
+    s.add("done-title", "Done Title", transform(0, 0, 0, 1.0, 0.09), parent="done-back",
+          classes=["done-title"], label=text("HOME!", 0.06, (1.0, 0.86, 0.3), layer=131))
+    s.add("done-detail", "Done Detail", transform(0, 0, 0, 1.0, 0.06), parent="done-back",
+          classes=["done-detail"], label=text("", 0.045, (1.0, 1.0, 1.0), layer=131))
+    s.add("done-actions", "Done Actions", transform(0, 0, 0, 1.0, 0.14), parent="done-back",
+          classes=["done-actions"], panel=ui_shape((0, 0, 0, 0), layer=131),
+          layout={"sindri.ui.layout": {"direction": "row", "spacing": 0.08,
+                                       "justify": "center", "align": "center"}})
+    for id, name, x, label, kind in [("retry-button", "Retry Button", -0.2, "RETRY", "secondary"),
+                                     ("next-button", "Next Button", 0.2, "NEXT", "primary")]:
+        s.button(id, name, 0, 0, 0.32, 0.12, label, size=0.05, fill=(1.0, 1.0, 1.0, 0.18),
+                 classes=[kind, "done-button"], parent="done-actions", layer=132)
 
 
 def body_name(level, i):
@@ -1125,41 +1146,52 @@ def galaxy_map(s, rng):
             b = dict(x=x, y=y, r=r, fill=fill, stroke=stroke, style=style, sun=style == "sun")
             planet(s, rng, f"{page}-world-{j}", f"Page {k + 1} World {j}", b, [], None, parent=page)
         s.add(f"{page}-number", f"Page {k + 1} Number", transform(0, 0.53, 0), parent=page,
+              classes=["world-number"],
               label=text(f"WORLD {k + 1}", 0.028, (1, 1, 1, 0.6), layer=121))
         s.add(f"{page}-name", f"Page {k + 1} Name", transform(0, 0.46, 0), parent=page,
+              classes=["world-name"],
               label=text(name.upper(), 0.06, (*rgb, 1.0), layer=121))
         spots = [stop_spot(i) for i in range(last - first + 1)]
         for i in range(len(spots) - 1):
             (x0, y0), (x1, y1) = spots[i], spots[i + 1]
             w, h = max(abs(x1 - x0), 0.02), max(abs(y1 - y0), 0.02)
             s.add(f"{page}-path-{i}", f"Page {k + 1} Path {i}",
-                  transform((x0 + x1) / 2, (y0 + y1) / 2, 0, w, h), parent=page,
+                  transform((x0 + x1) / 2, (y0 + y1) / 2, 0, w, h), parent=page, classes=["path"],
                   panel=ui_shape((0.55, 0.5, 0.85, 0.6), layer=104, radius=0.0))
         for n, (x, y) in zip(range(first, last + 1), spots):
             lid, lname = f"level-{n}", f"Level {n}"
             s.add(f"{lid}-here", f"{lname} Here", transform(x, y, 0, 0.15, 0.15), parent=page,
+                  classes=["stop-here"],
                   panel=ui_shape((1.0, 0.86, 0.3, 0.95), layer=106, radius=0.5))
-            s.add(lid, lname, transform(x, y, 0, 0.125, 0.125), parent=page,
+            s.add(lid, lname, transform(x, y, 0, 0.125, 0.125), parent=page, classes=["stop"],
                   panel=ui_shape((*[c * 0.3 for c in rgb], 1.0), layer=108, radius=0.5),
                   button={"sindri.ui.button": {"label": ""}})
             s.add(f"{lid}-number", f"{lname} Number", transform(x, y + 0.013, 0), parent=page,
+                  classes=["stop-number"],
                   label=text(str(n - first + 1), 0.048, (*rgb, 1.0), layer=121))
             s.add(f"{lid}-stars", f"{lname} Stars", transform(x, y - 0.033, 0), parent=page,
+                  classes=["stop-stars"],
                   label=text("", 0.022, (1.0, 0.86, 0.3), layer=121))
             s.add(f"{lid}-lock", f"{lname} Lock", transform(x, y, 0, 0.125, 0.125), parent=page,
+                  classes=["stop-lock"],
                   panel=ui_shape((0.04, 0.03, 0.1, 0.72), layer=122, radius=0.5))
             s.add(f"{lid}-info", f"{lname} Info", transform(0, -0.33, 0), parent=page,
+                  classes=["stop-info"],
                   label=text(f"{LEVELS[n - 1]['label']}  {LEVELS[n - 1]['title']}", 0.045,
                              (*rgb, 1.0), layer=121))
         dx = (k - (count - 1) / 2) * 0.05
         s.add(f"page-dot-{k + 1}", f"Page Dot {k + 1}", transform(dx, -0.47, 0, 0.022, 0.022),
+              classes=["dot"],
               panel=ui_shape((1, 1, 1, 0.3), layer=110, radius=0.5))
         s.add(f"page-dot-{k + 1}-on", f"Page Dot {k + 1} On", transform(dx, -0.47, 0, 0.034, 0.034),
+              classes=["dot-on"],
               panel=ui_shape((*rgb, 1.0), layer=111, radius=0.5))
-    s.add("stop-detail", "Stop Detail", transform(0, -0.39, 0),
+    s.add("stop-detail", "Stop Detail", transform(0, -0.39, 0), classes=["stop-detail"],
           label=text("", 0.03, (1, 1, 1, 0.8), layer=121))
-    s.button("back-page", "Back Page", -0.5, 0.05, 0.09, 0.14, "<", size=0.07)
-    s.button("next-page", "Next Page", 0.5, 0.05, 0.09, 0.14, ">", size=0.07)
+    s.button("back-page", "Back Page", -0.5, 0.05, 0.09, 0.14, "<", size=0.07,
+             classes=["arrow", "back"])
+    s.button("next-page", "Next Page", 0.5, 0.05, 0.09, 0.14, ">", size=0.07,
+             classes=["arrow", "forward"])
 
 
 def title_scene():
@@ -1171,13 +1203,13 @@ def title_scene():
                                  "near": 0.1, "far": 100.0, "fit": "shorter"}})
     sky(s, rng, -14, -10, 14, 10, 120)
     s.add("title-logic", "Title", logic=script("scripts/hud.decay", "Title"))
-    s.add("title-text", "Title Text", transform(0, 0.78, 0),
+    s.add("title-text", "Title Text", transform(0, 0.78, 0), classes=["logo"],
           label=text("TINY WORLDS", 0.13, (1.0, 0.86, 0.3)))
-    s.add("subtitle", "Subtitle", transform(0, 0.67, 0),
+    s.add("subtitle", "Subtitle", transform(0, 0.67, 0), classes=["tagline"],
           label=text("Launch Pip from world to world, all the way home", 0.036, (1, 1, 1, 0.9)))
     galaxy_map(s, rng)
     s.button("play-button", "Play Button", 0, -0.76, 0.4, 0.14, "PLAY", size=0.07,
-             fill=(1.0, 0.86, 0.3, 0.35))
+             fill=(1.0, 0.86, 0.3, 0.35), classes=["primary", "play"])
     return s
 
 

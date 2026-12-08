@@ -6305,7 +6305,26 @@
       0.0732,
       1.0
      ],
-     "layer": 120
+     "layer": 120,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "logo"
+     ]
     }
    }
   },
@@ -6343,7 +6362,26 @@
       1.0,
       0.9
      ],
-     "layer": 120
+     "layer": 120,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "tagline"
+     ]
     }
    }
   },
@@ -11174,7 +11212,26 @@
       1.0,
       0.6
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-number"
+     ]
     }
    },
    "parent": "page-1"
@@ -11213,7 +11270,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-name"
+     ]
     }
    },
    "parent": "page-1"
@@ -11251,6 +11327,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-1"
@@ -11288,6 +11369,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-1"
@@ -11325,6 +11411,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-1"
@@ -11362,6 +11453,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-1"
@@ -11399,6 +11495,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-1"
@@ -11436,6 +11537,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-1"
@@ -11473,6 +11579,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-1"
@@ -11510,6 +11621,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-1"
@@ -11547,6 +11663,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-1"
@@ -11584,6 +11705,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-1"
@@ -11621,6 +11747,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-1"
@@ -11658,6 +11789,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-1"
@@ -11695,6 +11831,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-1"
@@ -11732,6 +11873,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-1"
@@ -11769,6 +11915,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-1"
@@ -11809,6 +11960,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-1"
@@ -11847,7 +12003,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-1"
@@ -11886,7 +12061,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-1"
@@ -11924,6 +12118,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-1"
@@ -11962,7 +12161,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-1"
@@ -12000,6 +12218,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-1"
@@ -12040,6 +12263,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-1"
@@ -12078,7 +12306,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-1"
@@ -12117,7 +12364,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-1"
@@ -12155,6 +12421,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-1"
@@ -12193,7 +12464,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-1"
@@ -12231,6 +12521,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-1"
@@ -12271,6 +12566,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-1"
@@ -12309,7 +12609,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-1"
@@ -12348,7 +12667,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-1"
@@ -12386,6 +12724,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-1"
@@ -12424,7 +12767,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-1"
@@ -12462,6 +12824,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-1"
@@ -12502,6 +12869,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-1"
@@ -12540,7 +12912,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-1"
@@ -12579,7 +12970,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-1"
@@ -12617,6 +13027,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-1"
@@ -12655,7 +13070,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-1"
@@ -12693,6 +13127,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-1"
@@ -12733,6 +13172,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-1"
@@ -12771,7 +13215,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-1"
@@ -12810,7 +13273,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-1"
@@ -12848,6 +13330,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-1"
@@ -12886,7 +13373,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-1"
@@ -12924,6 +13430,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-1"
@@ -12964,6 +13475,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-1"
@@ -13002,7 +13518,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-1"
@@ -13041,7 +13576,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-1"
@@ -13079,6 +13633,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-1"
@@ -13117,7 +13676,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-1"
@@ -13155,6 +13733,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-1"
@@ -13195,6 +13778,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-1"
@@ -13233,7 +13821,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-1"
@@ -13272,7 +13879,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-1"
@@ -13310,6 +13936,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-1"
@@ -13348,7 +13979,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-1"
@@ -13386,6 +14036,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-1"
@@ -13426,6 +14081,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-1"
@@ -13464,7 +14124,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-1"
@@ -13503,7 +14182,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-1"
@@ -13541,6 +14239,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-1"
@@ -13579,7 +14282,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-1"
@@ -13617,6 +14339,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-1"
@@ -13657,6 +14384,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-1"
@@ -13695,7 +14427,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-1"
@@ -13734,7 +14485,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-1"
@@ -13772,6 +14542,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-1"
@@ -13810,7 +14585,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-1"
@@ -13848,6 +14642,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-1"
@@ -13888,6 +14687,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-1"
@@ -13926,7 +14730,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-1"
@@ -13965,7 +14788,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-1"
@@ -14003,6 +14845,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-1"
@@ -14041,7 +14888,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-1"
@@ -14079,6 +14945,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-1"
@@ -14119,6 +14990,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-1"
@@ -14157,7 +15033,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-1"
@@ -14196,7 +15091,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-1"
@@ -14234,6 +15148,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-1"
@@ -14272,7 +15191,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-1"
@@ -14310,6 +15248,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-1"
@@ -14350,6 +15293,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-1"
@@ -14388,7 +15336,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-1"
@@ -14427,7 +15394,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-1"
@@ -14465,6 +15451,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-1"
@@ -14503,7 +15494,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-1"
@@ -14541,6 +15551,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-1"
@@ -14581,6 +15596,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-1"
@@ -14619,7 +15639,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-1"
@@ -14658,7 +15697,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-1"
@@ -14696,6 +15754,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-1"
@@ -14734,7 +15797,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-1"
@@ -14772,6 +15854,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-1"
@@ -14812,6 +15899,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-1"
@@ -14850,7 +15942,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-1"
@@ -14889,7 +16000,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-1"
@@ -14927,6 +16057,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-1"
@@ -14965,7 +16100,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-1"
@@ -15003,6 +16157,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-1"
@@ -15043,6 +16202,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-1"
@@ -15081,7 +16245,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-1"
@@ -15120,7 +16303,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-1"
@@ -15158,6 +16360,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-1"
@@ -15196,7 +16403,26 @@
       0.214,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-1"
@@ -15234,6 +16460,11 @@
      "layer": 110,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot"
+     ]
     }
    }
   },
@@ -15270,6 +16501,11 @@
      "layer": 111,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot-on"
+     ]
     }
    }
   },
@@ -19297,7 +20533,26 @@
       1.0,
       0.6
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-number"
+     ]
     }
    },
    "parent": "page-2"
@@ -19336,7 +20591,26 @@
       0.1005,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-name"
+     ]
     }
    },
    "parent": "page-2"
@@ -19374,6 +20648,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-2"
@@ -19411,6 +20690,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-2"
@@ -19448,6 +20732,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-2"
@@ -19485,6 +20774,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-2"
@@ -19522,6 +20816,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-2"
@@ -19559,6 +20858,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-2"
@@ -19596,6 +20900,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-2"
@@ -19633,6 +20942,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-2"
@@ -19670,6 +20984,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-2"
@@ -19710,6 +21029,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-2"
@@ -19748,7 +21072,26 @@
       0.1005,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-2"
@@ -19787,7 +21130,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-2"
@@ -19825,6 +21187,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-2"
@@ -19863,7 +21230,26 @@
       0.1005,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-2"
@@ -19901,6 +21287,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-2"
@@ -19941,6 +21332,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-2"
@@ -19979,7 +21375,26 @@
       0.1005,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-2"
@@ -20018,7 +21433,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-2"
@@ -20056,6 +21490,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-2"
@@ -20094,7 +21533,26 @@
       0.1005,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-2"
@@ -20132,6 +21590,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-2"
@@ -20172,6 +21635,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-2"
@@ -20210,7 +21678,26 @@
       0.1005,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-2"
@@ -20249,7 +21736,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-2"
@@ -20287,6 +21793,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-2"
@@ -20325,7 +21836,26 @@
       0.1005,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-2"
@@ -20363,6 +21893,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-2"
@@ -20403,6 +21938,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-2"
@@ -20441,7 +21981,26 @@
       0.1005,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-2"
@@ -20480,7 +22039,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-2"
@@ -20518,6 +22096,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-2"
@@ -20556,7 +22139,26 @@
       0.1005,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-2"
@@ -20594,6 +22196,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-2"
@@ -20634,6 +22241,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-2"
@@ -20672,7 +22284,26 @@
       0.1005,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-2"
@@ -20711,7 +22342,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-2"
@@ -20749,6 +22399,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-2"
@@ -20787,7 +22442,26 @@
       0.1005,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-2"
@@ -20825,6 +22499,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-2"
@@ -20865,6 +22544,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-2"
@@ -20903,7 +22587,26 @@
       0.1005,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-2"
@@ -20942,7 +22645,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-2"
@@ -20980,6 +22702,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-2"
@@ -21018,7 +22745,26 @@
       0.1005,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-2"
@@ -21056,6 +22802,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-2"
@@ -21096,6 +22847,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-2"
@@ -21134,7 +22890,26 @@
       0.1005,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-2"
@@ -21173,7 +22948,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-2"
@@ -21211,6 +23005,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-2"
@@ -21249,7 +23048,26 @@
       0.1005,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-2"
@@ -21287,6 +23105,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-2"
@@ -21327,6 +23150,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-2"
@@ -21365,7 +23193,26 @@
       0.1005,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-2"
@@ -21404,7 +23251,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-2"
@@ -21442,6 +23308,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-2"
@@ -21480,7 +23351,26 @@
       0.1005,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-2"
@@ -21518,6 +23408,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-2"
@@ -21558,6 +23453,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-2"
@@ -21596,7 +23496,26 @@
       0.1005,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-2"
@@ -21635,7 +23554,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-2"
@@ -21673,6 +23611,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-2"
@@ -21711,7 +23654,26 @@
       0.1005,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-2"
@@ -21749,6 +23711,11 @@
      "layer": 110,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot"
+     ]
     }
    }
   },
@@ -21785,6 +23752,11 @@
      "layer": 111,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot-on"
+     ]
     }
    }
   },
@@ -25901,7 +27873,26 @@
       1.0,
       0.6
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-number"
+     ]
     }
    },
    "parent": "page-3"
@@ -25940,7 +27931,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-name"
+     ]
     }
    },
    "parent": "page-3"
@@ -25978,6 +27988,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-3"
@@ -26015,6 +28030,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-3"
@@ -26052,6 +28072,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-3"
@@ -26089,6 +28114,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-3"
@@ -26126,6 +28156,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-3"
@@ -26163,6 +28198,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-3"
@@ -26200,6 +28240,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-3"
@@ -26240,6 +28285,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-3"
@@ -26278,7 +28328,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-3"
@@ -26317,7 +28386,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-3"
@@ -26355,6 +28443,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-3"
@@ -26393,7 +28486,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-3"
@@ -26431,6 +28543,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-3"
@@ -26471,6 +28588,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-3"
@@ -26509,7 +28631,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-3"
@@ -26548,7 +28689,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-3"
@@ -26586,6 +28746,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-3"
@@ -26624,7 +28789,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-3"
@@ -26662,6 +28846,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-3"
@@ -26702,6 +28891,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-3"
@@ -26740,7 +28934,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-3"
@@ -26779,7 +28992,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-3"
@@ -26817,6 +29049,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-3"
@@ -26855,7 +29092,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-3"
@@ -26893,6 +29149,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-3"
@@ -26933,6 +29194,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-3"
@@ -26971,7 +29237,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-3"
@@ -27010,7 +29295,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-3"
@@ -27048,6 +29352,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-3"
@@ -27086,7 +29395,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-3"
@@ -27124,6 +29452,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-3"
@@ -27164,6 +29497,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-3"
@@ -27202,7 +29540,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-3"
@@ -27241,7 +29598,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-3"
@@ -27279,6 +29655,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-3"
@@ -27317,7 +29698,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-3"
@@ -27355,6 +29755,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-3"
@@ -27395,6 +29800,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-3"
@@ -27433,7 +29843,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-3"
@@ -27472,7 +29901,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-3"
@@ -27510,6 +29958,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-3"
@@ -27548,7 +30001,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-3"
@@ -27586,6 +30058,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-3"
@@ -27626,6 +30103,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-3"
@@ -27664,7 +30146,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-3"
@@ -27703,7 +30204,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-3"
@@ -27741,6 +30261,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-3"
@@ -27779,7 +30304,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-3"
@@ -27817,6 +30361,11 @@
      "layer": 110,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot"
+     ]
     }
    }
   },
@@ -27853,6 +30402,11 @@
      "layer": 111,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot-on"
+     ]
     }
    }
   },
@@ -32114,7 +34668,26 @@
       1.0,
       0.6
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-number"
+     ]
     }
    },
    "parent": "page-4"
@@ -32153,7 +34726,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-name"
+     ]
     }
    },
    "parent": "page-4"
@@ -32191,6 +34783,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-4"
@@ -32228,6 +34825,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-4"
@@ -32265,6 +34867,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-4"
@@ -32302,6 +34909,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-4"
@@ -32339,6 +34951,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-4"
@@ -32376,6 +34993,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-4"
@@ -32416,6 +35038,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-4"
@@ -32454,7 +35081,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-4"
@@ -32493,7 +35139,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-4"
@@ -32531,6 +35196,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-4"
@@ -32569,7 +35239,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-4"
@@ -32607,6 +35296,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-4"
@@ -32647,6 +35341,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-4"
@@ -32685,7 +35384,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-4"
@@ -32724,7 +35442,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-4"
@@ -32762,6 +35499,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-4"
@@ -32800,7 +35542,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-4"
@@ -32838,6 +35599,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-4"
@@ -32878,6 +35644,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-4"
@@ -32916,7 +35687,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-4"
@@ -32955,7 +35745,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-4"
@@ -32993,6 +35802,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-4"
@@ -33031,7 +35845,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-4"
@@ -33069,6 +35902,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-4"
@@ -33109,6 +35947,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-4"
@@ -33147,7 +35990,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-4"
@@ -33186,7 +36048,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-4"
@@ -33224,6 +36105,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-4"
@@ -33262,7 +36148,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-4"
@@ -33300,6 +36205,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-4"
@@ -33340,6 +36250,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-4"
@@ -33378,7 +36293,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-4"
@@ -33417,7 +36351,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-4"
@@ -33455,6 +36408,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-4"
@@ -33493,7 +36451,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-4"
@@ -33531,6 +36508,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-4"
@@ -33571,6 +36553,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-4"
@@ -33609,7 +36596,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-4"
@@ -33648,7 +36654,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-4"
@@ -33686,6 +36711,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-4"
@@ -33724,7 +36754,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-4"
@@ -33762,6 +36811,11 @@
      "layer": 110,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot"
+     ]
     }
    }
   },
@@ -33798,6 +36852,11 @@
      "layer": 111,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot-on"
+     ]
     }
    }
   },
@@ -38187,7 +41246,26 @@
       1.0,
       0.6
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-number"
+     ]
     }
    },
    "parent": "page-5"
@@ -38226,7 +41304,26 @@
       0.5225,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-name"
+     ]
     }
    },
    "parent": "page-5"
@@ -38264,6 +41361,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-5"
@@ -38301,6 +41403,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-5"
@@ -38338,6 +41445,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-5"
@@ -38375,6 +41487,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-5"
@@ -38412,6 +41529,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-5"
@@ -38452,6 +41574,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-5"
@@ -38490,7 +41617,26 @@
       0.5225,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-5"
@@ -38529,7 +41675,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-5"
@@ -38567,6 +41732,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-5"
@@ -38605,7 +41775,26 @@
       0.5225,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-5"
@@ -38643,6 +41832,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-5"
@@ -38683,6 +41877,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-5"
@@ -38721,7 +41920,26 @@
       0.5225,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-5"
@@ -38760,7 +41978,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-5"
@@ -38798,6 +42035,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-5"
@@ -38836,7 +42078,26 @@
       0.5225,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-5"
@@ -38874,6 +42135,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-5"
@@ -38914,6 +42180,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-5"
@@ -38952,7 +42223,26 @@
       0.5225,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-5"
@@ -38991,7 +42281,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-5"
@@ -39029,6 +42338,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-5"
@@ -39067,7 +42381,26 @@
       0.5225,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-5"
@@ -39105,6 +42438,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-5"
@@ -39145,6 +42483,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-5"
@@ -39183,7 +42526,26 @@
       0.5225,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-5"
@@ -39222,7 +42584,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-5"
@@ -39260,6 +42641,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-5"
@@ -39298,7 +42684,26 @@
       0.5225,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-5"
@@ -39336,6 +42741,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-5"
@@ -39376,6 +42786,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-5"
@@ -39414,7 +42829,26 @@
       0.5225,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-5"
@@ -39453,7 +42887,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-5"
@@ -39491,6 +42944,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-5"
@@ -39529,7 +42987,26 @@
       0.5225,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-5"
@@ -39567,6 +43044,11 @@
      "layer": 110,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot"
+     ]
     }
    }
   },
@@ -39603,6 +43085,11 @@
      "layer": 111,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot-on"
+     ]
     }
    }
   },
@@ -42510,7 +45997,26 @@
       1.0,
       0.6
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-number"
+     ]
     }
    },
    "parent": "page-6"
@@ -42549,7 +46055,26 @@
       0.6921,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-name"
+     ]
     }
    },
    "parent": "page-6"
@@ -42587,6 +46112,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-6"
@@ -42624,6 +46154,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-6"
@@ -42661,6 +46196,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-6"
@@ -42701,6 +46241,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-6"
@@ -42739,7 +46284,26 @@
       0.6921,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-6"
@@ -42778,7 +46342,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-6"
@@ -42816,6 +46399,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-6"
@@ -42854,7 +46442,26 @@
       0.6921,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-6"
@@ -42892,6 +46499,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-6"
@@ -42932,6 +46544,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-6"
@@ -42970,7 +46587,26 @@
       0.6921,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-6"
@@ -43009,7 +46645,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-6"
@@ -43047,6 +46702,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-6"
@@ -43085,7 +46745,26 @@
       0.6921,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-6"
@@ -43123,6 +46802,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-6"
@@ -43163,6 +46847,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-6"
@@ -43201,7 +46890,26 @@
       0.6921,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-6"
@@ -43240,7 +46948,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-6"
@@ -43278,6 +47005,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-6"
@@ -43316,7 +47048,26 @@
       0.6921,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-6"
@@ -43354,6 +47105,11 @@
      "layer": 110,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot"
+     ]
     }
    }
   },
@@ -43390,6 +47146,11 @@
      "layer": 111,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot-on"
+     ]
     }
    }
   },
@@ -46741,7 +50502,26 @@
       1.0,
       0.6
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-number"
+     ]
     }
    },
    "parent": "page-7"
@@ -46780,7 +50560,26 @@
       0.89,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-name"
+     ]
     }
    },
    "parent": "page-7"
@@ -46818,6 +50617,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-7"
@@ -46855,6 +50659,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-7"
@@ -46895,6 +50704,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-7"
@@ -46933,7 +50747,26 @@
       0.89,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-7"
@@ -46972,7 +50805,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-7"
@@ -47010,6 +50862,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-7"
@@ -47048,7 +50905,26 @@
       0.89,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-7"
@@ -47086,6 +50962,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-7"
@@ -47126,6 +51007,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-7"
@@ -47164,7 +51050,26 @@
       0.89,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-7"
@@ -47203,7 +51108,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-7"
@@ -47241,6 +51165,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-7"
@@ -47279,7 +51208,26 @@
       0.89,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-7"
@@ -47317,6 +51265,11 @@
      "layer": 110,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot"
+     ]
     }
    }
   },
@@ -47353,6 +51306,11 @@
      "layer": 111,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot-on"
+     ]
     }
    }
   },
@@ -52070,7 +56028,26 @@
       1.0,
       0.6
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-number"
+     ]
     }
    },
    "parent": "page-8"
@@ -52109,7 +56086,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-name"
+     ]
     }
    },
    "parent": "page-8"
@@ -52147,6 +56143,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-8"
@@ -52184,6 +56185,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-8"
@@ -52221,6 +56227,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-8"
@@ -52258,6 +56269,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-8"
@@ -52298,6 +56314,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-8"
@@ -52336,7 +56357,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-8"
@@ -52375,7 +56415,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-8"
@@ -52413,6 +56472,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-8"
@@ -52451,7 +56515,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-8"
@@ -52489,6 +56572,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-8"
@@ -52529,6 +56617,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-8"
@@ -52567,7 +56660,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-8"
@@ -52606,7 +56718,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-8"
@@ -52644,6 +56775,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-8"
@@ -52682,7 +56818,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-8"
@@ -52720,6 +56875,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-8"
@@ -52760,6 +56920,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-8"
@@ -52798,7 +56963,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-8"
@@ -52837,7 +57021,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-8"
@@ -52875,6 +57078,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-8"
@@ -52913,7 +57121,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-8"
@@ -52951,6 +57178,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-8"
@@ -52991,6 +57223,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-8"
@@ -53029,7 +57266,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-8"
@@ -53068,7 +57324,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-8"
@@ -53106,6 +57381,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-8"
@@ -53144,7 +57424,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-8"
@@ -53182,6 +57481,11 @@
      "layer": 110,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot"
+     ]
     }
    }
   },
@@ -53218,6 +57522,11 @@
      "layer": 111,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot-on"
+     ]
     }
    }
   },
@@ -57941,7 +62250,26 @@
       1.0,
       0.6
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-number"
+     ]
     }
    },
    "parent": "page-9"
@@ -57980,7 +62308,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-name"
+     ]
     }
    },
    "parent": "page-9"
@@ -58018,6 +62365,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-9"
@@ -58055,6 +62407,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-9"
@@ -58092,6 +62449,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-9"
@@ -58129,6 +62491,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-9"
@@ -58166,6 +62533,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-9"
@@ -58206,6 +62578,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-9"
@@ -58244,7 +62621,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-9"
@@ -58283,7 +62679,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-9"
@@ -58321,6 +62736,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-9"
@@ -58359,7 +62779,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-9"
@@ -58397,6 +62836,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-9"
@@ -58437,6 +62881,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-9"
@@ -58475,7 +62924,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-9"
@@ -58514,7 +62982,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-9"
@@ -58552,6 +63039,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-9"
@@ -58590,7 +63082,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-9"
@@ -58628,6 +63139,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-9"
@@ -58668,6 +63184,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-9"
@@ -58706,7 +63227,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-9"
@@ -58745,7 +63285,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-9"
@@ -58783,6 +63342,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-9"
@@ -58821,7 +63385,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-9"
@@ -58859,6 +63442,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-9"
@@ -58899,6 +63487,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-9"
@@ -58937,7 +63530,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-9"
@@ -58976,7 +63588,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-9"
@@ -59014,6 +63645,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-9"
@@ -59052,7 +63688,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-9"
@@ -59090,6 +63745,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-9"
@@ -59130,6 +63790,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-9"
@@ -59168,7 +63833,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-9"
@@ -59207,7 +63891,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-9"
@@ -59245,6 +63948,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-9"
@@ -59283,7 +63991,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-9"
@@ -59321,6 +64048,11 @@
      "layer": 110,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot"
+     ]
     }
    }
   },
@@ -59357,6 +64089,11 @@
      "layer": 111,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot-on"
+     ]
     }
    }
   },
@@ -64208,7 +68945,26 @@
       1.0,
       0.6
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-number"
+     ]
     }
    },
    "parent": "page-10"
@@ -64247,7 +69003,26 @@
       0.3801,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-name"
+     ]
     }
    },
    "parent": "page-10"
@@ -64285,6 +69060,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-10"
@@ -64322,6 +69102,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-10"
@@ -64359,6 +69144,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-10"
@@ -64396,6 +69186,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-10"
@@ -64436,6 +69231,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-10"
@@ -64474,7 +69274,26 @@
       0.3801,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-10"
@@ -64513,7 +69332,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-10"
@@ -64551,6 +69389,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-10"
@@ -64589,7 +69432,26 @@
       0.3801,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-10"
@@ -64627,6 +69489,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-10"
@@ -64667,6 +69534,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-10"
@@ -64705,7 +69577,26 @@
       0.3801,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-10"
@@ -64744,7 +69635,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-10"
@@ -64782,6 +69692,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-10"
@@ -64820,7 +69735,26 @@
       0.3801,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-10"
@@ -64858,6 +69792,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-10"
@@ -64898,6 +69837,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-10"
@@ -64936,7 +69880,26 @@
       0.3801,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-10"
@@ -64975,7 +69938,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-10"
@@ -65013,6 +69995,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-10"
@@ -65051,7 +70038,26 @@
       0.3801,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-10"
@@ -65089,6 +70095,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-10"
@@ -65129,6 +70140,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-10"
@@ -65167,7 +70183,26 @@
       0.3801,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-10"
@@ -65206,7 +70241,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-10"
@@ -65244,6 +70298,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-10"
@@ -65282,7 +70341,26 @@
       0.3801,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-10"
@@ -65320,6 +70398,11 @@
      "layer": 110,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot"
+     ]
     }
    }
   },
@@ -65356,6 +70439,11 @@
      "layer": 111,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot-on"
+     ]
     }
    }
   },
@@ -70047,7 +75135,26 @@
       1.0,
       0.6
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-number"
+     ]
     }
    },
    "parent": "page-11"
@@ -70086,7 +75193,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-name"
+     ]
     }
    },
    "parent": "page-11"
@@ -70124,6 +75250,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-11"
@@ -70161,6 +75292,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-11"
@@ -70198,6 +75334,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-11"
@@ -70235,6 +75376,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-11"
@@ -70275,6 +75421,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-11"
@@ -70313,7 +75464,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-11"
@@ -70352,7 +75522,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-11"
@@ -70390,6 +75579,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-11"
@@ -70428,7 +75622,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-11"
@@ -70466,6 +75679,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-11"
@@ -70506,6 +75724,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-11"
@@ -70544,7 +75767,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-11"
@@ -70583,7 +75825,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-11"
@@ -70621,6 +75882,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-11"
@@ -70659,7 +75925,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-11"
@@ -70697,6 +75982,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-11"
@@ -70737,6 +76027,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-11"
@@ -70775,7 +76070,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-11"
@@ -70814,7 +76128,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-11"
@@ -70852,6 +76185,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-11"
@@ -70890,7 +76228,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-11"
@@ -70928,6 +76285,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-11"
@@ -70968,6 +76330,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-11"
@@ -71006,7 +76373,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-11"
@@ -71045,7 +76431,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-11"
@@ -71083,6 +76488,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-11"
@@ -71121,7 +76531,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-11"
@@ -71159,6 +76588,11 @@
      "layer": 110,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot"
+     ]
     }
    }
   },
@@ -71195,6 +76629,11 @@
      "layer": 111,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot-on"
+     ]
     }
    }
   },
@@ -74878,7 +80317,26 @@
       1.0,
       0.6
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-number"
+     ]
     }
    },
    "parent": "page-12"
@@ -74917,7 +80375,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-name"
+     ]
     }
    },
    "parent": "page-12"
@@ -74955,6 +80432,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-12"
@@ -74992,6 +80474,11 @@
      "layer": 104,
      "corner_radius": 0.0,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
     }
    },
    "parent": "page-12"
@@ -75029,6 +80516,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-12"
@@ -75069,6 +80561,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-12"
@@ -75107,7 +80604,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-12"
@@ -75146,7 +80662,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-12"
@@ -75184,6 +80719,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-12"
@@ -75222,7 +80762,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-12"
@@ -75260,6 +80819,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-12"
@@ -75300,6 +80864,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-12"
@@ -75338,7 +80907,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-12"
@@ -75377,7 +80965,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-12"
@@ -75415,6 +81022,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-12"
@@ -75453,7 +81065,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-12"
@@ -75491,6 +81122,11 @@
      "layer": 106,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
     }
    },
    "parent": "page-12"
@@ -75531,6 +81167,11 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
     }
    },
    "parent": "page-12"
@@ -75569,7 +81210,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
     }
    },
    "parent": "page-12"
@@ -75608,7 +81268,26 @@
       0.0732,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
     }
    },
    "parent": "page-12"
@@ -75646,6 +81325,11 @@
      "layer": 122,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
     }
    },
    "parent": "page-12"
@@ -75684,7 +81368,26 @@
       1.0,
       1.0
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
     }
    },
    "parent": "page-12"
@@ -75722,6 +81425,11 @@
      "layer": 110,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot"
+     ]
     }
    }
   },
@@ -75758,6 +81466,11 @@
      "layer": 111,
      "corner_radius": 0.5,
      "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot-on"
+     ]
     }
    }
   },
@@ -75795,7 +81508,26 @@
       1.0,
       0.8
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-detail"
+     ]
     }
    }
   },
@@ -75835,6 +81567,19 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "sindri.ui.layout": {
+     "direction": "row",
+     "spacing": 0.0,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "button",
+      "arrow",
+      "back"
+     ]
     }
    }
   },
@@ -75843,8 +81588,8 @@
    "name": "Back Page Label",
    "transform_3d": {
     "position": [
-     -0.5,
-     0.05,
+     0,
+     0,
      0
     ],
     "rotation": [
@@ -75854,8 +81599,8 @@
      1.0
     ],
     "scale": [
-     1.0,
-     1.0,
+     0.09,
+     0.14,
      1.0
     ]
    },
@@ -75872,9 +81617,31 @@
       1.0,
       0.9
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "button-label",
+      "arrow-label",
+      "back-label"
+     ]
     }
-   }
+   },
+   "parent": "back-page"
   },
   {
    "id": "next-page",
@@ -75912,6 +81679,19 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "sindri.ui.layout": {
+     "direction": "row",
+     "spacing": 0.0,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "button",
+      "arrow",
+      "forward"
+     ]
     }
    }
   },
@@ -75920,8 +81700,8 @@
    "name": "Next Page Label",
    "transform_3d": {
     "position": [
-     0.5,
-     0.05,
+     0,
+     0,
      0
     ],
     "rotation": [
@@ -75931,8 +81711,8 @@
      1.0
     ],
     "scale": [
-     1.0,
-     1.0,
+     0.09,
+     0.14,
      1.0
     ]
    },
@@ -75949,9 +81729,31 @@
       1.0,
       0.9
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "button-label",
+      "arrow-label",
+      "forward-label"
+     ]
     }
-   }
+   },
+   "parent": "next-page"
   },
   {
    "id": "play-button",
@@ -75989,6 +81791,19 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "sindri.ui.layout": {
+     "direction": "row",
+     "spacing": 0.0,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "button",
+      "primary",
+      "play"
+     ]
     }
    }
   },
@@ -75998,7 +81813,7 @@
    "transform_3d": {
     "position": [
      0,
-     -0.76,
+     0,
      0
     ],
     "rotation": [
@@ -76008,8 +81823,8 @@
      1.0
     ],
     "scale": [
-     1.0,
-     1.0,
+     0.4,
+     0.14,
      1.0
     ]
    },
@@ -76026,9 +81841,31 @@
       1.0,
       0.9
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "button-label",
+      "primary-label",
+      "play-label"
+     ]
     }
-   }
+   },
+   "parent": "play-button"
   }
  ]
 }

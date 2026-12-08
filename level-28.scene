@@ -22689,6 +22689,17 @@
      "layer": 110,
      "corner_radius": 0.25,
      "anchor": "center"
+    },
+    "sindri.ui.layout": {
+     "direction": "column",
+     "spacing": 0.0,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "top-card"
+     ]
     }
    }
   },
@@ -22698,7 +22709,7 @@
    "transform_3d": {
     "position": [
      0,
-     0.91,
+     0,
      0
     ],
     "rotation": [
@@ -22708,8 +22719,8 @@
      1.0
     ],
     "scale": [
-     1.0,
-     1.0,
+     0.66,
+     0.07,
      1.0
     ]
    },
@@ -22726,17 +22737,37 @@
       1.0,
       1.0
      ],
-     "layer": 120
+     "layer": 120,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "level-title"
+     ]
     }
-   }
+   },
+   "parent": "top-panel"
   },
   {
-   "id": "star-count",
-   "name": "Star Count",
+   "id": "stat-row",
+   "name": "Stat Row",
    "transform_3d": {
     "position": [
-     -0.15,
-     0.8,
+     0,
+     0,
      0
     ],
     "rotation": [
@@ -22746,8 +22777,56 @@
      1.0
     ],
     "scale": [
-     1.0,
-     1.0,
+     0.66,
+     0.06,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "layer": 110,
+     "corner_radius": 0.25,
+     "anchor": "center"
+    },
+    "sindri.ui.layout": {
+     "direction": "row",
+     "spacing": 0.0,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stat-row"
+     ]
+    }
+   },
+   "parent": "top-panel"
+  },
+  {
+   "id": "star-count",
+   "name": "Star Count",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.3,
+     0.06,
      1.0
     ]
    },
@@ -22764,17 +22843,38 @@
       0.0732,
       1.0
      ],
-     "layer": 120
+     "layer": 120,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stat",
+      "stars"
+     ]
     }
-   }
+   },
+   "parent": "stat-row"
   },
   {
    "id": "rocket-count",
    "name": "Rocket Count",
    "transform_3d": {
     "position": [
-     0.16,
-     0.8,
+     0,
+     0,
      0
     ],
     "rotation": [
@@ -22784,8 +22884,8 @@
      1.0
     ],
     "scale": [
-     1.0,
-     1.0,
+     0.3,
+     0.06,
      1.0
     ]
    },
@@ -22802,9 +22902,30 @@
       0.7874,
       1.0
      ],
-     "layer": 120
+     "layer": 120,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stat",
+      "rockets"
+     ]
     }
-   }
+   },
+   "parent": "stat-row"
   },
   {
    "id": "message",
@@ -22822,8 +22943,8 @@
      1.0
     ],
     "scale": [
-     1.0,
-     1.0,
+     1.6,
+     0.07,
      1.0
     ]
    },
@@ -22840,7 +22961,26 @@
       1.0,
       1.0
      ],
-     "layer": 120
+     "layer": 120,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "message"
+     ]
     }
    }
   },
@@ -22860,8 +23000,8 @@
      1.0
     ],
     "scale": [
-     1.0,
-     1.0,
+     0.8,
+     0.07,
      1.0
     ]
    },
@@ -22878,7 +23018,26 @@
       0.0732,
       1.0
      ],
-     "layer": 120
+     "layer": 120,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "clock"
+     ]
     }
    }
   },
@@ -22898,8 +23057,8 @@
      1.0
     ],
     "scale": [
-     1.0,
-     1.0,
+     1.6,
+     0.04,
      1.0
     ]
    },
@@ -22916,7 +23075,26 @@
       0.5225,
       1.0
      ],
-     "layer": 120
+     "layer": 120,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "debug"
+     ]
     }
    }
   },
@@ -22956,6 +23134,19 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "sindri.ui.layout": {
+     "direction": "row",
+     "spacing": 0.0,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "button",
+      "corner",
+      "menu"
+     ]
     }
    }
   },
@@ -22964,8 +23155,8 @@
    "name": "Menu Button Label",
    "transform_3d": {
     "position": [
-     -0.46,
-     0.9,
+     0,
+     0,
      0
     ],
     "rotation": [
@@ -22975,8 +23166,8 @@
      1.0
     ],
     "scale": [
-     1.0,
-     1.0,
+     0.14,
+     0.1,
      1.0
     ]
    },
@@ -22993,9 +23184,31 @@
       1.0,
       0.9
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "button-label",
+      "corner-label",
+      "menu-label"
+     ]
     }
-   }
+   },
+   "parent": "menu-button"
   },
   {
    "id": "restart-button",
@@ -23033,6 +23246,19 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "sindri.ui.layout": {
+     "direction": "row",
+     "spacing": 0.0,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "button",
+      "corner",
+      "restart"
+     ]
     }
    }
   },
@@ -23041,8 +23267,8 @@
    "name": "Restart Button Label",
    "transform_3d": {
     "position": [
-     0.46,
-     0.9,
+     0,
+     0,
      0
     ],
     "rotation": [
@@ -23052,8 +23278,8 @@
      1.0
     ],
     "scale": [
-     1.0,
-     1.0,
+     0.14,
+     0.1,
      1.0
     ]
    },
@@ -23070,9 +23296,31 @@
       1.0,
       0.9
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "button-label",
+      "corner-label",
+      "restart-label"
+     ]
     }
-   }
+   },
+   "parent": "restart-button"
   },
   {
    "id": "left-button",
@@ -23110,6 +23358,19 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "sindri.ui.layout": {
+     "direction": "row",
+     "spacing": 0.0,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "button",
+      "pad",
+      "left"
+     ]
     }
    }
   },
@@ -23118,8 +23379,8 @@
    "name": "Left Button Label",
    "transform_3d": {
     "position": [
-     -0.42,
-     -0.82,
+     0,
+     0,
      0
     ],
     "rotation": [
@@ -23129,8 +23390,8 @@
      1.0
     ],
     "scale": [
-     1.0,
-     1.0,
+     0.2,
+     0.2,
      1.0
     ]
    },
@@ -23147,9 +23408,31 @@
       1.0,
       0.9
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "button-label",
+      "pad-label",
+      "left-label"
+     ]
     }
-   }
+   },
+   "parent": "left-button"
   },
   {
    "id": "right-button",
@@ -23187,6 +23470,19 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "sindri.ui.layout": {
+     "direction": "row",
+     "spacing": 0.0,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "button",
+      "pad",
+      "right"
+     ]
     }
    }
   },
@@ -23195,8 +23491,8 @@
    "name": "Right Button Label",
    "transform_3d": {
     "position": [
-     -0.16,
-     -0.82,
+     0,
+     0,
      0
     ],
     "rotation": [
@@ -23206,8 +23502,8 @@
      1.0
     ],
     "scale": [
-     1.0,
-     1.0,
+     0.2,
+     0.2,
      1.0
     ]
    },
@@ -23224,9 +23520,31 @@
       1.0,
       0.9
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "button-label",
+      "pad-label",
+      "right-label"
+     ]
     }
-   }
+   },
+   "parent": "right-button"
   },
   {
    "id": "jump-button",
@@ -23264,6 +23582,19 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "sindri.ui.layout": {
+     "direction": "row",
+     "spacing": 0.0,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "button",
+      "primary",
+      "jump"
+     ]
     }
    }
   },
@@ -23272,8 +23603,8 @@
    "name": "Jump Button Label",
    "transform_3d": {
     "position": [
-     0.32,
-     -0.82,
+     0,
+     0,
      0
     ],
     "rotation": [
@@ -23283,8 +23614,8 @@
      1.0
     ],
     "scale": [
-     1.0,
-     1.0,
+     0.36,
+     0.2,
      1.0
     ]
    },
@@ -23301,9 +23632,31 @@
       1.0,
       0.9
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "button-label",
+      "primary-label",
+      "jump-label"
+     ]
     }
-   }
+   },
+   "parent": "jump-button"
   },
   {
    "id": "out-button",
@@ -23341,6 +23694,19 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "sindri.ui.layout": {
+     "direction": "row",
+     "spacing": 0.0,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "button",
+      "small",
+      "out"
+     ]
     }
    }
   },
@@ -23349,8 +23715,8 @@
    "name": "Out Button Label",
    "transform_3d": {
     "position": [
-     0.32,
-     -0.6,
+     0,
+     0,
      0
     ],
     "rotation": [
@@ -23360,8 +23726,8 @@
      1.0
     ],
     "scale": [
-     1.0,
-     1.0,
+     0.2,
+     0.1,
      1.0
     ]
    },
@@ -23378,9 +23744,31 @@
       1.0,
       0.9
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "button-label",
+      "small-label",
+      "out-label"
+     ]
     }
-   }
+   },
+   "parent": "out-button"
   },
   {
    "id": "less-button",
@@ -23418,6 +23806,19 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "sindri.ui.layout": {
+     "direction": "row",
+     "spacing": 0.0,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "button",
+      "small",
+      "less"
+     ]
     }
    }
   },
@@ -23426,8 +23827,8 @@
    "name": "Less Button Label",
    "transform_3d": {
     "position": [
-     -0.42,
-     -0.6,
+     0,
+     0,
      0
     ],
     "rotation": [
@@ -23437,8 +23838,8 @@
      1.0
     ],
     "scale": [
-     1.0,
-     1.0,
+     0.2,
+     0.1,
      1.0
     ]
    },
@@ -23455,9 +23856,31 @@
       1.0,
       0.9
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "button-label",
+      "small-label",
+      "less-label"
+     ]
     }
-   }
+   },
+   "parent": "less-button"
   },
   {
    "id": "more-button",
@@ -23495,6 +23918,19 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "sindri.ui.layout": {
+     "direction": "row",
+     "spacing": 0.0,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "button",
+      "small",
+      "more"
+     ]
     }
    }
   },
@@ -23503,8 +23939,8 @@
    "name": "More Button Label",
    "transform_3d": {
     "position": [
-     -0.16,
-     -0.6,
+     0,
+     0,
      0
     ],
     "rotation": [
@@ -23514,8 +23950,8 @@
      1.0
     ],
     "scale": [
-     1.0,
-     1.0,
+     0.2,
+     0.1,
      1.0
     ]
    },
@@ -23532,9 +23968,31 @@
       1.0,
       0.9
      ],
-     "layer": 121
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "button-label",
+      "small-label",
+      "more-label"
+     ]
     }
-   }
+   },
+   "parent": "more-button"
   },
   {
    "id": "power-label",
@@ -23552,8 +24010,8 @@
      1.0
     ],
     "scale": [
-     1.0,
-     1.0,
+     0.5,
+     0.05,
      1.0
     ]
    },
@@ -23570,7 +24028,26 @@
       0.1329,
       1.0
      ],
-     "layer": 120
+     "layer": 120,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "power"
+     ]
     }
    }
   },
@@ -23630,6 +24107,17 @@
      "layer": 130,
      "corner_radius": 0.12,
      "anchor": "center"
+    },
+    "sindri.ui.layout": {
+     "direction": "column",
+     "spacing": 0.03,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "done-card"
+     ]
     }
    },
    "parent": "done-panel"
@@ -23640,7 +24128,7 @@
    "transform_3d": {
     "position": [
      0,
-     0.3,
+     0,
      0
     ],
     "rotation": [
@@ -23651,7 +24139,7 @@
     ],
     "scale": [
      1.0,
-     1.0,
+     0.09,
      1.0
     ]
    },
@@ -23668,10 +24156,29 @@
       0.0732,
       1.0
      ],
-     "layer": 131
+     "layer": 131,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "done-title"
+     ]
     }
    },
-   "parent": "done-panel"
+   "parent": "done-back"
   },
   {
    "id": "done-detail",
@@ -23679,7 +24186,7 @@
    "transform_3d": {
     "position": [
      0,
-     0.17,
+     0,
      0
     ],
     "rotation": [
@@ -23690,7 +24197,7 @@
     ],
     "scale": [
      1.0,
-     1.0,
+     0.06,
      1.0
     ]
    },
@@ -23707,18 +24214,85 @@
       1.0,
       1.0
      ],
-     "layer": 131
+     "layer": 131,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "done-detail"
+     ]
     }
    },
-   "parent": "done-panel"
+   "parent": "done-back"
+  },
+  {
+   "id": "done-actions",
+   "name": "Done Actions",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     0.14,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "layer": 131,
+     "corner_radius": 0.25,
+     "anchor": "center"
+    },
+    "sindri.ui.layout": {
+     "direction": "row",
+     "spacing": 0.08,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "done-actions"
+     ]
+    }
+   },
+   "parent": "done-back"
   },
   {
    "id": "retry-button",
    "name": "Retry Button",
    "transform_3d": {
     "position": [
-     -0.2,
-     -0.02,
+     0,
+     0,
      0
     ],
     "rotation": [
@@ -23748,17 +24322,30 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "sindri.ui.layout": {
+     "direction": "row",
+     "spacing": 0.0,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "button",
+      "secondary",
+      "done-button"
+     ]
     }
    },
-   "parent": "done-panel"
+   "parent": "done-actions"
   },
   {
    "id": "retry-button-label",
    "name": "Retry Button Label",
    "transform_3d": {
     "position": [
-     -0.2,
-     -0.02,
+     0,
+     0,
      0
     ],
     "rotation": [
@@ -23768,8 +24355,8 @@
      1.0
     ],
     "scale": [
-     1.0,
-     1.0,
+     0.32,
+     0.12,
      1.0
     ]
    },
@@ -23784,20 +24371,41 @@
       1.0,
       1.0,
       1.0,
-      1.0
+      0.9
      ],
-     "layer": 133
+     "layer": 143,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "button-label",
+      "secondary-label",
+      "done-button-label"
+     ]
     }
    },
-   "parent": "done-panel"
+   "parent": "retry-button"
   },
   {
    "id": "next-button",
    "name": "Next Button",
    "transform_3d": {
     "position": [
-     0.2,
-     -0.02,
+     0,
+     0,
      0
     ],
     "rotation": [
@@ -23827,17 +24435,30 @@
     },
     "sindri.ui.button": {
      "label": ""
+    },
+    "sindri.ui.layout": {
+     "direction": "row",
+     "spacing": 0.0,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "button",
+      "primary",
+      "done-button"
+     ]
     }
    },
-   "parent": "done-panel"
+   "parent": "done-actions"
   },
   {
    "id": "next-button-label",
    "name": "Next Button Label",
    "transform_3d": {
     "position": [
-     0.2,
-     -0.02,
+     0,
+     0,
      0
     ],
     "rotation": [
@@ -23847,8 +24468,8 @@
      1.0
     ],
     "scale": [
-     1.0,
-     1.0,
+     0.32,
+     0.12,
      1.0
     ]
    },
@@ -23863,12 +24484,33 @@
       1.0,
       1.0,
       1.0,
-      1.0
+      0.9
      ],
-     "layer": 133
+     "layer": 143,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "button-label",
+      "primary-label",
+      "done-button-label"
+     ]
     }
    },
-   "parent": "done-panel"
+   "parent": "next-button"
   }
  ]
 }

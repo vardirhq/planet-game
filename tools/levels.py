@@ -64,6 +64,8 @@ pushes rockets away instead of pulling them.
 
 A planet with `recoil` (and a `slide` track) is kicked to the other end of
 its track whenever a rocket launched from it lands safely somewhere else.
+A boss with a `slide` flinches to the other end of its track at each hit,
+carrying its `rider` (a body marked `ridden`, with the same track) along.
 
 A `rush` level gives that many seconds to get home, counted on the real
 clock, aiming and all; then home flies off and the level starts again.
@@ -1013,6 +1015,24 @@ LEVELS = [
         solution=[(0, 0), (1, 24), (2, 18)],
         space_stars=[(0, 0.5), (1, 0.5), (2, 0.5)],
     ),
+    dict(
+        title="Flinch",
+        hint="Flinch has home inside! Every hit makes it jump away along its track",
+        # A boss on a track: each sore spot hit kicks it to the other end,
+        # home and all, so every shot needs a new aim.
+        bodies=[body(0, 0, 2.0, GREEN),
+                body(12.0, 0, 4.0, PURPLE, hollow=True, door=180, door_width=60,
+                     spots=[180, 135, 225], slide=(14, 8), rider=2),
+                body(12.0, 0, 1.5, HOME, slide=(14, 8), ridden=True)],
+        start=(0, 150),
+        home=2,
+        launchers=[dict(body=0, deg=0, power=5.0)],
+        needs_flips=True,
+        walk_stars=[(0, 100), (0, 250)],
+        solution=[(0, 0), (0, -81), (0, 53), (0, -48)],
+        hits={0: 0, 1: 1, 2: 2},
+        space_stars=[(3, 0.45)],
+    ),
 ]
 
 
@@ -1085,7 +1105,7 @@ WORLD_LEVELS = [
           nebulae=[(1.0, 0.4, 0.6), (0.4, 0.7, 1.0), (1.0, 0.8, 0.3)],
           galaxies=(1.0, 0.8, 0.9), looks={})),
     ("Kickback", (1.0, 0.4, 0.3), [
-        "Kickback", "Push Off", "Ping Pong"],
+        "Kickback", "Push Off", "Ping Pong", "Flinch"],
      dict(space=(0.08, 0.03, 0.03),
           nebulae=[(1.0, 0.35, 0.25), (0.95, 0.6, 0.2), (0.6, 0.25, 0.4)],
           galaxies=(1.0, 0.8, 0.7), looks={})),

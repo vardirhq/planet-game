@@ -181,6 +181,9 @@ the other end of its track.
   heavy blue world kicks it into place to bend that shot home.
 - 11-3 **Ping Pong**: two recoil worlds. Hop from one to the other and back,
   and each kick clears a little more of the way home.
+- 11-4 **Flinch** (boss): a creature on a track with home inside. Each sore
+  spot hit makes it jump to the other end of its track, home and all, so every
+  shot needs a new aim.
 
 Each world has its own sky: purple-blue for the Cradle, warm dusty gold for
 Moving Day, deep teal with green aurorae for the Odd Worlds, violet

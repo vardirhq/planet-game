@@ -92,3 +92,11 @@ run "level 45: Shark!" level-45.scene \
     "wait:0.3 place:hero=0.000,2.600 wait:0.4 place:hero=-0.889,-2.443 wait:0.4 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 hold:D wait:0.1333 release:D key:Space wait:1.83 expect:won=1 expect:stars=3 wait:1.5 shot"
 run "level 46: Lure" level-46.scene \
     "wait:0.3 place:hero=-0.889,-2.443 wait:0.4 place:hero=-1.225,2.122 wait:0.4 key:Space wait:0.2 hold:D wait:0.9667 release:D key:Space wait:1.35 place:hero=0.000,11.505 wait:0.4 place:hero=3.150,9.600 wait:0.4 key:Space wait:0.2 hold:D wait:0.6667 release:D key:Space wait:2.25 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 47: Last Bus" level-47.scene \
+    "wait:0.3 place:hero=0.000,2.600 wait:0.4 place:hero=-0.889,-2.443 wait:0.4 place:hero=2.413,0.425 wait:0.4 key:Space wait:0.2 key:Space wait:1.70 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 48: Hop To It" level-48.scene \
+    "wait:0.3 place:hero=-1.839,-1.543 wait:0.4 place:hero=1.446,1.724 wait:0.4 key:Space wait:0.2 hold:D wait:0.2667 release:D key:Space wait:1.17 place:hero=7.417,3.811 wait:0.4 key:Space wait:0.2 key:Space wait:1.22 place:hero=13.189,1.417 wait:0.4 key:Space wait:0.2 hold:D wait:0.3167 release:D key:Space wait:1.15 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 49: Tick Tock" level-49.scene \
+    "wait:0.3 place:hero=2.302,-0.838 wait:0.4 key:Space wait:0.2 hold:D wait:1.4167 release:D key:Space wait:2.32 place:hero=8.530,-0.797 wait:0.4 key:Space wait:0.2 hold:D wait:0.2833 release:D key:Space wait:1.72 expect:won=1 expect:stars=1 wait:1.5 shot"
+run "level 50: Express" level-50.scene \
+    "wait:0.3 place:hero=-0.486,2.757 wait:0.4 place:hero=6.775,2.035 wait:0.4 key:Space wait:0.2 wait:1.7 place:hero=2.650,0.000 wait:0.4 key:Space wait:0.2 hold:A wait:0.2333 release:A key:Space wait:2.07 expect:won=1 expect:stars=2 wait:1.5 shot"

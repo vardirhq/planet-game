@@ -97,6 +97,21 @@ def star(s, id, x, y):
           spin=script("scripts/world.decay", "Spinner"))
 
 
+def clock(s, id, x, y):
+    """A pocket clock floating in space: worth extra seconds on a rush level."""
+    c = s.add(id, "Clock", transform(x, y, 0.0, 0.9, 0.9), tags=["clock"],
+              look=shape("ellipse", (1.0, 0.97, 0.88), (0.95, 0.55, 0.2), 0.14, layer=6))
+    s.add(f"{id}-bell", "Clock Bell", transform(0, 0.55, 0, 0.3, 0.18), parent=id,
+          look=shape("ellipse", (0.95, 0.55, 0.2), layer=5))
+    for k, (h, w, turn) in enumerate([(0.32, 0.07, 0.0), (0.22, 0.08, 2.1)]):
+        # Each hand turns on a pivot at the clock's middle.
+        s.add(f"{id}-pivot-{k}", "Clock Pivot", transform(0, 0, 0, 1.0, 1.0, turn), parent=id,
+              spin=script("scripts/world.decay", "Spinner", speed=-(4.0 - 3.5 * k)))
+        s.add(f"{id}-hand-{k}", "Clock Hand", transform(0, h / 2, 0, w, h), parent=f"{id}-pivot-{k}",
+              look=shape("rect", (0.2, 0.15, 0.3), layer=7))
+    return c
+
+
 def planet(s, rng, pid, name, b, tags, body_script, parent=None):
     """A planet, with its air, spots and grass as children so a moon carries them."""
     x, y = flight.body_pos(b, 0.0)
@@ -447,6 +462,13 @@ def steps_for(level, flights):
             steps.append(step)
         walk_stars = []
     assert not walk_stars, "a walk star is on a planet the solution never stands on"
+    if level.get("rush"):
+        # The tests are quick; a player gets the same time, so make sure
+        # there is plenty to spare beyond the bare moves.
+        allowed = level["rush"] + flight.CLOCK_BONUS * len(level.get("clocks", []))
+        spare = 3.0 + 4.0 * len(level["solution"]) + 4.0 * len(level.get("flips", []))
+        assert clock + spare <= allowed, \
+            f"{level['title']}: the solution takes {clock:.1f} s of {allowed} s"
     total = len(level["walk_stars"]) + len(level["space_stars"])
     steps += ["expect:won=1", f"expect:stars={total}", "wait:1.5", "shot"]
     return " ".join(steps)
@@ -602,7 +624,7 @@ def battery_look(s, parent, layer=6):
 def hud(s, n, level):
     s.add("hud", "Hud", hud=script("scripts/hud.decay", "Hud", level=float(n + 1),
                                     label=level["label"], title=level["title"],
-                                    hint=level["hint"]))
+                                    hint=level["hint"], rush=float(level.get("rush", 0))))
     s.add("top-panel", "Top Panel", transform(0, 0.855, 0, 0.7, 0.21),
           panel=ui_shape((0.05, 0.04, 0.14, 0.75), radius=0.25))
     s.add("level-title", "Level Title", transform(0, 0.91, 0),
@@ -613,6 +635,8 @@ def hud(s, n, level):
           label=text("ROCKETS {}", 0.045, (0.7, 0.95, 0.9)))
     s.add("message", "Message", transform(0, 0.62, 0),
           label=text("", 0.042, (1.0, 1.0, 1.0)))
+    s.add("clock-label", "Clock Label", transform(0, 0.71, 0),
+          label=text("HOME LEAVES IN {}", 0.05, (1.0, 0.6, 0.3)))
     s.add("debug-label", "Debug Label", transform(0, 0.55, 0),
           label=text("", 0.028, (0.6, 0.65, 0.75)))
     s.button("menu-button", "Menu Button", -0.46, 0.9, 0.14, 0.1, "MENU", size=0.035)
@@ -830,6 +854,12 @@ def level_scene(n, level):
         star(s, f"star-walk-{i}", x, y)
     for i, (x, y) in enumerate(stars):
         star(s, f"star-space-{i}", x, y)
+    for i, (k, fraction) in enumerate(level.get("clocks", [])):
+        path = flights[k][0]
+        x, y = path[int(len(path) * fraction)]
+        for b in bodies:
+            assert math.hypot(x - b["x"], y - b["y"]) > b["r"] + 0.8, f"level {n + 1}: clock {i} in a planet"
+        clock(s, f"clock-{i}", x, y)
 
     for i in range(DOTS):
         s.add(f"dot-{i}", "Dot", transform(0, 0, 0.5, 0.14, 0.14), tags=["dot"],
@@ -888,6 +918,8 @@ SCENERY = [
      (GREY, 9.4, -1.6, 0.4)],
     [(BLUE, 0, -11.5, 6.5), (TEAL, -7.7, 4.5, 1.1), (HOME, 7.8, 4.4, 1.0),
      (GREY, 9.2, -1.4, 0.5), (TEAL, -9.3, -1.2, 0.7)],
+    [(ORANGE, 0, -11.5, 6.5), (HOME, 8.6, 5.6, 0.7), (TEAL, -7.7, 4.4, 1.2),
+     (GREY, 7.2, 3.6, 0.5), (PURPLE, -9.3, -1.4, 0.8)],
 ]
 assert len(SCENERY) == len(WORLDS)
 

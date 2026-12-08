@@ -11,6 +11,9 @@ state Game {
     // Stranded astronauts in the level, and how many Pip has picked up.
     var friends: number = 0.0;
     var rescued: number = 0.0;
+    // On a rush level, the seconds left before home leaves; it runs on real
+    // time, not the level clock, so thinking costs time too.
+    var left: number = 0.0;
 }
 
 // The rocket's flight is stepped at this fixed rate whatever the frame rate,
@@ -32,6 +35,9 @@ shared const SLIDE_TIME: number = 1.5;
 shared const SHARK_SPEED: number = 3.0;
 shared const SHARK_REACH: number = 0.8;
 // How thick a hollow planet's shell is, inwards from its surface.
+// Seconds a clock picked up in space adds on a rush level.
+shared const CLOCK_BONUS: number = 5.0;
+
 shared const WALL: number = 0.35;
 
 // Whether a point is inside a hollow planet's shell, where it has no pull

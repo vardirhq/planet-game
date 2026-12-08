@@ -98,6 +98,11 @@ run "bonk" level-38.scene \
 run "chomp" level-45.scene \
     "wait:0.3 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 hold:A wait:0.67 release:A key:Space wait:3 expect:falls=1 expect:won=0 shot"
 
+# Rush: dawdle on Last Bus and home leaves without Pip; the level starts again
+# with the clock full.
+run "too slow" level-47.scene \
+    "wait:15.3 expect:left<0.01 wait:0.8 shot wait:2.0 expect:left>13 expect:won=0"
+
 # Every level, finished with every star (written by tools/level.py).
 source "$here/tests/solutions.sh"
 

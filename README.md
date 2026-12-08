@@ -129,9 +129,19 @@ to, so it can be led away.
 - 7-2 **Lure**: the shark guards every way home. Fly somewhere else first, and
   it follows.
 
+**World 8, Rush Hour**: home won't wait. A clock counts down on the real
+clock, so thinking costs time too; when it runs out home takes off without
+Pip and the level starts again. Clocks floating in space are worth five
+seconds more each.
+
+- 8-1 **Last Bus**: 15 seconds to get home. Stars on the way cost time.
+- 8-2 **Hop To It**: three hops in 25 seconds, unless you find the shortcut.
+- 8-3 **Tick Tock**: not enough time, unless the first flight goes through the clock.
+- 8-4 **Express**: pull a lever to clear the way, then launch, all in 20 seconds.
+
 Each world has its own sky: purple-blue for the Cradle, warm dusty gold for
 Moving Day, deep teal with green aurorae for the Odd Worlds, violet
-twilight for Lost & Found, deep green for Inside Out, dusty brown for the Rock Belt, and deep blue for Shark Bay; and its ordinary
+twilight for Lost & Found, deep green for Inside Out, dusty brown for the Rock Belt, deep blue for Shark Bay, and a red rush-hour dusk for Rush Hour; and its ordinary
 planets take the world's looks.
 Each kind of planet looks its own: meadow worlds with trees, lakes and clouds,
 dry rocky ones with craters and boulders, banded giants with a ring, crystal
@@ -221,7 +231,7 @@ flight. If you change a constant, change it in
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-46.scene`: written by `tools/level.py`,
+- `title.scene`, `level-1.scene` … `level-50.scene`: written by `tools/level.py`,
   with `tools/scene.py` (writing scene files) and `tools/looks.py` (how each
   kind of planet is drawn).
 - `audio/`: the sounds and music, made by `tools/sounds.py` from plain waves.

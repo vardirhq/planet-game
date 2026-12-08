@@ -23808,7 +23808,8 @@
       "level": 21.0,
       "label": "2-6",
       "title": "Switcheroo",
-      "hint": "This launcher only fires straight up, and up is the sun"
+      "hint": "This launcher only fires straight up, and up is the sun",
+      "rush": 0.0
      }
     }
    }
@@ -23995,6 +23996,44 @@
       1.0,
       1.0,
       1.0,
+      1.0
+     ],
+     "layer": 120
+    }
+   }
+  },
+  {
+   "id": "clock-label",
+   "name": "Clock Label",
+   "transform_3d": {
+    "position": [
+     0,
+     0.71,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "HOME LEAVES IN {}",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.05,
+     "line_height": 0.06,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.3185,
+      0.0732,
       1.0
      ],
      "layer": 120

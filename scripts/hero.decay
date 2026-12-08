@@ -589,6 +589,14 @@ script Hero {
                 Game.stars += 1.0;
                 Audio.play("audio/star.wav", 0.45);
             }
+            // A clock is kept even if the flight then fails: the time is banked.
+            for clock in World.within_radius("clock", Vec3(p.x, p.y, 0.0), STAR_REACH) {
+                World.set_active(clock, false);
+                Game.left += CLOCK_BONUS;
+                this.message = "+" + CLOCK_BONUS + " seconds!";
+                this.message_time = 1.5;
+                Audio.play("audio/star.wav", 0.45);
+            }
             if smashed(this.flight, this.rocks) != null {
                 fail("Smashed by an asteroid! Mind the gaps");
                 Camera.impact(0.5);

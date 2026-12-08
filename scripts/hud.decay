@@ -1,5 +1,5 @@
 // How many levels there are, and the scene each lives in.
-shared const LEVEL_COUNT: number = 46.0;
+shared const LEVEL_COUNT: number = 50.0;
 
 shared fn level_scene(level: number) -> String {
     return "level-" + level + ".scene";
@@ -12,6 +12,8 @@ script Hud {
     @export let label: String = "";
     @export let title: String = "";
     @export let hint: String = "";
+    // A rush level gives this many seconds to get home; 0 for no rush.
+    @export let rush: number = 0.0;
     var hero: Entity = null;
     var saved: bool = false;
     var done_for: number = 0.0;
@@ -19,11 +21,14 @@ script Hud {
     // A name looked up later can find a switched-off element of a level
     // played earlier (the engine keeps those loaded) instead of this one's.
     var ui: Map<String, Entity> = [:];
+    // How long since the clock ran out, or below 0 while it has not.
+    var gone_for: number = -1.0;
+    var home: Entity = null;
 
     fn start() {
         this.hero = World.find("Hero");
         for name in [
-            "Debug Label", "Done Detail", "Done Panel", "Done Title", "Jump Button Label",
+            "Clock Label", "Debug Label", "Done Detail", "Done Panel", "Done Title", "Jump Button Label",
             "Less Button", "Less Button Label", "Level Title", "Menu Button", "Message",
             "More Button", "More Button Label", "Next Button", "Next Button Label",
             "Out Button", "Out Button Label", "Power Label", "Restart Button",
@@ -31,6 +36,9 @@ script Hud {
             this.ui[name] = World.find(name);
         }
         World.set_active(el("Done Panel"), false);
+        World.set_active(el("Clock Label"), this.rush > 0.0);
+        Game.left = this.rush;
+        this.home = World.find("Home");
         Ui.set_text(el("Level Title"), this.label + "  " + this.title);
         Hero.on(this.hero).message = this.hint;
         Hero.on(this.hero).message_time = 5.0;
@@ -47,6 +55,7 @@ script Hud {
             Scene.restart("title.scene");
             return;
         }
+        if this.rush > 0.0 && count_down(dt) { return; }
         Ui.set_numbers(el("Star Count"), Game.stars, Game.total);
         Ui.set_number(el("Rocket Count"), Game.launches);
         var text = "";
@@ -82,6 +91,31 @@ script Hud {
             this.done_for += dt;
             if this.done_for > 1.0 { finished(); }
         }
+    }
+
+    // Counts a rush level down. When the time is up home flies off without
+    // Pip, and the level starts again. True once it has restarted.
+    fn count_down(dt: number) -> bool {
+        let hero = Hero.on(this.hero);
+        if this.gone_for < 0.0 {
+            if Game.won > 0.0 { return false; }
+            Game.left = max(0.0, Game.left - dt);
+            Ui.set_number(el("Clock Label"), floor(Game.left + 0.999));
+            if Game.left > 0.0 { return false; }
+            this.gone_for = 0.0;
+            hero.mode = Mode.Done;
+            hero.message = "Out of time! Home left without you";
+            hero.message_time = 3.0;
+            Audio.play("audio/fail.wav", 0.45);
+        }
+        this.gone_for += dt;
+        // Home lifts off, slowly and then very fast.
+        this.home.transform.position.y += this.gone_for * this.gone_for * 12.0 * dt;
+        if this.gone_for > 2.5 {
+            Scene.restart(Scene.current());
+            return true;
+        }
+        return false;
     }
 
     fn el(name: String) -> Entity {

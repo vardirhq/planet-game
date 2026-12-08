@@ -10,6 +10,7 @@ STEP = 1.0 / 60.0          # fixed flight step, seconds
 G = 12.0                   # surface pull of a planet of mass r*r, units/s^2
 SHIP_RADIUS = 0.35
 WALL = 0.35                # how thick a hollow planet's shell is
+CLOCK_BONUS = 5.0
 SHARK_SPEED = 3.0          # how fast a space shark swims after a rocket
 SHARK_REACH = 0.8          # and how near it has to get to eat it
 LAUNCH_HEIGHT = 0.9        # how far above the pad the rocket starts

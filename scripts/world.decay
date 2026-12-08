@@ -133,6 +133,7 @@ script Follow {
     @export let overview_y: number = 0.0;
     @export let overview_size: number = 20.0;
     var hero: Entity = null;
+    var woke: bool = false;
     var ship: Entity = null;
     var size: number = 12.0;
     var clock: number = 0.0;
@@ -147,6 +148,8 @@ script Follow {
     }
 
     fn update(dt: number) {
+        // Pip may not have started on the first frame.
+        if !this.woke { this.woke = true; return; }
         // The level is shown whole for a moment before closing in on Pip.
         this.clock += dt;
         var x = this.hero.transform.position.x;

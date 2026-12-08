@@ -1,0 +1,46 @@
+/* The palette: night-sky glass panels with a violet rim, gold for what Pip
+   is after (stars, home, the next thing to press), mint for rockets. */
+
+:root {
+    --ink: #f6f4ff;
+    --muted: #b9b4e6;
+    --faint: #7f79b3;
+    --gold: #ffd166;
+    --gold-deep: #e8a33d;
+    --gold-ink: #2a1a05;
+    --mint: #7ee8c4;
+    --coral: #ff8a65;
+    --glass: #120f33d9;
+    --glass-top: #2a2366e6;
+    --glass-edge: #8c7cff66;
+    --glass-edge-lit: #c4b8ffcc;
+    --well: #0a0822b3;
+}
+
+/* Every label sits in the middle of the box it is given. */
+text { text-align: center; }
+
+.button {
+    background: linear-gradient(to bottom, var(--glass-top), var(--glass));
+    border: 2px solid var(--glass-edge);
+    border-radius: 14px;
+    box-shadow: 0 6px 16px #00000080;
+    transition: background 140ms ease-out, border-color 140ms ease-out;
+}
+.button:hover { border-color: var(--glass-edge-lit); background: linear-gradient(to bottom, #3a3190f0, #1b1650e6); }
+.button:active {
+    background: linear-gradient(to bottom, #100c2ae6, #1b1650e6);
+    transition: background 40ms linear;
+}
+.button:disabled { background: var(--well); border-color: #ffffff1a; }
+.button-label { color: var(--ink); }
+
+/* The one thing to press next glows gold. */
+.button.primary {
+    background: linear-gradient(to bottom, #ffe08a, var(--gold-deep));
+    border-color: #fff3c4;
+    box-shadow: 0 6px 20px #e8a33d66;
+}
+.button.primary:hover { background: linear-gradient(to bottom, #fff0b8, #f2b54d); border-color: #ffffff; }
+.button.primary:active { background: linear-gradient(to bottom, #e8a33d, #c9842a); }
+.primary-label { color: var(--gold-ink); }

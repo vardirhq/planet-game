@@ -1,0 +1,77 @@
+/* The title and the galaxy map. Each world's page keeps its own colours
+   (written in the scene); this gives the map its glass and glow, and the
+   name and play button their weight. */
+
+.logo {
+    anchor: top; x: 0; y: -4vh;
+    width: 100vh; height: 10.5vh;
+    font-size: 9.5vh; line-height: 10.5vh; letter-spacing: 6px;
+    color: var(--gold);
+}
+.tagline {
+    anchor: top; x: 0; y: -15vh;
+    width: 100vh; height: 3.6vh;
+    font-size: 2.5vh; line-height: 3vh; letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.world-number {
+    width: 40vh; height: 2.6vh;
+    font-size: 1.8vh; line-height: 2.4vh; letter-spacing: 5px;
+    color: var(--faint);
+}
+.world-name { width: 90vh; height: 6.4vh; font-size: 5vh; line-height: 6vh; letter-spacing: 3px; }
+
+/* -- The stops on the path ------------------------------------------------ */
+
+.path { background: #8c7cff55; }
+.stop {
+    width: 7vh; height: 7vh;
+    border: 2px solid #ffffff38;
+    border-radius: 50%;
+    box-shadow: 0 0.6vh 1.6vh #00000099;
+    transition: border-color 140ms ease-out;
+}
+.stop:hover { border-color: var(--gold); }
+.stop-lock { width: 7vh; height: 7vh; border-radius: 50%; }
+.stop-number { width: 6vh; height: 3.4vh; font-size: 3vh; line-height: 3.4vh; }
+.stop-stars { width: 6vh; height: 1.8vh; font-size: 1.3vh; line-height: 1.6vh; color: var(--gold); }
+
+/* The next level to play: a gold ring, breathing. */
+@keyframes breathe {
+    50% { border-color: #ffd16633; }
+}
+.stop-here {
+    width: 9vh; height: 9vh;
+    background: transparent;
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    animation: breathe 1600ms ease-in-out infinite;
+}
+
+.stop-info { width: 90vh; height: 4vh; font-size: 3vh; line-height: 3.6vh; letter-spacing: 1px; }
+.stop-detail { width: 90vh; height: 2.6vh; font-size: 1.8vh; line-height: 2.4vh; color: var(--muted); }
+
+.dot { width: 1.2vh; height: 1.2vh; background: #ffffff40; border-radius: 50%; }
+.dot-on { width: 1.8vh; height: 1.8vh; border-radius: 50%; box-shadow: 0 0 1vh #ffffff55; }
+
+.arrow { width: 6vh; height: 10vh; border-radius: 1.8vh; }
+.arrow-label { width: 6vh; height: 10vh; font-size: 4.5vh; line-height: 10vh; }
+
+/* -- Play ----------------------------------------------------------------- */
+
+@keyframes beckon {
+    50% { box-shadow: 0 0.6vh 3.6vh #ffd166aa; }
+}
+.button.play {
+    anchor: bottom; x: 0; y: 12vh;
+    width: 28vh; height: 9vh; border-radius: 4.5vh;
+    animation: beckon 2000ms ease-in-out infinite;
+}
+.play-label { width: 28vh; height: 9vh; font-size: 4.4vh; line-height: 9vh; letter-spacing: 6px; }
+
+@media (orientation: portrait) {
+    .logo { width: 96vw; height: 13vw; font-size: 11.5vw; line-height: 13vw; letter-spacing: 3px; }
+    .tagline { y: calc(-4vh - 14vw); width: 96vw; font-size: 3.6vw; line-height: 4.4vw; }
+    .world-name, .stop-info, .stop-detail { width: 92vw; }
+}

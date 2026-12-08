@@ -47,7 +47,9 @@ def script(source, name, **properties):
 def text(content, size, rgba, layer=120, anchor="center"):
     return {"sindri.ui.text": {"text": content, "font": FONT, "font_size": size,
                                "line_height": round(size * 1.2, 4), "anchor": anchor,
-                               "color": colour(rgba), "layer": layer}}
+                               "color": colour(rgba), "layer": layer, "line_align": "center",
+                               "shadow": {"offset": [0.0, -0.004], "color": [0, 0, 0, 0.55],
+                                          "softness": 0.004}}}
 
 
 def ui_shape(rgba, layer=110, radius=0.25):
@@ -60,7 +62,8 @@ class Scene:
         self.name = name
         self.entities = []
 
-    def add(self, id, name, tf=None, parent=None, tags=None, **components):
+    def add(self, id, name, tf=None, parent=None, tags=None, classes=None, **components):
+        """An entity. `classes` are its Weave roles: `ui.weave` says how they look."""
         entity = {"id": id, "name": name}
         if tf:
             entity["transform_3d"] = tf
@@ -69,17 +72,27 @@ class Scene:
             comps.update(value)
         if tags:
             comps["sindri.tags"] = {"tags": tags}
+        if classes:
+            comps["weave.style"] = {"classes": list(classes)}
         entity["components"] = comps
         if parent:
             entity["parent"] = parent
         self.entities.append(entity)
         return id
 
-    def button(self, id, name, x, y, w, h, label, size=0.06, fill=(1, 1, 1, 0.16)):
-        self.add(id, name, transform(x, y, 0, w, h), panel=ui_shape(fill, radius=0.4),
-                 button={"sindri.ui.button": {"label": ""}})
-        self.add(f"{id}-label", f"{name} Label", transform(x, y, 0),
-                 label=text(label, size, (1, 1, 1, 0.9), layer=121))
+    def button(self, id, name, x, y, w, h, label, size=0.06, fill=(1, 1, 1, 0.16),
+               classes=(), parent=None, layer=110):
+        """A button: its shape is what is pressed, and its label sits centred in
+        it. The scene's values are a plain fallback; `ui.weave` styles both."""
+        self.add(id, name, transform(x, y, 0, w, h), parent=parent,
+                 classes=("button", *classes),
+                 panel=ui_shape(fill, layer=layer, radius=0.4),
+                 button={"sindri.ui.button": {"label": ""}},
+                 layout={"sindri.ui.layout": {"direction": "row", "spacing": 0.0,
+                                              "justify": "center", "align": "center"}})
+        self.add(f"{id}-label", f"{name} Label", transform(0, 0, 0, w, h), parent=id,
+                 classes=("button-label", *(f"{c}-label" for c in classes)),
+                 label=text(label, size, (1, 1, 1, 0.9), layer=layer + 11))
 
     def write(self, path):
         doc = {"format_version": 10, "metadata": {"name": self.name}, "entities": self.entities}

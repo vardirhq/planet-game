@@ -287,9 +287,14 @@ flight. If you change a constant, change it in
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-62.scene`: written by `tools/level.py`,
+- `title.scene`, `level-1.scene` … `level-67.scene`: written by `tools/level.py`,
   with `tools/scene.py` (writing scene files) and `tools/looks.py` (how each
   kind of planet is drawn).
+- `ui.weave` and `ui/`: how the screens look, in Sindri Weave. The scenes
+  only give each element its role (`weave.style` classes); `ui/theme.weave`
+  holds the palette and the buttons, `ui/hud.weave` a level's screen and
+  `ui/title.weave` the title and galaxy map. Sizes follow the screen's height
+  when it is wide and its width when it is tall.
 - `audio/`: the sounds and music, made by `tools/sounds.py` from plain waves.
 - `textures/`: the particle textures, made by `tools/textures.py`.
 - `scripts/hero.decay`: Pip walking (each planet pulls Pip to its centre),

@@ -77,6 +77,7 @@ scenes = [
 # name (made by tools/sounds.py).
 [assets]
 include = [
+  "ui.weave",
   "fonts/Fonts-OFL.txt",
   "audio/fail.wav", "audio/home.wav", "audio/jump.wav", "audio/land.wav",
   "audio/launch.wav", "audio/pickup.wav", "audio/space.wav", "audio/star.wav",

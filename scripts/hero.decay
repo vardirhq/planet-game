@@ -75,6 +75,7 @@ script Hero {
     var planets: List<Entity> = [];
     var rocks: List<Entity> = [];
     var portals: List<Entity> = [];
+    var winds: List<Entity> = [];
     var stars: List<Entity> = [];
     var dots: List<Entity> = [];
     // Where the shown path ends: a ring on a world it lands on, a cross where
@@ -127,6 +128,7 @@ script Hero {
         }
         this.rocks = World.with_tag("rock");
         this.portals = World.with_tag("portal");
+        this.winds = World.with_tag("wind");
         for shark in World.with_tag("shark") { this.shark = shark; }
         this.stars = World.with_tag("star");
         this.dots = World.with_tag("dot");
@@ -487,7 +489,7 @@ script Hero {
         var landed = false;
         var ended = false;
         for i in 0..steps {
-            f = advance(f, this.planets, this.portals);
+            f = advance(f, this.planets, this.portals, this.winds);
             let hit = touching(f, this.planets);
             if hit != null {
                 ended = true;
@@ -625,7 +627,7 @@ script Hero {
         while this.owed >= FLIGHT_STEP * 0.999 {
             this.owed -= FLIGHT_STEP;
             let bounces = this.flight.bounces;
-            this.flight = advance(this.flight, this.planets, this.portals);
+            this.flight = advance(this.flight, this.planets, this.portals, this.winds);
             if this.flight.bounces > bounces {
                 Audio.play("audio/boing.wav", 0.6);
                 Camera.impact(0.15);
@@ -897,13 +899,19 @@ fn sore_spot(boss: Entity, p: Vec2, t: number) -> Entity {
     return null;
 }
 
-fn advance(f: Flight, planets: List<Entity>, portals: List<Entity>) -> Flight {
+fn advance(f: Flight, planets: List<Entity>, portals: List<Entity>, winds: List<Entity>) -> Flight {
     var a = Vec2(0.0, 0.0);
     for planet in planets {
         if Body.on(planet).off || inside_shell(planet, f.pos, f.t) { continue; }
         let d = body_pos(planet, f.t) - f.pos;
         let d2 = d.dot(d);
         a = a + d * (PULL * body_mass(planet) / (d2 * sqrt(d2)));
+    }
+    // Solar wind pushes steadily, on top of every pull.
+    for patch in winds {
+        let w = Wind.on(patch);
+        let c = Vec2(patch.transform.position.x, patch.transform.position.y);
+        if f.pos.distance(c) < w.radius { a = a + Vec2(w.ax, w.ay); }
     }
     let vel = f.vel + a * FLIGHT_STEP;
     var pos = f.pos + vel * FLIGHT_STEP;

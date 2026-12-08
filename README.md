@@ -185,9 +185,19 @@ the other end of its track.
   spot hit makes it jump to the other end of its track, home and all, so every
   shot needs a new aim.
 
+**World 12, Solar Wind**: pale patches of solar wind, with streaks blowing
+across them. Inside one, a rocket is pushed steadily the way the wind blows,
+on top of every pull.
+
+- 12-1 **Tailwind**: the launcher is too weak to get home alone. Catch the
+  wind.
+- 12-2 **Crosswind**: a launcher that cannot turn, aimed at a sun. Pick the
+  power that lets the wind carry you round it.
+- 12-3 **Headwind**: a gale blows back at you. Hop over it instead.
+
 Each world has its own sky: purple-blue for the Cradle, warm dusty gold for
 Moving Day, deep teal with green aurorae for the Odd Worlds, violet
-twilight for Lost & Found, deep green for Inside Out, dusty brown for the Rock Belt, deep blue for Shark Bay, a red rush-hour dusk for Rush Hour, deep violet for Weird Space, candy pink for the Bounce House, and a smouldering red for Kickback; and its ordinary
+twilight for Lost & Found, deep green for Inside Out, dusty brown for the Rock Belt, deep blue for Shark Bay, a red rush-hour dusk for Rush Hour, deep violet for Weird Space, candy pink for the Bounce House, a smouldering red for Kickback, and a cold blue for Solar Wind; and its ordinary
 planets take the world's looks.
 Each kind of planet looks its own: meadow worlds with trees, lakes and clouds,
 dry rocky ones with craters and boulders, banded giants with a ring, crystal

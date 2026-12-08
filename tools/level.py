@@ -140,12 +140,23 @@ def launches(level):
     return [tuple(s) + (0,) * (3 - len(s)) for s in level["solution"]]
 
 
+def thrown(level, k):
+    """The switches, levers and buttons thrown before launch `k`: those Pip
+    flips, and the buttons on worlds that earlier ring shots landed on."""
+    out = [sw for sw, before in level.get("flips", []) if before <= k]
+    for j, world in level.get("rings", {}).items():
+        if j < k:
+            out += [i for i, sw in enumerate(level["switches"])
+                    if sw.get("button") and sw["body"] == world]
+    return out
+
+
 def at_launch(level, k):
     """The level as it stands when launch `k` goes: the levers flipped by then
     have slid their planets to the other ends of their tracks."""
     moved = set()
-    for sw, before in level.get("flips", []):
-        if before <= k and level["switches"][sw].get("moves"):
+    for sw in thrown(level, k):
+        if level["switches"][sw].get("moves"):
             moved ^= {level["switches"][sw]["target"]}
             if "also" in level["switches"][sw]:
                 moved ^= {level["switches"][sw]["also"]}
@@ -160,8 +171,8 @@ def at_launch(level, k):
 def switched_off(level, k):
     """The bodies whose pull is off when launch `k` of the solution goes."""
     off = {i for i, b in enumerate(level["bodies"]) if b.get("off")}
-    for sw, before in level.get("flips", []):
-        if before <= k and not level["switches"][sw].get("moves"):
+    for sw in thrown(level, k):
+        if not level["switches"][sw].get("moves"):
             off ^= {level["switches"][sw]["target"]}
     return frozenset(off)
 
@@ -237,6 +248,12 @@ def solve(n, level):
         launcher = level["launchers"][li]
         last = k == len(plan) - 1
         target = level["home"] if last else level["launchers"][plan[k + 1][0]]["body"]
+        ring = k in level.get("rings", {})
+        if ring:
+            # Fired at a button world: it presses the buttons and comes back.
+            target = level["rings"][k]
+            assert not any(l["body"] == target for l in level["launchers"]), \
+                f"level {n + 1}: a ring shot lands where it could launch again"
         if push:
             assert adjustable(launcher), f"level {n + 1}: launcher {li} has a fixed power"
             p = flight.power_after(launcher, push)
@@ -250,7 +267,8 @@ def solve(n, level):
         assert frames - lo >= MARGIN and hi - frames >= MARGIN, \
             f"{name}: aim {frames} is too near the edge of {lo}..{hi}"
         flights.append((path, secs, t0))
-        clock += secs
+        if not ring:
+            clock += secs  # a rocket that comes back rewinds the world
     stars = []
     for k, fraction in level["space_stars"]:
         path = flights[k][0]
@@ -347,6 +365,13 @@ def steps_for(level, flights):
             go(f"release:{key}", 0)
         go("key:Space", 1 / 60)
         go(f"wait:{flights[k][1] + 0.6:.2f}", flights[k][1] + 0.6)
+        if k in level.get("rings", {}):
+            # The rocket rang the buttons and came back: wait for what they
+            # move, and step off the launcher again.
+            go("wait:1.7", 1.7)
+            go("key:S", 1 / 60)
+            go("wait:0.3", 0.3)
+            done += [(sw, k) for sw in thrown(level, k + 1) if sw not in thrown(level, k)]
     if not level["solution"]:
         # Crossed on foot: the stars are on the way, and the steps say how.
         for step in level["walk_steps"]:
@@ -637,22 +662,34 @@ def level_scene(n, level):
         (x, y), turn = on_surface(b, sw["deg"], 0.05)
         sid = f"switch-{i}"
         tname = body_name(level, sw["target"])
-        s.add(sid, f"Switch {i}", transform(x, y, 0.0, 1.0, 1.0, turn), tags=["switch"],
+        s.add(sid, f"Switch {i}", transform(x, y, 0.0, 1.0, 1.0, turn),
+              tags=["button" if sw.get("button") else "switch"],
               brain=script("scripts/world.decay", "Switch", deg=float(sw["deg"]),
                            moves=bool(sw.get("moves")),
                            also_name=body_name(level, sw["also"]) if "also" in sw else "",
+                           button=bool(sw.get("button")),
+                           cap_name=f"Button {i} Cap" if sw.get("button") else "",
                            target_name=tname, on_name=f"Switch {i} On",
                            off_name=f"Switch {i} Off"))
-        s.add(f"{sid}-post", "Switch Post", transform(0, 0.3, 0, 0.12, 0.6), parent=sid,
-              look=shape("rect", (0.75, 0.78, 0.85), (0.2, 0.2, 0.3), 0.08, layer=5,
-                         corner_radius=0.3))
+        light = transform(0, 0.68, 0, 0.32, 0.32)
+        if sw.get("button"):
+            # A big button for a rocket to land on.
+            s.add(f"{sid}-plate", "Button Plate", transform(0, 0.08, 0, 1.3, 0.16), parent=sid,
+                  look=shape("rect", (0.75, 0.78, 0.85), (0.2, 0.2, 0.3), 0.08, layer=5,
+                             corner_radius=0.4))
+            s.add(f"{sid}-cap", f"Button {i} Cap", transform(0, 0.2, 0, 0.9, 0.3), parent=sid,
+                  look=shape("ellipse", (1.0, 0.35, 0.55), (0.45, 0.1, 0.2), 0.08, layer=6))
+            light = transform(0.55, 0.14, 0, 0.18, 0.18)
+        else:
+            s.add(f"{sid}-post", "Switch Post", transform(0, 0.3, 0, 0.12, 0.6), parent=sid,
+                  look=shape("rect", (0.75, 0.78, 0.85), (0.2, 0.2, 0.3), 0.08, layer=5,
+                             corner_radius=0.3))
         # A lever's light is the gold of its track, then violet once pulled.
         lights = [("on", (0.35, 1.0, 0.85)), ("off", (1.0, 0.35, 0.35))]
         if sw.get("moves"):
             lights = [("on", (1.0, 0.8, 0.35)), ("off", (0.75, 0.45, 1.0))]
         for state, rgb in lights:
-            s.add(f"{sid}-{state}", f"Switch {i} {state.title()}",
-                  transform(0, 0.68, 0, 0.32, 0.32), parent=sid,
+            s.add(f"{sid}-{state}", f"Switch {i} {state.title()}", light, parent=sid,
                   look=shape("ellipse", rgb, (0.2, 0.2, 0.3), 0.1, layer=6))
     for i, (bi, deg, _) in enumerate(level.get("batteries", [])):
         (x, y), turn = on_surface(bodies[bi], deg, 0.35)

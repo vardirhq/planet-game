@@ -84,6 +84,12 @@ script Switch {
     // A lever may slide a second planet too: two planets on each other's
     // tracks swap places.
     @export let also_name: String = "";
+    // A button is pressed by a rocket landing on its planet, not by Pip.
+    @export let button: bool = false;
+    @export let cap_name: String = "";
+    // Counts down after a press, squashing the button's cap.
+    var press_left: number = 0.0;
+    var cap: Entity = null;
     @export let target_name: String = "";
     @export let on_name: String = "";
     @export let off_name: String = "";
@@ -97,12 +103,17 @@ script Switch {
         this.planet = planet_under(this.entity);
         this.target = World.find(this.target_name);
         if this.also_name != "" { this.also = World.find(this.also_name); }
+        if this.cap_name != "" { this.cap = World.find(this.cap_name); }
         this.on_light = World.find(this.on_name);
         this.off_light = World.find(this.off_name);
     }
 
     fn update(dt: number) {
         stand_on(this.entity, this.planet, this.deg);
+        if this.cap != null {
+            this.press_left = max(0.0, this.press_left - dt);
+            this.cap.transform.scale.y = 0.3 * (1.0 - 0.6 * min(1.0, this.press_left * 2.0));
+        }
         var off = Body.on(this.target).off;
         if this.moves { off = Body.on(this.target).slide_to > 0.5; }
         World.set_active(this.on_light, !off);

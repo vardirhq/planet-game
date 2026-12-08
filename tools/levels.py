@@ -26,7 +26,10 @@ switches the solution flips, each as (switch index, before which launch).
 A planet with a `slide` (x, y) sits on a track: a switch with `moves` (a
 lever) slides it from where it starts to that end, and back. A `swing` bows
 the track sideways, by that share of its length. A lever with `also` slides a
-second planet at the same time: two planets on each other's tracks swap. A level with
+second planet at the same time: two planets on each other's tracks swap. A switch with
+`button` is a big button pressed by a rocket landing on its planet; `rings`
+maps a launch of the solution to the button world it is fired at, and that
+rocket comes back to its pad. A level with
 `needs_flips` is a puzzle: the tools check that, as it starts, no shot from
 any launcher reaches home.
 
@@ -554,6 +557,59 @@ LEVELS = [
         solution=[(0, 0)],
         space_stars=[(0, 0.25), (0, 0.5), (0, 0.75)],
     ),
+    dict(
+        title="Doorbell",
+        hint="This launcher only fires at the pink button. Ring it and see",
+        bodies=[body(0, 0, 2.2, GREEN), body(-8.5, 3.0, 1.5, BLUE, density=2.0, slide=(2.5, 5.0)),
+                body(7.0, 14.0, 1.8, HOME), body(0, 9.5, 1.3, PURPLE)],
+        start=(0, 150),
+        home=2,
+        launchers=[dict(body=0, deg=90, power=8.0, turns=False)],
+        # The same shot twice: the first rings the bell, which moves the blue
+        # world into the second one's way.
+        switches=[dict(body=3, deg=270, target=1, moves=True, button=True)],
+        rings={0: 3},
+        needs_flips=True,
+        walk_stars=[(0, 30), (0, 230)],
+        solution=[(0, 0), (0, 0)],
+        space_stars=[(1, 0.6)],
+    ),
+    dict(
+        title="Ding Dong",
+        hint="The blue world drags you in. It has a button. Ring it",
+        bodies=[body(0, 0, 2.0, GREEN), body(7.5, -1.5, 1.7, BLUE, density=6.0),
+                body(15, 2, 2.0, HOME)],
+        start=(0, 90),
+        home=2,
+        launchers=[dict(body=0, deg=13, power=8.0, turns=False)],
+        # The heavy world's own button turns its pull off.
+        switches=[dict(body=1, deg=160, target=1, button=True)],
+        rings={0: 1},
+        needs_flips=True,
+        walk_stars=[(0, 230), (0, 120)],
+        solution=[(0, 0), (0, 0)],
+        space_stars=[(1, 0.65)],
+    ),
+    dict(
+        title="Knock Knock",
+        hint="Who's there? Keep knocking",
+        bodies=[body(0, 0, 2.0, GREEN),
+                body(0, 6.5, 1.2, PURPLE, slide=(-6.5, 5.0), swing=0.15),
+                body(0, 11.5, 1.2, PURPLE, slide=(8.0, 15.0), swing=0.25),
+                body(8.0, 15.0, 1.6, HOME, slide=(0, 11.5), swing=0.25)],
+        start=(0, 150),
+        home=3,
+        launchers=[dict(body=0, deg=90, power=8.0, turns=False)],
+        # Each knock moves the world it lands on out of the way; the second
+        # swaps its world for home.
+        switches=[dict(body=1, deg=270, target=1, moves=True, button=True),
+                  dict(body=2, deg=270, target=2, also=3, moves=True, button=True)],
+        rings={0: 1, 1: 2},
+        needs_flips=True,
+        walk_stars=[(0, 200), (0, 330), (0, 30)],
+        solution=[(0, 0), (0, 0), (0, 0)],
+        space_stars=[],
+    ),
 ]
 
 
@@ -583,7 +639,7 @@ WORLD_LEVELS = [
           nebulae=[(0.9, 0.6, 0.2), (0.8, 0.4, 0.2), (0.6, 0.7, 0.35)],
           galaxies=(1.0, 0.88, 0.65), looks={"meadow": ORANGE, "ocean": GREY})),
     ("Odd Worlds", (0.5, 0.9, 1.0), [
-        "Off Switch", "On Switch", "Both Ways", "Thin Ice", "Minefield"],
+        "Off Switch", "On Switch", "Both Ways", "Doorbell", "Ding Dong", "Knock Knock", "Thin Ice", "Minefield"],
      dict(space=(0.02, 0.06, 0.09),
           nebulae=[(0.2, 0.9, 0.7), (0.2, 0.6, 0.95), (0.4, 0.95, 0.5)],
           galaxies=(0.7, 1.0, 0.95), looks={"meadow": TEAL, "desert": PURPLE})),

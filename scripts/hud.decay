@@ -121,6 +121,10 @@ script Hud {
 // opens once the one before it is done.
 script Title {
     fn start() {
+        // The music starts here and plays on through the levels.
+        Audio.stop_all();
+        Audio.set_volume("music", 1.0);
+        Audio.loop("audio/space.wav", 0.45);
         draw();
     }
 

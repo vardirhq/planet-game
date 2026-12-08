@@ -16,7 +16,7 @@ from pathlib import Path
 import flight
 from levels import LEVELS, rocks
 from looks import paint
-from scene import Scene, colour, script, shape, text, transform, ui_shape
+from scene import Scene, colour, particles, script, shape, text, transform, ui_shape
 
 ROOT = Path(__file__).resolve().parent.parent
 HALF_HEIGHT = 0.45
@@ -34,12 +34,41 @@ def environment(s):
 
 
 def sky(s, rng, x0, y0, x1, y1, count):
+    """The far sky: stars, a few soft nebulae, distant galaxies and a passing comet."""
+    for i in range(3):
+        x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
+        hue = rng.choice([(0.5, 0.3, 0.9), (0.2, 0.5, 0.9), (0.9, 0.3, 0.6), (0.2, 0.8, 0.7)])
+        # Many faint layers, largest first, so its edge fades rather than stops.
+        for j in range(7):
+            k = rng.uniform(4, 10) * (1 - j * 0.09)
+            s.add(f"nebula-{i}-{j}", "Nebula",
+                  transform(x + rng.uniform(-2.5, 2.5), y + rng.uniform(-1.5, 1.5), -1.2, k,
+                            k * rng.uniform(0.45, 0.75), rng.uniform(0, 3)),
+                  look=shape("ellipse", (*hue, 0.016), layer=0, blend="add"))
+    for i in range(2):
+        x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
+        tilt = rng.uniform(0, 3)
+        gid = s.add(f"galaxy-{i}", "Galaxy", transform(x, y, -1.1, 1, 1, tilt))
+        for j, (w, h, a) in enumerate([(3.2, 1.0, 0.07), (2.0, 0.6, 0.12), (0.6, 0.35, 0.5)]):
+            s.add(f"galaxy-{i}-{j}", "Galaxy Glow", transform(0, 0, 0, w, h), parent=gid,
+                  look=shape("ellipse", (0.85, 0.8, 1.0, a), layer=0, blend="add"))
     for i in range(count):
         x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
         size = rng.choice([0.06, 0.08, 0.1, 0.14])
         glow = rng.uniform(0.45, 1.0)
         s.add(f"sky-{i}", "Sky Star", transform(x, y, -1.0, size, size),
               look=shape("ellipse", (glow, glow, min(1.0, glow + 0.1)), layer=0))
+    # A comet drifts across now and then, its tail streaming behind it.
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    comet = s.add("comet", "Comet", transform(x0, rng.uniform(y0, y1), -0.9, 0.35, 0.35),
+                  look=shape("ellipse", (0.85, 0.95, 1.0), layer=0),
+                  drift=script("scripts/world.decay", "Comet", speed=round(rng.uniform(1.2, 2.0), 2),
+                               centre_x=round(cx, 2), centre_y=round(cy, 2),
+                               span=round(max(x1 - x0, y1 - y0) * 0.6, 2),
+                               heading=round(rng.uniform(-0.4, 0.4), 3)),
+                  tail=particles(rate=40.0, lifetime=1.6, speed=0.1, spread=360, size=0.3,
+                                 size_end=0.02, colors=((0.7, 0.9, 1.0, 0.6), (0.4, 0.5, 1.0, 0.0)),
+                                 layer=0, glow=True))
 
 
 def star_points():
@@ -52,6 +81,11 @@ def star_points():
 
 
 def star(s, id, x, y):
+    s.add(f"{id}-sparkle", "Star Sparkle", transform(x, y, 0.0),
+          sparkle=particles("textures/spark.png", rate=2.5, max_alive=6, lifetime=0.8,
+                            speed=0.3, spread=360, size=0.35, size_end=0.05,
+                            colors=((1.0, 0.95, 0.6, 1.0), (1.0, 0.85, 0.3, 0.0)),
+                            shape_kind="circle", shape_size=(0.7, 0.7), layer=6, glow=True))
     s.add(id, "Star", transform(x, y, 0.0, 0.62, 0.62), tags=["star"],
           look=shape("polygon", (1.0, 0.86, 0.25), (1.0, 0.98, 0.75), 0.08,
                      layer=6, points=star_points()),
@@ -307,6 +341,11 @@ def hero(s, b, deg, level):
                        max_x=max_x, max_y=max_y))
     look = s.add("hero-look", "Hero Look", transform(0, 0, 0), parent="hero")
     astronaut(s, "hero", look, (0.97, 0.97, 1.0), (1.0, 0.4, 0.5))
+    # Dust kicked up at Pip's feet on a jump or a landing.
+    s.add("hero-dust", "Hero Dust", transform(0, -0.4, 0), parent="hero",
+          dust=particles(playing=False, rate=0.0, lifetime=0.5, speed=1.2, spread=120,
+                         drag=3.0, size=0.25, size_end=0.05, layer=10,
+                         colors=((0.9, 0.9, 1.0, 0.6), (0.9, 0.9, 1.0, 0.0))))
     # Shown while carrying a battery, and once a stranded friend is found.
     battery_look(s, s.add("hero-battery", "Hero Battery", transform(-0.42, 0.05, 0, 0.8, 0.8),
                           parent=look), layer=10)
@@ -512,6 +551,17 @@ def level_scene(n, level):
     s.add("ship-flame", "Ship Flame", transform(0, -0.75, 0, 0.35, 0.6), parent=ship,
           look=shape("ellipse", (1.0, 0.62, 0.15), (1.0, 0.92, 0.4), 0.12, layer=8))
     rocket_look(s, ship, ship, 0.75, lift=0.0)
+    # The flame leaves a fading trail, a few sparks for every unit flown.
+    s.add("ship-trail", "Ship Trail", transform(0, -0.75, 0), parent=ship,
+          trail=particles(rate=0.0, per_distance=7.0, lifetime=0.9, speed=0.2, spread=40,
+                          direction=270.0, size=0.32, size_end=0.04, layer=7, glow=True,
+                          colors=((1.0, 0.85, 0.4, 0.9), (1.0, 0.45, 0.15, 0.5),
+                                  (0.6, 0.3, 0.6, 0.0))))
+    # Sparks where a rocket lands or breaks up; the hero moves it there.
+    s.add("burst", "Burst", transform(0, 0, 0.4),
+          sparks=particles(playing=False, rate=0.0, lifetime=0.7, speed=3.0, speed_spread=0.6,
+                           spread=360, drag=2.5, size=0.3, size_end=0.03, layer=8, glow=True,
+                           colors=((1.0, 0.95, 0.7, 1.0), (1.0, 0.5, 0.2, 0.0))))
 
     hero(s, bodies[level["start"][0]], level["start"][1], level)
     hud(s, n, level)

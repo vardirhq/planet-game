@@ -84,3 +84,19 @@ class Scene:
     def write(self, path):
         doc = {"format_version": 10, "metadata": {"name": self.name}, "entities": self.entities}
         path.write_text(json.dumps(doc, indent=1) + "\n")
+
+
+def particles(texture="textures/dot.png", playing=True, rate=10.0, max_alive=200, lifetime=1.0,
+              lifetime_spread=0.2, speed=2.0, speed_spread=0.3, direction=90.0, spread=30.0,
+              size=0.1, size_end=0.1, colors=((1, 1, 1, 1), (1, 1, 1, 0)), drag=0.0,
+              per_distance=0.0, space="world", layer=0, glow=False, shape_kind="point",
+              shape_size=(1.0, 1.0)):
+    """A particle emitter (`sindri.particles`); colours are paint-program colours."""
+    return {"sindri.particles": {
+        "playing": playing, "texture": texture, "rate": rate, "max": max_alive,
+        "lifetime": lifetime, "lifetime_spread": lifetime_spread, "speed": speed,
+        "speed_spread": speed_spread, "direction": direction, "spread": spread,
+        "shape": shape_kind, "offset": [0.0, 0.0], "shape_size": list(shape_size),
+        "gravity": [0.0, 0.0], "drag": drag, "size": size, "size_end": size_end,
+        "colors": [colour(c) for c in colors], "random_rotation": False, "spin": 0.0,
+        "space": space, "layer": layer, "glow": glow, "per_distance": per_distance}}

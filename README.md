@@ -44,6 +44,11 @@ Each kind of world looks its own: meadow worlds with trees, lakes and clouds,
 dry rocky ones with craters and boulders, banded giants with a ring, crystal
 worlds, ice worlds with polar caps, ocean worlds with islands, cratered moons,
 suns with a turning corona, and home, a little village with lit windows.
+Behind them drift soft nebulae, far galaxies and the odd comet. Rockets leave
+a glowing trail and burst into sparks when they land or break up; stars
+twinkle; Pip kicks up dust, squashes on landing, looks round on arriving
+somewhere new, and trembles near a sun. Quiet music plays from the title on,
+and drops away while a rocket is in flight.
 
 Every level has three stars: one to walk to, and two in space that only the
 right flight passes through. Each launcher holds one rocket. A rocket lost in
@@ -114,6 +119,8 @@ flight. If you change a constant, change it in
 - `title.scene`, `level-1.scene` … `level-18.scene`: written by `tools/level.py`,
   with `tools/scene.py` (writing scene files) and `tools/looks.py` (how each
   kind of planet is drawn).
+- `audio/`: the sounds and music, made by `tools/sounds.py` from plain waves.
+- `textures/`: the particle textures, made by `tools/textures.py`.
 - `scripts/hero.decay`: Pip walking (each planet pulls Pip to its centre),
   boarding, aiming, the preview, and the rocket's flight.
 - `scripts/game.decay`: shared state, the flight constants, `Body` (planets,

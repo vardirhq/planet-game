@@ -71,6 +71,7 @@ HOME = ((0.95, 0.36, 0.42), (0.52, 0.14, 0.20), "home")
 GREY = ((0.62, 0.62, 0.70), (0.32, 0.32, 0.40), "moon")
 SUN = ((1.0, 0.80, 0.25), (1.0, 0.55, 0.15), "sun")
 ICE = ((0.72, 0.9, 1.0), (0.32, 0.5, 0.7), "ice")
+HOLE = ((0.02, 0.0, 0.04), (1.0, 0.7, 0.4), "hole")
 TEAL = ((0.3, 0.8, 0.75), (0.1, 0.4, 0.38), "ocean")
 
 
@@ -88,9 +89,17 @@ def belt(x, y, radius, speed, count, gaps, phase=0.0, size=0.5):
                 phase=phase, size=size)
 
 
+class Hazards(list):
+    """A level's asteroids, carrying its wormholes along with them: the two
+    are what a flight meets besides planets."""
+    portals = ()
+
+
 def rocks(level):
-    """Every asteroid in a level: its orbit and its size."""
-    out = []
+    """Every asteroid in a level, its orbit and size, and its wormholes' ends
+    as `portals`: a flat list, paired 0-1, 2-3 and so on."""
+    out = Hazards()
+    out.portals = [end for pair in level.get("wormholes", []) for end in pair]
     for b in level.get("belts", []):
         for k in range(b["count"]):
             if k in b["gaps"]:

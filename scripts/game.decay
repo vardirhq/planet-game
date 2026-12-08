@@ -31,6 +31,12 @@ shared const POWER_RATE: number = 3.0;
 shared const STAR_REACH: number = 0.75;
 // Degrees either side of a boss's sore spot that a landing rocket hits it.
 shared const SPOT_HALF: number = 14.0;
+// A rocket this near a wormhole's end goes in.
+shared const PORTAL_RADIUS: number = 0.8;
+
+shared fn portal_pos(end: Entity) -> Vec2 {
+    return Vec2(end.transform.position.x, end.transform.position.y);
+}
 shared const BOUNDS_MARGIN: number = 7.0;
 shared const SLIDE_TIME: number = 1.5;
 // A space shark swims after a flying rocket this fast, and eats it this near.
@@ -108,6 +114,8 @@ shared fn body_mass(planet: Entity) -> number {
 script Body {
     @export let density: number = 1.0;
     @export let sun: bool = false;
+    // A black hole: tiny, very heavy, and it swallows any rocket that touches it.
+    @export let hole: bool = false;
     @export let home: bool = false;
     // Radians a second, anticlockwise.
     @export let spin: number = 0.0;

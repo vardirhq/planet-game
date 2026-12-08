@@ -97,6 +97,30 @@ def star(s, id, x, y):
           spin=script("scripts/world.decay", "Spinner"))
 
 
+WORMHOLE_COLOURS = [(0.35, 0.9, 1.0), (1.0, 0.45, 0.9), (0.6, 1.0, 0.4)]
+
+
+def wormhole(s, i, pair):
+    """Both ends of a wormhole, swirling in the same colour so they read as a pair."""
+    rgb = WORMHOLE_COLOURS[i % len(WORMHOLE_COLOURS)]
+    for j, (x, y) in enumerate(pair):
+        id = f"wormhole-{i}-{j}"
+        s.add(id, f"Wormhole {i} {'AB'[j]}", transform(x, y, 0.0), tags=["portal"],
+              brain=script("scripts/world.decay", "Portal",
+                           other_name=f"Wormhole {i} {'AB'[1 - j]}"))
+        size = 2 * flight.PORTAL_RADIUS + 0.4
+        s.add(f"{id}-glow", "Wormhole Glow", transform(0, 0, 0, size * 1.6, size * 1.6), parent=id,
+              look=shape("ellipse", (*rgb, 0.12), layer=5, blend="add"))
+        for k in range(3):
+            # Rings turning opposite ways, each squashed a little, so it swirls.
+            sk = size * (1.0 - k * 0.25)
+            s.add(f"{id}-ring-{k}", "Wormhole Ring", transform(0, 0, 0, sk, sk * 0.85, k), parent=id,
+                  look=shape("ellipse", (0, 0, 0, 0), (*rgb, 0.85 - k * 0.15), 0.08 / sk, layer=6),
+                  spin=script("scripts/world.decay", "Spinner", speed=(2.5 + k) * (-1) ** k))
+        s.add(f"{id}-core", "Wormhole Core", transform(0, 0, 0, size * 0.3, size * 0.3), parent=id,
+              look=shape("ellipse", (0.02, 0.0, 0.06), (*rgb, 1.0), 0.1, layer=6))
+
+
 def clock(s, id, x, y):
     """A pocket clock floating in space: worth extra seconds on a rush level."""
     c = s.add(id, "Clock", transform(x, y, 0.0, 0.9, 0.9), tags=["clock"],
@@ -204,6 +228,10 @@ def bounds(level):
             for x, y in [(b["x"], b["y"])] + ([b["slide"]] if b.get("slide") else []):
                 xs += [x - b["r"], x + b["r"]]
                 ys += [y - b["r"], y + b["r"]]
+    for pair in level.get("wormholes", []):
+        for x, y in pair:
+            xs += [x - 1.0, x + 1.0]
+            ys += [y - 1.0, y + 1.0]
     for b in level.get("belts", []):
         reach = b["radius"] + b["size"]
         xs += [b["x"] - reach, b["x"] + reach]
@@ -337,6 +365,12 @@ def solve(n, level):
         for li in range(len(level["launchers"])):
             assert ("land", level["home"]) not in every_shot(level, li, switched_off(level, -1)), \
                 f"level {n + 1}: launcher {li} reaches home without a switch or lever"
+    if level.get("needs_wormhole"):
+        # Home is only reached through the wormhole.
+        closed = dict(level, wormholes=[])
+        for li in range(len(level["launchers"])):
+            assert ("land", level["home"]) not in every_shot(closed, li), \
+                f"level {n + 1}: launcher {li} reaches home without the wormhole"
     flights = []
     plan = launches(level)
     clock = 0.0
@@ -793,7 +827,7 @@ def level_scene(n, level):
         props = dict(density=b.get("density", 1.0), sun=bool(b.get("sun")), home=home,
                      hollow=bool(b.get("hollow")), door=float(b.get("door", 0.0)),
                      door_width=float(b.get("door_width", 50.0)),
-                     ice=bool(b.get("ice")),
+                     ice=bool(b.get("ice")), hole=bool(b.get("hole")),
                      spin=float(b.get("spin", 0.0)), starts_off=bool(b.get("off")),
                      field_name=f"{name} Field" if targeted else "")
         if b.get("orbit"):
@@ -916,6 +950,8 @@ def level_scene(n, level):
               spin=script("scripts/world.decay", "Spinner", speed=0.0))
 
     asteroids(s, rng, level)
+    for i, pair in enumerate(level.get("wormholes", [])):
+        wormhole(s, i, pair)
     if level.get("shark"):
         space_shark(s, *level["shark"])
     stars, flights = solve(n, level)

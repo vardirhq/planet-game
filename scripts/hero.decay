@@ -23,6 +23,8 @@ struct Flight {
     t: number,
     // Where the level's shark is, if it has one.
     shark: Vec2,
+    // The wormhole end the rocket last came out of, until it is clear of it.
+    skip: Entity,
 }
 
 script Hero {
@@ -59,7 +61,7 @@ script Hero {
     var launcher: Entity = null;
     var aim: number = 0.0;
     var flight: Flight = Flight(pos: Vec2(0.0, 0.0), vel: Vec2(0.0, 0.0), t: 0.0,
-        shark: Vec2(0.0, 0.0));
+        shark: Vec2(0.0, 0.0), skip: null);
     var shark: Entity = null;
     var shark_from: Vec2 = Vec2(0.0, 0.0);
     var preview_shark: Vec2 = Vec2(0.0, 0.0);
@@ -70,6 +72,7 @@ script Hero {
 
     var planets: List<Entity> = [];
     var rocks: List<Entity> = [];
+    var portals: List<Entity> = [];
     var stars: List<Entity> = [];
     var dots: List<Entity> = [];
     // Where the shown path ends: a ring on a world it lands on, a cross where
@@ -121,6 +124,7 @@ script Hero {
             if Body.on(p).sun { this.suns.push(p); }
         }
         this.rocks = World.with_tag("rock");
+        this.portals = World.with_tag("portal");
         for shark in World.with_tag("shark") { this.shark = shark; }
         this.stars = World.with_tag("star");
         this.dots = World.with_tag("dot");
@@ -468,7 +472,7 @@ script Hero {
             shark = Vec2(this.shark.transform.position.x, this.shark.transform.position.y);
         }
         return Flight(pos: Vec2(c.x + cos(up) * r, c.y + sin(up) * r),
-            vel: Vec2(cos(d), sin(d)) * l.strength, t: t, shark: shark);
+            vel: Vec2(cos(d), sin(d)) * l.strength, t: t, shark: shark, skip: null);
     }
 
     // The whole flight the rocket would make, to wherever it ends. The world
@@ -484,11 +488,11 @@ script Hero {
         var landed = false;
         var ended = false;
         for i in 0..steps {
-            f = advance(f, this.planets);
+            f = advance(f, this.planets, this.portals);
             let hit = touching(f, this.planets);
             if hit != null {
                 ended = true;
-                landed = !Body.on(hit).sun && hit != l.planet;
+                landed = !Body.on(hit).sun && !Body.on(hit).hole && hit != l.planet;
                 if Body.on(hit).boss && !inside_shell(hit, f.pos, f.t) {
                     landed = spot_at(hit, f.pos, f.t) != null;
                 }
@@ -621,7 +625,7 @@ script Hero {
         this.owed += dt;
         while this.owed >= FLIGHT_STEP * 0.999 {
             this.owed -= FLIGHT_STEP;
-            this.flight = advance(this.flight, this.planets);
+            this.flight = advance(this.flight, this.planets, this.portals);
             this.flown += FLIGHT_STEP;
             // The world's clock runs with the rocket.
             Game.time = this.flight.t;
@@ -678,6 +682,11 @@ script Hero {
         this.last_end = "arrived after " + steps_flown(this.flown) + " steps";
         if Body.on(planet).sun {
             fail("Burnt up in the sun! Try another aim");
+            return;
+        }
+        if Body.on(planet).hole {
+            fail("Spaghettified! The black hole ate it");
+            Camera.impact(0.6);
             return;
         }
         if Body.on(planet).hollow && this.flight.pos.distance(body_pos(planet, this.flight.t)) < body_radius(planet) {
@@ -865,7 +874,7 @@ script Hero {
 }
 
 // One fixed step of a flight: every planet pulls, then the rocket moves.
-fn advance(f: Flight, planets: List<Entity>) -> Flight {
+fn advance(f: Flight, planets: List<Entity>, portals: List<Entity>) -> Flight {
     var a = Vec2(0.0, 0.0);
     for planet in planets {
         if Body.on(planet).off || inside_shell(planet, f.pos, f.t) { continue; }
@@ -874,8 +883,20 @@ fn advance(f: Flight, planets: List<Entity>) -> Flight {
         a = a + d * (PULL * body_mass(planet) / (d2 * sqrt(d2)));
     }
     let vel = f.vel + a * FLIGHT_STEP;
-    let pos = f.pos + vel * FLIGHT_STEP;
-    return Flight(pos: pos, vel: vel, t: f.t + FLIGHT_STEP, shark: swim(f.shark, pos));
+    var pos = f.pos + vel * FLIGHT_STEP;
+    // A wormhole: in at one end, out of the other at the same offset and speed.
+    var skip = f.skip;
+    if skip != null && pos.distance(portal_pos(skip)) >= PORTAL_RADIUS { skip = null; }
+    for end in portals {
+        let at = portal_pos(end);
+        if end != skip && pos.distance(at) < PORTAL_RADIUS {
+            let out = Portal.on(end).other;
+            pos = portal_pos(out) + (pos - at);
+            skip = out;
+            break;
+        }
+    }
+    return Flight(pos: pos, vel: vel, t: f.t + FLIGHT_STEP, shark: swim(f.shark, pos), skip: skip);
 }
 
 // The planet a rocket at this point of its flight has reached, if any.

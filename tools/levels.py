@@ -563,29 +563,54 @@ LEVELS = [
 # The worlds of the galaxy map, one page each, and their levels in order.
 # World 1 is the rocket and the pull of planets and suns, used every way we
 # could think of. Each world after it brings in an idea of its own.
-# (name, colour, level titles)
+# (name, colour, level titles, theme)
+#
+# A theme gives a world its own sky: the colour of space, the nebulae's hues
+# and the far galaxies' tint. `looks` swaps the look of its ordinary planets
+# for the world's own, by style; suns, home, heavy giants, ice and any planet
+# a hint names by colour keep theirs.
 _BY_TITLE = {level["title"]: level for level in LEVELS}
 WORLD_LEVELS = [
     ("The Cradle", (0.45, 0.9, 0.5), [
         "Small Steps", "First Flight", "In the Way", "Stepping Stones", "Wrong Way",
         "Slingshot", "Boomerang", "S-Bend", "Long Way Round", "Sun Dance",
         "Between Fires", "Moving Target", "Gravity Assist", "More Power", "Escape",
-        "Easy Does It"]),
+        "Easy Does It"],
+     dict(space=(0.05, 0.04, 0.12),
+          nebulae=[(0.5, 0.3, 0.9), (0.2, 0.5, 0.9), (0.9, 0.3, 0.6), (0.2, 0.8, 0.7)],
+          galaxies=(0.85, 0.8, 1.0), looks={})),
     ("Rock Belt", (0.75, 0.75, 0.85), [
         "Rock Ring", "Breakout", "Two Rings", "Lead the Gap", "Windmills", "Gauntlet",
-        "Counter Spin", "Minefield", "Last Stop"]),
+        "Counter Spin", "Minefield", "Last Stop"],
+     dict(space=(0.08, 0.05, 0.04),
+          nebulae=[(0.9, 0.5, 0.2), (0.8, 0.35, 0.15), (0.75, 0.6, 0.35)],
+          galaxies=(1.0, 0.85, 0.65), looks={"meadow": ORANGE, "ocean": GREY})),
     ("Odd Worlds", (0.5, 0.9, 1.0), [
         "Turntable", "Spin Cycle", "Carousel", "Off Switch", "On Switch", "Both Ways",
-        "Thin Ice"]),
+        "Thin Ice"],
+     dict(space=(0.02, 0.06, 0.09),
+          nebulae=[(0.2, 0.9, 0.7), (0.2, 0.6, 0.95), (0.4, 0.95, 0.5)],
+          galaxies=(0.7, 1.0, 0.95), looks={"meadow": TEAL, "desert": PURPLE})),
     ("Lost & Found", (0.8, 0.6, 1.0), [
         "Spare Part", "Bring a Spare", "Stranded", "Detour", "Stuck Together",
-        "Round Trip"]),
+        "Round Trip"],
+     dict(space=(0.07, 0.03, 0.10),
+          nebulae=[(0.8, 0.3, 0.9), (0.95, 0.4, 0.6), (0.5, 0.3, 0.95)],
+          galaxies=(1.0, 0.75, 0.95), looks={"meadow": GREY, "desert": PURPLE})),
 ]
-LEVELS = [_BY_TITLE[title] for _, _, titles in WORLD_LEVELS for title in titles]
+LEVELS = []
+WORLDS = []     # (name, colour, first, last level number)
+for w, (name, rgb, titles, theme) in enumerate(WORLD_LEVELS):
+    first = len(LEVELS) + 1
+    for k, title in enumerate(titles):
+        level = _BY_TITLE[title]
+        # Shown as world-stage, as in "2-3".
+        level["label"] = f"{w + 1}-{k + 1}"
+        level["theme"] = theme
+        for b in level["bodies"]:
+            look = theme["looks"].get(b["style"])
+            if look and not (b.get("sun") or b.get("ice")):
+                b["fill"], b["stroke"], b["style"] = look
+        LEVELS.append(level)
+    WORLDS.append((name, rgb, first, len(LEVELS)))
 assert len(LEVELS) == len(_BY_TITLE), "every level belongs to exactly one world"
-
-# (name, colour, first, last level number)
-WORLDS = []
-for name, rgb, titles in WORLD_LEVELS:
-    first = WORLDS[-1][3] + 1 if WORLDS else 1
-    WORLDS.append((name, rgb, first, first + len(titles) - 1))

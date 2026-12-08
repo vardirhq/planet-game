@@ -9,6 +9,7 @@ import math
 STEP = 1.0 / 60.0          # fixed flight step, seconds
 G = 12.0                   # surface pull of a planet of mass r*r, units/s^2
 SHIP_RADIUS = 0.35
+WALL = 0.35                # how thick a hollow planet's shell is
 LAUNCH_HEIGHT = 0.9        # how far above the pad the rocket starts
 MAX_FLIGHT = 12.0          # seconds before a rocket is given up as lost
 AIM_RATE = 45.0            # degrees a second while A or D is held
@@ -32,6 +33,23 @@ def surface_angle(body, degrees, t):
     A spinning planet carries its launchers, switches and Pip round with it.
     """
     return math.radians(degrees) + body.get("spin", 0.0) * t
+
+
+def inside_shell(body, x, y, t):
+    """Whether (x, y) is inside a hollow planet's shell, where it has no pull."""
+    if not body.get("hollow"):
+        return False
+    bx, by = body_pos(body, t)
+    return math.hypot(x - bx, y - by) < body["r"] - WALL
+
+
+def in_door(body, x, y, t):
+    """Whether (x, y) lines up with the gap in a hollow planet's shell."""
+    bx, by = body_pos(body, t)
+    centre = math.radians(body.get("door", 0.0)) + body.get("spin", 0.0) * t
+    a = math.atan2(y - by, x - bx) - centre
+    a = (a + math.pi) % (2 * math.pi) - math.pi
+    return abs(a) < math.radians(body.get("door_width", 50.0)) / 2
 
 
 def mass(body):
@@ -61,7 +79,8 @@ def fly(bodies, start, stars, bounds, t0, source, rocks=(), off=frozenset()):
     Bodies whose index is in `off` have had their pull switched off; they are
     still solid. Returns (outcome, body or rock index or None, stars taken,
     path, seconds). outcome is "land", "sun", "home"
-    (back on its own planet), "rock" or "lost".
+    (back on its own planet), "rock", "wall" (the inside of a hollow planet's
+    shell) or "lost".
     """
     x, y, vx, vy = start
     t = t0
@@ -71,7 +90,7 @@ def fly(bodies, start, stars, bounds, t0, source, rocks=(), off=frozenset()):
     for n in range(int(MAX_FLIGHT / STEP)):
         ax = ay = 0.0
         for k, b in enumerate(bodies):
-            if k in off:
+            if k in off or inside_shell(b, x, y, t):
                 continue
             bx, by = body_pos(b, t)
             dx, dy = bx - x, by - y
@@ -95,7 +114,16 @@ def fly(bodies, start, stars, bounds, t0, source, rocks=(), off=frozenset()):
                 return "rock", i, taken, path, t - t0
         for i, b in enumerate(bodies):
             bx, by = body_pos(b, t)
-            if math.hypot(bx - x, by - y) < b["r"] + SHIP_RADIUS:
+            d = math.hypot(bx - x, by - y)
+            if b.get("hollow"):
+                if b["r"] - WALL - SHIP_RADIUS < d < b["r"] + SHIP_RADIUS and not in_door(b, x, y, t):
+                    if d < b["r"]:
+                        return "wall", i, taken, path, t - t0
+                    if i == source:
+                        return "home", i, taken, path, t - t0
+                    return "land", i, taken, path, t - t0
+                continue
+            if d < b["r"] + SHIP_RADIUS:
                 if b.get("sun"):
                     return "sun", i, taken, path, t - t0
                 if i == source:

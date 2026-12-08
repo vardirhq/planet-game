@@ -102,10 +102,32 @@ def planet(s, rng, pid, name, b, tags, body_script, parent=None):
     x, y = flight.body_pos(b, 0.0)
     r, fill, stroke = b["r"], b["fill"], b["stroke"]
     parts = {"look": shape("ellipse", fill, stroke, 0.05, layer=2)}
+    if b.get("hollow"):
+        # Dim inside, so what is in there shows.
+        parts["look"] = shape("ellipse", (0.0, 0.0, 0.0, 0.35), (0, 0, 0, 0), 0.0, layer=1)
     if body_script:
         parts["body"] = body_script
     s.add(pid, name, transform(x, y, 0.0, 2 * r, 2 * r), parent=parent, tags=tags, **parts)
-    paint(s, rng, pid, name, b)
+    if b.get("hollow"):
+        shell(s, pid, b)
+    else:
+        paint(s, rng, pid, name, b)
+
+
+def shell(s, pid, b):
+    """A hollow planet's wall, in pieces round its edge, with the door left open."""
+    r, wall = b["r"], flight.WALL
+    count = max(24, int(2 * math.pi * r / 0.3))
+    mid = 0.5 - wall / (4 * r)      # the wall's middle, in the planet's own unit circle
+    for j in range(count):
+        a = 2 * math.pi * j / count
+        if flight.in_door(dict(b, x=0, y=0, spin=0.0), math.cos(a) * r, math.sin(a) * r, 0.0):
+            continue
+        s.add(f"{pid}-wall-{j}", "Shell", transform(math.cos(a) * mid, math.sin(a) * mid, 0,
+                                                     wall / (2 * r) + 0.01,
+                                                     2 * math.pi * mid / count * 1.2,
+                                                     a),
+              parent=pid, look=shape("rect", b["fill"], b["stroke"], 0.02, layer=2))
 
 
 def on_surface(b, degrees, height, t=0.0):
@@ -278,8 +300,13 @@ def solve(n, level):
             if b.get("orbit"):
                 continue  # a moon sweeps past stars; only still planets could hide one
             for bx, by in [flight.body_pos(b, 0.0)] + ([b["slide"]] if b.get("slide") else []):
-                assert math.hypot(x - bx, y - by) > b["r"] + 0.8, \
-                    f"level {n + 1}: star {i} in a planet"
+                d = math.hypot(x - bx, y - by)
+                if b.get("hollow"):
+                    # Inside a shell is open space; only its wall hides a star.
+                    assert abs(d - b["r"] + flight.WALL / 2) > flight.WALL / 2 + 0.8, \
+                        f"level {n + 1}: star {i} in a shell's wall"
+                else:
+                    assert d > b["r"] + 0.8, f"level {n + 1}: star {i} in a planet"
     for i, ((k, _), (x, y)) in enumerate(zip(level["space_stars"], stars)):
         li, frames, push = plan[k]
         t0 = flights[k][2]
@@ -601,6 +628,8 @@ def level_scene(n, level):
         targeted = any(sw["target"] == i and not sw.get("moves")
                        for sw in level.get("switches", []))
         props = dict(density=b.get("density", 1.0), sun=bool(b.get("sun")), home=home,
+                     hollow=bool(b.get("hollow")), door=float(b.get("door", 0.0)),
+                     door_width=float(b.get("door_width", 50.0)),
                      ice=bool(b.get("ice")),
                      spin=float(b.get("spin", 0.0)), starts_off=bool(b.get("off")),
                      field_name=f"{name} Field" if targeted else "")
@@ -765,6 +794,8 @@ SCENERY = [
      (ICE, -9.3, -1.5, 1.1)],
     [(PURPLE, 0, -11.5, 6.5), (HOME, 7.6, 4.4, 1.3), (GREY, -7.9, 4.6, 0.8),
      (TEAL, -9.4, -1.4, 1.0)],
+    [(TEAL, 0, -11.5, 6.5), (GREEN, 7.7, 4.5, 1.2), (PURPLE, -7.8, 4.4, 1.4),
+     (ORANGE, -9.3, -1.3, 0.7)],
 ]
 assert len(SCENERY) == len(WORLDS)
 

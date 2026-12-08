@@ -174,6 +174,7 @@ script Hero {
         var nearest: Entity = null;
         var gap = 1000000.0;
         for planet in this.planets {
+            if inside_shell(planet, pos, Game.time) { continue; }
             let c = body_pos(planet, Game.time);
             let g = pos.distance(c) - body_radius(planet);
             if g < gap {
@@ -251,6 +252,7 @@ script Hero {
         pos = pos + this.vel * dt;
 
         for planet in this.planets {
+            if inside_shell(planet, pos, Game.time) { continue; }
             let c = body_pos(planet, Game.time);
             let floor_at = body_radius(planet) + this.half_height;
             let d = pos.distance(c);
@@ -538,6 +540,10 @@ script Hero {
             fail("Burnt up in the sun! Try another aim");
             return;
         }
+        if Body.on(planet).hollow && this.flight.pos.distance(body_pos(planet, this.flight.t)) < body_radius(planet) {
+            fail("Bonk! That was the inside of the shell");
+            return;
+        }
         if planet == this.source {
             fail("Back where you started. Try another aim");
             return;
@@ -716,7 +722,7 @@ script Hero {
 fn advance(f: Flight, planets: List<Entity>) -> Flight {
     var a = Vec2(0.0, 0.0);
     for planet in planets {
-        if Body.on(planet).off { continue; }
+        if Body.on(planet).off || inside_shell(planet, f.pos, f.t) { continue; }
         let d = body_pos(planet, f.t) - f.pos;
         let d2 = d.dot(d);
         a = a + d * (PULL * body_mass(planet) / (d2 * sqrt(d2)));
@@ -728,7 +734,12 @@ fn advance(f: Flight, planets: List<Entity>) -> Flight {
 // The planet a rocket at this point of its flight has reached, if any.
 fn touching(f: Flight, planets: List<Entity>) -> Entity {
     for planet in planets {
-        if f.pos.distance(body_pos(planet, f.t)) < body_radius(planet) + SHIP_RADIUS {
+        let d = f.pos.distance(body_pos(planet, f.t));
+        let r = body_radius(planet);
+        if !Body.on(planet).hollow {
+            if d < r + SHIP_RADIUS { return planet; }
+        } else if d < r + SHIP_RADIUS && d > r - WALL - SHIP_RADIUS && !in_door(planet, f.pos, f.t) {
+            // A shell is only its wall: through the door is the way in.
             return planet;
         }
     }

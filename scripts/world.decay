@@ -54,7 +54,8 @@ fn planet_under(thing: Entity) -> Entity {
     var under: Entity = null;
     let me = Vec2(thing.transform.position.x, thing.transform.position.y);
     for p in World.with_tag("planet") {
-        let gap = me.distance(body_pos(p, 0.0)) - body_radius(p);
+        // Measured either side of a surface: inside a shell, the shell is far.
+        let gap = abs(me.distance(body_pos(p, 0.0)) - body_radius(p));
         if gap < best {
             best = gap;
             under = p;

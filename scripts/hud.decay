@@ -1,5 +1,5 @@
 // How many levels there are, and the scene each lives in.
-shared const LEVEL_COUNT: number = 33.0;
+shared const LEVEL_COUNT: number = 35.0;
 
 shared fn level_scene(level: number) -> String {
     return "level-" + level + ".scene";

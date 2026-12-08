@@ -95,6 +95,9 @@ script Body {
     @export let slides: bool = false;
     @export let slide_x: number = 0.0;
     @export let slide_y: number = 0.0;
+    // How far the track bows out to its left, as a share of its length: two
+    // planets that swap places swing round each other rather than collide.
+    @export let swing: number = 0.0;
     // Whether its pull on rockets is switched off. It is still solid.
     var off: bool = false;
     var field: Entity = null;
@@ -119,8 +122,11 @@ script Body {
             if this.slid < this.slide_to { this.slid = min(this.slide_to, this.slid + dt / SLIDE_TIME); }
             if this.slid > this.slide_to { this.slid = max(this.slide_to, this.slid - dt / SLIDE_TIME); }
             let e = this.slid * this.slid * (3.0 - 2.0 * this.slid);
-            this.transform.position.x = lerp(this.base_x, this.slide_x, e);
-            this.transform.position.y = lerp(this.base_y, this.slide_y, e);
+            let bow = sin(PI * e) * this.swing;
+            this.transform.position.x = lerp(this.base_x, this.slide_x, e)
+                - (this.slide_y - this.base_y) * bow;
+            this.transform.position.y = lerp(this.base_y, this.slide_y, e)
+                + (this.slide_x - this.base_x) * bow;
         }
         if this.orbit_radius <= 0.0 { return; }
         // The same orbit body_pos works out for everyone else.

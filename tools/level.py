@@ -147,6 +147,8 @@ def at_launch(level, k):
     for sw, before in level.get("flips", []):
         if before <= k and level["switches"][sw].get("moves"):
             moved ^= {level["switches"][sw]["target"]}
+            if "also" in level["switches"][sw]:
+                moved ^= {level["switches"][sw]["also"]}
     if not moved:
         return level
     bodies = [dict(b) for b in level["bodies"]]
@@ -517,18 +519,32 @@ def hud(s, n, level):
               label=text(label, 0.05, (1.0, 1.0, 1.0), layer=133))
 
 
+def body_name(level, i):
+    b = level["bodies"][i]
+    return "Home" if i == level["home"] else (f"Sun {i}" if b.get("sun") else f"Planet {i}")
+
+
+def track_point(b, e):
+    """Where a sliding planet is, `e` of the way along its track (as Body works it out)."""
+    (x0, y0), (x1, y1) = (b["x"], b["y"]), b["slide"]
+    bow = math.sin(math.pi * e) * b.get("swing", 0.0)
+    return (x0 + (x1 - x0) * e - (y1 - y0) * bow, y0 + (y1 - y0) * e + (x1 - x0) * bow)
+
+
 def track(s, pid, b):
     """The rail a sliding planet runs along, and a faint outline at each end."""
     (x0, y0), (x1, y1) = (b["x"], b["y"]), b["slide"]
-    length = math.hypot(x1 - x0, y1 - y0)
-    turn = math.atan2(y1 - y0, x1 - x0)
+    length = math.hypot(x1 - x0, y1 - y0) * (1 + 2 * abs(b.get("swing", 0.0)))
     count = max(2, int(length / 0.45))
     for j in range(count + 1):
-        f = j / count
-        s.add(f"{pid}-track-{j}", "Track", transform(x0 + (x1 - x0) * f, y0 + (y1 - y0) * f,
-                                                     -0.5, 0.22, 0.07, turn),
+        x, y = track_point(b, j / count)
+        ax, ay = track_point(b, min(1.0, j / count + 0.01))
+        bx, by = track_point(b, max(0.0, j / count - 0.01))
+        turn = math.atan2(ay - by, ax - bx)
+        s.add(f"{pid}-track-{j}", "Track", transform(x, y, -0.5, 0.22, 0.07, turn),
               look=shape("rect", (1.0, 0.8, 0.35, 0.55), layer=1, corner_radius=0.5))
-    for j, (x, y) in enumerate([(x0, y0), (x1, y1)]):
+    ends = [(x0, y0)] if b.get("swapped") else [(x0, y0), (x1, y1)]
+    for j, (x, y) in enumerate(ends):
         s.add(f"{pid}-end-{j}", "Track End", transform(x, y, -0.5, 2 * b["r"] + 0.3, 2 * b["r"] + 0.3),
               look=shape("ellipse", (0, 0, 0, 0), (1.0, 0.8, 0.35, 0.5), 0.025, layer=1))
 
@@ -556,7 +572,7 @@ def level_scene(n, level):
     for i, b in enumerate(bodies):
         pid = f"planet-{i}"
         home = i == level["home"]
-        name = "Home" if home else ("Sun" if b.get("sun") else f"Planet {i}")
+        name = body_name(level, i)
         targeted = any(sw["target"] == i and not sw.get("moves")
                        for sw in level.get("switches", []))
         props = dict(density=b.get("density", 1.0), sun=bool(b.get("sun")), home=home,
@@ -568,8 +584,11 @@ def level_scene(n, level):
             props.update(orbit_x=ox, orbit_y=oy, orbit_radius=rad, orbit_speed=speed,
                          orbit_phase=phase)
         if b.get("slide"):
-            props.update(slides=True, slide_x=float(b["slide"][0]), slide_y=float(b["slide"][1]))
-            track(s, pid, b)
+            props.update(slides=True, slide_x=float(b["slide"][0]), slide_y=float(b["slide"][1]),
+                         swing=float(b.get("swing", 0.0)))
+            # Where two planets swap, each draws only the end it starts at.
+            swapped = any(o is not b and o.get("slide") == (b["x"], b["y"]) for o in bodies)
+            track(s, pid, dict(b, swapped=swapped))
         planet(s, rng, pid, name, b, ["planet"], script("scripts/game.decay", "Body", **props))
         if targeted:
             # The pull a switch turns on and off, drawn as a ring round the planet.
@@ -617,12 +636,11 @@ def level_scene(n, level):
         b = bodies[sw["body"]]
         (x, y), turn = on_surface(b, sw["deg"], 0.05)
         sid = f"switch-{i}"
-        target = bodies[sw["target"]]
-        tname = "Home" if sw["target"] == level["home"] else (
-            "Sun" if target.get("sun") else f"Planet {sw['target']}")
+        tname = body_name(level, sw["target"])
         s.add(sid, f"Switch {i}", transform(x, y, 0.0, 1.0, 1.0, turn), tags=["switch"],
               brain=script("scripts/world.decay", "Switch", deg=float(sw["deg"]),
                            moves=bool(sw.get("moves")),
+                           also_name=body_name(level, sw["also"]) if "also" in sw else "",
                            target_name=tname, on_name=f"Switch {i} On",
                            off_name=f"Switch {i} Off"))
         s.add(f"{sid}-post", "Switch Post", transform(0, 0.3, 0, 0.12, 0.6), parent=sid,

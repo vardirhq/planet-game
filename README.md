@@ -10,7 +10,7 @@ launcher throws, riding a spinning world round, switching a planet's pull off,
 keeping your footing on ice, fetching a battery for a dead launcher, and
 picking up a stranded friend on the way.
 
-Thirty-four levels in four worlds, each level teaching one idea.
+Thirty-eight levels in four worlds, each level teaching one idea.
 
 **World 1, The Cradle**: the rocket and the pull of planets and suns, used
 every way we could think of.
@@ -73,15 +73,21 @@ and the rocket is smashed, so every flight is about when as much as where.
 32. **Thin Ice**: the middle world is ice, and Pip slides; ease onto its
     launcher.
 
-**World 4, Lost & Found**: things to fetch and people to find.
+**World 4, Lost & Found**: batteries for dead launchers and friends to find,
+so each level is an errand as much as a flight.
 
 33. **Spare Part**: the launcher is dead; jump to the little world next door
     for a battery and carry it back.
-34. **Stranded**: someone is stuck on the crystal world; home only counts
+34. **Bring a Spare**: the launcher on the next world is dead, so take a
+    battery with you.
+35. **Stranded**: someone is stuck on the crystal world; home only counts
     once they are with you.
-
-World 4 is only begun: it will grow a full page of levels built round its
-own idea.
+36. **Detour**: a friend waits on a world off the way home; go up for them
+    first.
+37. **Stuck Together**: a friend is stuck because their launcher is dead;
+    bring them a battery and leave together.
+38. **Round Trip**: two friends on two worlds, and three flights to collect
+    them both.
 
 Each kind of world looks its own: meadow worlds with trees, lakes and clouds,
 dry rocky ones with craters and boulders, banded giants with a ring, crystal
@@ -164,7 +170,7 @@ flight. If you change a constant, change it in
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-34.scene`: written by `tools/level.py`,
+- `title.scene`, `level-1.scene` … `level-38.scene`: written by `tools/level.py`,
   with `tools/scene.py` (writing scene files) and `tools/looks.py` (how each
   kind of planet is drawn).
 - `audio/`: the sounds and music, made by `tools/sounds.py` from plain waves.

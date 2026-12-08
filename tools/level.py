@@ -20,7 +20,7 @@ from scene import Scene, colour, particles, script, shape, text, transform, ui_s
 
 ROOT = Path(__file__).resolve().parent.parent
 HALF_HEIGHT = 0.45
-DOTS = 40
+DOTS = 120
 # The solution's aim must sit this many frames inside its window, each side,
 # and launching this many frames early or late must still get there.
 MARGIN = 3
@@ -122,8 +122,9 @@ def bounds(level):
             xs += [ox - rad - b["r"], ox + rad + b["r"]]
             ys += [oy - rad - b["r"], oy + rad + b["r"]]
         else:
-            xs += [b["x"] - b["r"], b["x"] + b["r"]]
-            ys += [b["y"] - b["r"], b["y"] + b["r"]]
+            for x, y in [(b["x"], b["y"])] + ([b["slide"]] if b.get("slide") else []):
+                xs += [x - b["r"], x + b["r"]]
+                ys += [y - b["r"], y + b["r"]]
     for b in level.get("belts", []):
         reach = b["radius"] + b["size"]
         xs += [b["x"] - reach, b["x"] + reach]
@@ -132,15 +133,33 @@ def bounds(level):
 
 
 def launches(level):
-    """The solution's launches as (launcher index, aim frames, time, power frames)."""
-    return [tuple(s) + (0,) * (4 - len(s)) for s in level["solution"]]
+    """The solution's launches as (launcher index, aim frames, power frames).
+
+    There is no time to give: the world only moves while a rocket flies, so
+    each launch goes at the clock the flights before it left."""
+    return [tuple(s) + (0,) * (3 - len(s)) for s in level["solution"]]
+
+
+def at_launch(level, k):
+    """The level as it stands when launch `k` goes: the levers flipped by then
+    have slid their planets to the other ends of their tracks."""
+    moved = set()
+    for sw, before in level.get("flips", []):
+        if before <= k and level["switches"][sw].get("moves"):
+            moved ^= {level["switches"][sw]["target"]}
+    if not moved:
+        return level
+    bodies = [dict(b) for b in level["bodies"]]
+    for i in moved:
+        bodies[i]["x"], bodies[i]["y"] = bodies[i]["slide"]
+    return dict(level, bodies=bodies)
 
 
 def switched_off(level, k):
     """The bodies whose pull is off when launch `k` of the solution goes."""
     off = {i for i, b in enumerate(level["bodies"]) if b.get("off")}
     for sw, before in level.get("flips", []):
-        if before <= k:
+        if before <= k and not level["switches"][sw].get("moves"):
             off ^= {level["switches"][sw]["target"]}
     return frozenset(off)
 
@@ -154,7 +173,7 @@ def window(level, launcher, frames, t0, push=0, pull_off=frozenset()):
     bodies = level["bodies"]
     b = bodies[launcher["body"]]
 
-    def outcome(f, t=t0, p=push):
+    def outcome(f, t=t0, p=push):  # noqa: B008
         power = flight.power_after(launcher, p)
         start = flight.launch_state(b, launcher["deg"], flight.aim_after(f, launcher), power, t)
         o, i, _, path, secs = flight.fly(bodies, start, [], bounds(level), t, launcher["body"],
@@ -162,9 +181,6 @@ def window(level, launcher, frames, t0, push=0, pull_off=frozenset()):
         return (o, i), path, secs
 
     want, path, secs = outcome(frames)
-    for late in range(-MARGIN, MARGIN + 1):
-        got = outcome(frames, t0 + late * flight.STEP)[0]
-        assert got == want, f"launching {late} frames off at {t0}s ends {got}, not {want}"
     if adjustable(launcher):
         for off in range(-MARGIN, MARGIN + 1):
             got = outcome(frames, t0, push + off)[0]
@@ -178,14 +194,44 @@ def window(level, launcher, frames, t0, push=0, pull_off=frozenset()):
     return want, path, secs, lo, hi
 
 
+def every_shot(level, li, off=frozenset()):
+    """Where every aim and power of launcher `li` ends, as a set of (outcome, body)."""
+    l = level["launchers"][li]
+    b = level["bodies"][l["body"]]
+    limit = int(flight.AIM_LIMIT / (flight.AIM_RATE * flight.STEP)) + 1
+    aims = range(-limit, limit + 1) if l.get("turns", True) else [0]
+    pushes = [0]
+    if adjustable(l):
+        rate = flight.POWER_RATE * flight.STEP
+        lo = -int((l["power"] - l["min_power"]) / rate) - 1
+        hi = int((l["max_power"] - l["power"]) / rate) + 1
+        pushes = list(range(lo, hi + 1, 2))
+    ends = set()
+    for p in pushes:
+        for f in aims:
+            start = flight.launch_state(b, l["deg"], flight.aim_after(f, l),
+                                        flight.power_after(l, p), 0.0)
+            o, i = flight.fly(level["bodies"], start, [], bounds(level), 0.0, l["body"],
+                              rocks(level), off)[:2]
+            ends.add((o, i))
+    return ends
+
+
 def solve(n, level):
     """Flies the solution; returns the space stars' positions and each flight."""
     bodies = level["bodies"]
     for l in level["launchers"]:
         assert not bodies[l["body"]].get("orbit"), "launchers stand on still planets"
+    if level.get("needs_flips"):
+        # A puzzle: as the level starts, no shot from anywhere gets home.
+        for li in range(len(level["launchers"])):
+            assert ("land", level["home"]) not in every_shot(level, li, switched_off(level, -1)), \
+                f"level {n + 1}: launcher {li} reaches home without a switch or lever"
     flights = []
     plan = launches(level)
-    for k, (li, frames, t0, push) in enumerate(plan):
+    clock = 0.0
+    for k, (li, frames, push) in enumerate(plan):
+        t0 = clock
         launcher = level["launchers"][li]
         last = k == len(plan) - 1
         target = level["home"] if last else level["launchers"][plan[k + 1][0]]["body"]
@@ -195,33 +241,37 @@ def solve(n, level):
             assert launcher["min_power"] < p < launcher["max_power"], \
                 f"level {n + 1}: power {p} is at an end of its range"
         assert launcher.get("turns", True) or frames == 0, f"level {n + 1}: launcher {li} cannot turn"
-        want, path, secs, lo, hi = window(level, launcher, frames, t0, push,
+        want, path, secs, lo, hi = window(at_launch(level, k), launcher, frames, t0, push,
                                           switched_off(level, k))
         name = f"level {n + 1} launch {k + 1}"
         assert want == ("land", target), f"{name} ends {want}, not on body {target}"
         assert frames - lo >= MARGIN and hi - frames >= MARGIN, \
             f"{name}: aim {frames} is too near the edge of {lo}..{hi}"
-        flights.append((path, secs))
+        flights.append((path, secs, t0))
+        clock += secs
     stars = []
     for k, fraction in level["space_stars"]:
-        path, _ = flights[k]
+        path = flights[k][0]
         stars.append(path[int(len(path) * fraction)])
     for i, (x, y) in enumerate(stars):
         for b in bodies:
             if b.get("orbit"):
                 continue  # a moon sweeps past stars; only still planets could hide one
-            bx, by = flight.body_pos(b, 0.0)
-            assert math.hypot(x - bx, y - by) > b["r"] + 0.8, f"level {n + 1}: star {i} in a planet"
+            for bx, by in [flight.body_pos(b, 0.0)] + ([b["slide"]] if b.get("slide") else []):
+                assert math.hypot(x - bx, y - by) > b["r"] + 0.8, \
+                    f"level {n + 1}: star {i} in a planet"
     for i, ((k, _), (x, y)) in enumerate(zip(level["space_stars"], stars)):
-        li, frames, t0, push = plan[k]
+        li, frames, push = plan[k]
+        t0 = flights[k][2]
         launcher = level["launchers"][li]
         if not launcher.get("turns", True):
             continue
-        b = bodies[launcher["body"]]
+        now = at_launch(level, k)["bodies"]
+        b = now[launcher["body"]]
         for f in range(frames - STAR_SLACK, frames + STAR_SLACK + 1):
             start = flight.launch_state(b, launcher["deg"], flight.aim_after(f, launcher),
                                         flight.power_after(launcher, push), t0)
-            path = flight.fly(bodies, start, [], bounds(level), t0, launcher["body"],
+            path = flight.fly(now, start, [], bounds(level), t0, launcher["body"],
                               rocks(level), switched_off(level, k))[3]
             near = min(math.hypot(px - x, py - y) for px, py in path)
             assert near < flight.STAR_REACH * 0.8, \
@@ -241,30 +291,44 @@ def steps_for(level, flights):
         steps.append(step)
         clock += seconds
 
-    for k, (li, frames, t0, push) in enumerate(launches(level)):
+    done = []  # the flips made so far
+    for k, (li, frames, push) in enumerate(launches(level)):
         launcher = level["launchers"][li]
+        # Planets slid by levers already pulled stand at their tracks' other ends.
+        bodies = at_launch(dict(level, flips=done), k)["bodies"]
+        # Where things stand: the world has moved only while rockets flew.
+        world = flights[k][2]
         for w in [w for w in walk_stars if w[0] == launcher["body"]]:
-            (x, y), _ = on_surface(bodies[w[0]], w[1], star_height(w), clock)
+            (x, y), _ = on_surface(bodies[w[0]], w[1], star_height(w), world)
             go(f"place:hero={x:.3f},{y:.3f}", 1 / 60)
             go("wait:0.4", 0.4)
             walk_stars.remove(w)
         for kind in ("batteries", "friends"):
             for bi, deg, before in level.get(kind, []):
                 if before == k:
-                    (x, y), _ = on_surface(bodies[bi], deg, HALF_HEIGHT, clock)
+                    (x, y), _ = on_surface(bodies[bi], deg, HALF_HEIGHT, world)
                     go(f"place:hero={x:.3f},{y:.3f}", 1 / 60)
                     go("wait:0.4", 0.4)
         for sw, before in level.get("flips", []):
             if before != k:
                 continue
             switch = level["switches"][sw]
-            assert switch["body"] == launcher["body"], "a switch is flipped from the launch's planet"
-            (x, y), _ = on_surface(bodies[switch["body"]], switch["deg"], HALF_HEIGHT, clock)
+            for w in [w for w in walk_stars if w[0] == switch["body"]]:
+                (x, y), _ = on_surface(bodies[w[0]], w[1], star_height(w), world)
+                go(f"place:hero={x:.3f},{y:.3f}", 1 / 60)
+                go("wait:0.4", 0.4)
+                walk_stars.remove(w)
+            (x, y), _ = on_surface(bodies[switch["body"]], switch["deg"], HALF_HEIGHT, world)
             go(f"place:hero={x:.3f},{y:.3f}", 1 / 60)
             go("wait:0.4", 0.4)
             go("key:Space", 1 / 60)
             go("wait:0.2", 0.2)
-        (x, y), _ = on_surface(bodies[launcher["body"]], launcher["deg"], HALF_HEIGHT, clock)
+            done.append((sw, k))
+            if switch.get("moves"):
+                # The planet slides; the rocket waits for it.
+                go("wait:1.7", 1.7)
+                bodies = at_launch(dict(level, flips=done), k)["bodies"]
+        (x, y), _ = on_surface(bodies[launcher["body"]], launcher["deg"], HALF_HEIGHT, world)
         go(f"place:hero={x:.3f},{y:.3f}", 1 / 60)
         go("wait:0.4", 0.4)
         go("key:Space", 1 / 60)
@@ -279,12 +343,9 @@ def steps_for(level, flights):
             go(f"hold:{key}", 0)
             go(f"wait:{abs(push) / 60:.4f}", abs(push) / 60)
             go(f"release:{key}", 0)
-        assert clock <= t0 + 1e-6, f"launch {k + 1} is due at {t0}s, but boarding takes until {clock:.2f}s"
-        if clock < t0:
-            go(f"wait:{t0 - clock:.3f}", t0 - clock)
         go("key:Space", 1 / 60)
         go(f"wait:{flights[k][1] + 0.6:.2f}", flights[k][1] + 0.6)
-    if not level["launchers"]:
+    if not level["solution"]:
         # Crossed on foot: the stars are on the way, and the steps say how.
         for step in level["walk_steps"]:
             if isinstance(step, tuple):
@@ -456,6 +517,22 @@ def hud(s, n, level):
               label=text(label, 0.05, (1.0, 1.0, 1.0), layer=133))
 
 
+def track(s, pid, b):
+    """The rail a sliding planet runs along, and a faint outline at each end."""
+    (x0, y0), (x1, y1) = (b["x"], b["y"]), b["slide"]
+    length = math.hypot(x1 - x0, y1 - y0)
+    turn = math.atan2(y1 - y0, x1 - x0)
+    count = max(2, int(length / 0.45))
+    for j in range(count + 1):
+        f = j / count
+        s.add(f"{pid}-track-{j}", "Track", transform(x0 + (x1 - x0) * f, y0 + (y1 - y0) * f,
+                                                     -0.5, 0.22, 0.07, turn),
+              look=shape("rect", (1.0, 0.8, 0.35, 0.55), layer=1, corner_radius=0.5))
+    for j, (x, y) in enumerate([(x0, y0), (x1, y1)]):
+        s.add(f"{pid}-end-{j}", "Track End", transform(x, y, -0.5, 2 * b["r"] + 0.3, 2 * b["r"] + 0.3),
+              look=shape("ellipse", (0, 0, 0, 0), (1.0, 0.8, 0.35, 0.5), 0.025, layer=1))
+
+
 def level_scene(n, level):
     rng = random.Random(100 + n)
     s = Scene(f"{n + 1}  {level['title']}")
@@ -480,7 +557,8 @@ def level_scene(n, level):
         pid = f"planet-{i}"
         home = i == level["home"]
         name = "Home" if home else ("Sun" if b.get("sun") else f"Planet {i}")
-        targeted = any(sw["target"] == i for sw in level.get("switches", []))
+        targeted = any(sw["target"] == i and not sw.get("moves")
+                       for sw in level.get("switches", []))
         props = dict(density=b.get("density", 1.0), sun=bool(b.get("sun")), home=home,
                      ice=bool(b.get("ice")),
                      spin=float(b.get("spin", 0.0)), starts_off=bool(b.get("off")),
@@ -489,6 +567,9 @@ def level_scene(n, level):
             ox, oy, rad, speed, phase = b["orbit"]
             props.update(orbit_x=ox, orbit_y=oy, orbit_radius=rad, orbit_speed=speed,
                          orbit_phase=phase)
+        if b.get("slide"):
+            props.update(slides=True, slide_x=float(b["slide"][0]), slide_y=float(b["slide"][1]))
+            track(s, pid, b)
         planet(s, rng, pid, name, b, ["planet"], script("scripts/game.decay", "Body", **props))
         if targeted:
             # The pull a switch turns on and off, drawn as a ring round the planet.
@@ -512,7 +593,7 @@ def level_scene(n, level):
                            min_power=float(l.get("min_power", 0.0)),
                            max_power=float(l.get("max_power", 0.0)),
                            turns=l.get("turns", True),
-                           preview=l["preview"], deg=float(l["deg"]),
+                           deg=float(l["deg"]),
                            rocket_name=f"Launcher {i} Rocket", arrow_name=f"Launcher {i} Arrow",
                            dead=bool(l.get("dead")),
                            dead_name=f"Launcher {i} Dead" if l.get("dead") else ""))
@@ -541,12 +622,17 @@ def level_scene(n, level):
             "Sun" if target.get("sun") else f"Planet {sw['target']}")
         s.add(sid, f"Switch {i}", transform(x, y, 0.0, 1.0, 1.0, turn), tags=["switch"],
               brain=script("scripts/world.decay", "Switch", deg=float(sw["deg"]),
+                           moves=bool(sw.get("moves")),
                            target_name=tname, on_name=f"Switch {i} On",
                            off_name=f"Switch {i} Off"))
         s.add(f"{sid}-post", "Switch Post", transform(0, 0.3, 0, 0.12, 0.6), parent=sid,
               look=shape("rect", (0.75, 0.78, 0.85), (0.2, 0.2, 0.3), 0.08, layer=5,
                          corner_radius=0.3))
-        for state, rgb in [("on", (0.35, 1.0, 0.85)), ("off", (1.0, 0.35, 0.35))]:
+        # A lever's light is the gold of its track, then violet once pulled.
+        lights = [("on", (0.35, 1.0, 0.85)), ("off", (1.0, 0.35, 0.35))]
+        if sw.get("moves"):
+            lights = [("on", (1.0, 0.8, 0.35)), ("off", (0.75, 0.45, 1.0))]
+        for state, rgb in lights:
             s.add(f"{sid}-{state}", f"Switch {i} {state.title()}",
                   transform(0, 0.68, 0, 0.32, 0.32), parent=sid,
                   look=shape("ellipse", rgb, (0.2, 0.2, 0.3), 0.1, layer=6))
@@ -567,14 +653,24 @@ def level_scene(n, level):
     asteroids(s, rng, level)
     stars, flights = solve(n, level)
     for i, w in enumerate(level["walk_stars"]):
+        # A star stays put, so it never sits on a world that moves.
+        assert not bodies[w[0]].get("slide"), f"level {n + 1}: walk star {i} on a sliding world"
         (x, y), _ = on_surface(bodies[w[0]], w[1], star_height(w))
         star(s, f"star-walk-{i}", x, y)
     for i, (x, y) in enumerate(stars):
         star(s, f"star-space-{i}", x, y)
 
     for i in range(DOTS):
-        s.add(f"dot-{i}", "Dot", transform(0, 0, 0.5, 0.16, 0.16), tags=["dot"],
-              look=shape("ellipse", (1.0, 1.0, 1.0, 0.85), layer=7))
+        s.add(f"dot-{i}", "Dot", transform(0, 0, 0.5, 0.14, 0.14), tags=["dot"],
+              look=shape("ellipse", (1.0, 1.0, 1.0, 0.7), layer=7))
+    # Where the shown path ends: a green ring where it lands, a red cross where
+    # it burns, breaks up or is lost.
+    s.add("aim-end-land", "Aim End Land", transform(0, 0, 0.5, 0.7, 0.7),
+          look=shape("ellipse", (0.3, 1.0, 0.5, 0.15), (0.4, 1.0, 0.55, 1.0), 0.14, layer=8))
+    fail = s.add("aim-end-fail", "Aim End Fail", transform(0, 0, 0.5))
+    for j, turn in enumerate((math.pi / 4, -math.pi / 4)):
+        s.add(f"aim-end-fail-{j}", "Aim End Cross", transform(0, 0, 0, 0.16, 0.8, turn), parent=fail,
+              look=shape("rect", (1.0, 0.35, 0.35), layer=8, corner_radius=0.5))
 
     ship = s.add("ship", "Ship", transform(0, 0, 0.4))
     s.add("ship-flame", "Ship Flame", transform(0, -0.75, 0, 0.35, 0.6), parent=ship,
@@ -608,9 +704,8 @@ STEP_X, STEP_Y, TOP = 0.19, 0.17, 0.31
 SCENERY = [
     [(GREEN, 0, -11.5, 6.5), (GREY, -7.8, 4.2, 0.9), (ORANGE, 7.5, 4.5, 1.2),
      (BLUE, -9.5, -1.5, 1.6), (HOME, 9.0, -1.0, 0.8)],
-    [(GREY, 0, -11.5, 6.5), (ORANGE, -7.6, 4.4, 1.0), (GREY, 7.8, 4.6, 0.6),
-     (GREY, 6.4, 3.0, 0.35), (GREY, 9.0, 3.2, 0.3), (GREY, -9.2, -1.0, 0.45),
-     (GREY, 9.4, -1.6, 0.4)],
+    [(ORANGE, 0, -11.5, 6.5), (GREY, -7.6, 4.4, 1.0), (BLUE, 7.8, 4.6, 1.1),
+     (GREY, -9.3, -1.2, 0.6), (HOME, 9.2, -1.4, 0.8)],
     [(ICE, 0, -11.5, 6.5), (TEAL, 7.6, 4.3, 1.5), (PURPLE, -7.8, 4.6, 0.9),
      (ICE, -9.3, -1.5, 1.1)],
     [(PURPLE, 0, -11.5, 6.5), (HOME, 7.6, 4.4, 1.3), (GREY, -7.9, 4.6, 0.8),

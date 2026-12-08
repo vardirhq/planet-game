@@ -52,12 +52,16 @@ run "dead end" level-3.scene \
     "wait:0.3 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 key:Space wait:2.5 expect:falls=1 expect:launches=1 expect:won=0 shot"
 
 # An asteroid smashes a rocket that flies into it, and the rocket comes back.
-run "asteroid" level-19.scene \
-    "wait:0.3 place:hero=2.250,0.000 wait:0.4 key:Space wait:0.2 key:Space wait:1.5 expect:falls=1 expect:launches=1 expect:won=0 shot"
+run "asteroid" level-27.scene \
+    "wait:0.3 place:hero=1.724,1.446 wait:0.4 key:Space wait:0.2 hold:A wait:0.5 release:A key:Space wait:3 expect:falls=1 expect:launches=1 expect:won=0 shot"
+
+# A lever slides the grey world out of the way, and only then is home in reach.
+run "lever" level-16.scene \
+    "wait:0.3 place:hero=2.650,0.000 wait:0.4 key:Space wait:0.2 key:Space wait:2.5 expect:falls=1 expect:won=0 key:S wait:0.2 place:hero=6.775,2.035 wait:0.4 key:Space wait:1.8 expect:hero.y<-2 shot"
 
 # A launcher that starts too weak drops its rocket back on its own world;
 # E raises the power, and the readout shows it.
-run "too weak" level-14.scene \
+run "too weak" level-13.scene \
     "wait:0.3 place:hero=1.325,2.295 wait:0.4 key:Space wait:0.2 key:Space wait:3 expect:falls=1 expect:won=0 hold:E wait:0.5 release:E shot"
 
 # Finishing a level leads on to the next.
@@ -66,19 +70,19 @@ run "next level" level-2.scene \
 
 # With the blue world's pull on, the fixed launcher's rocket is dragged
 # onto it; the switch is the way through.
-run "switch needed" level-29.scene \
+run "switch needed" level-23.scene \
     "wait:0.3 place:hero=2.387,0.551 wait:0.4 key:Space wait:0.2 key:Space wait:2.5 expect:falls=1 expect:won=0 shot"
 
 # A dead launcher will not take Pip aboard until a battery is fitted.
-run "dead launcher" level-33.scene \
+run "dead launcher" level-28.scene \
     "wait:0.3 place:hero=2.171,1.520 wait:0.4 key:Space wait:0.2 key:Space wait:0.5 expect:launches=0"
 
 # The battery's little world is a jump away.
-run "jump for the battery" level-33.scene \
+run "jump for the battery" level-28.scene \
     "wait:0.3 place:hero=2.051,-1.678 wait:0.4 key:Space wait:1.5 expect:hero.x>3.2 expect:hero.y<-2.3"
 
 # Flying home without the stranded friend sends the rocket back.
-run "left behind" level-35.scene \
+run "left behind" level-30.scene \
     "wait:0.3 place:hero=2.413,0.425 wait:0.4 key:Space wait:0.2 wait:1.067 key:Space wait:1.10 place:hero=8.770,3.614 wait:0.4 key:Space wait:0.2 hold:A wait:0.3333 release:A wait:3.883 key:Space wait:1.6 expect:falls=1 expect:won=0 shot"
 
 # Every level, finished with every star (written by tools/level.py).

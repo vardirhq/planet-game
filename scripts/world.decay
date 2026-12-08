@@ -7,8 +7,6 @@ script Launcher {
     @export let max_power: number = 0.0;
     // A launcher that cannot turn always throws straight up from its pad.
     @export let turns: bool = true;
-    // Seconds of flight the dotted preview shows.
-    @export let preview: number = 2.0;
     // Where it stands on its planet, in degrees: 0 is the planet's right, 90 its top.
     @export let deg: number = 90.0;
     @export let rocket_name: String = "";
@@ -67,7 +65,7 @@ fn planet_under(thing: Entity) -> Entity {
 
 // Keeps a thing on its planet's surface as the planet spins.
 fn stand_on(thing: Entity, planet: Entity, deg: number) {
-    if Body.on(planet).spin == 0.0 { return; }
+    if Body.on(planet).spin == 0.0 && !Body.on(planet).slides { return; }
     let a = surface_angle(planet, deg, Game.time);
     let c = body_pos(planet, Game.time);
     let r = body_radius(planet) + 0.05;
@@ -78,8 +76,11 @@ fn stand_on(thing: Entity, planet: Entity, deg: number) {
 
 // A switch on a planet's surface: Pip flips it to turn another planet's
 // pull on rockets on or off. Its light is green while that pull is on.
+// A lever (`moves`) instead slides its planet to the other end of its
+// track; its light is red once the planet has left where it started.
 script Switch {
     @export let deg: number = 90.0;
+    @export let moves: bool = false;
     @export let target_name: String = "";
     @export let on_name: String = "";
     @export let off_name: String = "";
@@ -97,7 +98,8 @@ script Switch {
 
     fn update(dt: number) {
         stand_on(this.entity, this.planet, this.deg);
-        let off = Body.on(this.target).off;
+        var off = Body.on(this.target).off;
+        if this.moves { off = Body.on(this.target).slide_to > 0.5; }
         World.set_active(this.on_light, !off);
         World.set_active(this.off_light, off);
     }
@@ -131,7 +133,7 @@ script Follow {
         var y = this.hero.transform.position.y;
         var turn = this.hero.transform.rotation_z;
         var size = this.walk_size;
-        if this.clock < 1.2 || Hero.on(this.hero).mode != Mode.Walk {
+        if this.clock < 1.2 || Hero.on(this.hero).mode != Mode.Walk || sliding() {
             x = this.overview_x;
             y = this.overview_y;
             turn = 0.0;

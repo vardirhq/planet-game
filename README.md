@@ -3,16 +3,17 @@
 A small 2D rocket puzzle game made with [Sindri](https://github.com/vardirhq/sindri-engine).
 Pip the astronaut is a long way from home. Each level is a little solar system:
 walk round your world to a launcher, aim, and launch. The rocket's path bends
-with every planet's pull, so getting home means going round planets, using a
-heavy world as a slingshot, keeping clear of the sun, timing a launch at a
-moving moon, threading the gaps in belts of asteroids, setting how hard a
-launcher throws, riding a spinning world round, switching a planet's pull off,
-keeping your footing on ice, fetching a battery for a dead launcher, and
-picking up a stranded friend on the way.
+with every planet's pull, and the whole flight is drawn as you aim, ending in
+a green ring where it lands or a red cross where it goes wrong. Nothing ever
+needs timing: moons, belts and spinning worlds only move while a rocket flies,
+and wait for you otherwise. So the puzzle is never the aim. It is the world,
+which has to be changed until a shot exists at all: slide a planet out of the
+way (or a sun into it), switch a planet's pull off, fetch a battery for a dead
+launcher, pick up a stranded friend.
 
-Thirty-eight levels in four worlds, each level teaching one idea. Levels
-are numbered by world and stage: 2-3 is the third level of World 2. Each
-world has its own sky and its own kinds of planet.
+Thirty-three levels in four worlds, gently harder as they go. Levels are
+numbered by world and stage: 2-3 is the third level of World 2. Each world has
+its own sky and its own kinds of planet.
 
 **World 1, The Cradle**: the rocket and the pull of planets and suns, used
 every way we could think of.
@@ -31,49 +32,43 @@ every way we could think of.
   round its back.
 - 1-10 **Sun Dance**: the sun pulls hard and burns.
 - 1-11 **Between Fires**: one narrow way between two suns.
-- 1-12 **Moving Target**: home is a moon, so launch when it comes round.
-- 1-13 **Gravity Assist**: the launcher is too weak to get home alone; time the
-  launch to borrow speed from a passing moon.
-- 1-14 **More Power**: a launcher that cannot turn; power up until the shot
+- 1-12 **Moving Target**: home is a moon, and it keeps going round while you
+  fly.
+- 1-13 **More Power**: a launcher that cannot turn; power up until the shot
   reaches home.
-- 1-15 **Escape**: a heavy world holds on; only near full power breaks free.
-- 1-16 **Easy Does It**: full power flies into the sun; only a gentle shot
+- 1-14 **Escape**: a heavy world holds on; only near full power breaks free.
+- 1-15 **Easy Does It**: full power flies into the sun; only a gentle shot
   curls round it.
 
-**World 2, Rock Belt**: belts of asteroids. They have no pull, but touch one
-and the rocket is smashed, so every flight is about when as much as where.
+**World 2, Moving Day**: planets on tracks. Pull a lever and its planet
+slides to the other end, carrying anyone standing on it.
 
-- 2-1 **Rock Ring**: asteroids circle home; launch when a gap comes round.
-- 2-2 **Breakout**: the rocks circle your own world; wait for the gap.
-- 2-3 **Two Rings**: belts round both worlds, turning opposite ways; wait until
-  both gaps line up.
-- 2-4 **Lead the Gap**: a slow belt far away; the gap moves while you fly, so
-  aim where it will be.
-- 2-5 **Windmills**: slip between the blades of two turning windmills.
-- 2-6 **Gauntlet**: swing round a heavy world and through a fast belt.
-- 2-7 **Counter Spin**: two rings round home turning opposite ways; go just
-  before both gaps line up.
-- 2-8 **Minefield**: a still ring of rocks round a heavy world, with gaps only
-  where one slingshot crosses it.
-- 2-9 **Last Stop**: home is ringed with rocks, and power decides when you get
-  there.
+- 2-1 **Excuse Me**: a grey world sits in the rocket's way; hop over and pull
+  its lever.
+- 2-2 **Bend It**: the launcher cannot turn, so move a heavy world beside its
+  path instead.
+- 2-3 **Bridge**: the launcher's world is too far to jump to; slide a little
+  world in between and hop across.
+- 2-4 **Come Here**: home is far off and the rocket points the wrong way; the
+  lever brings home to you.
+- 2-5 **Ride Along**: the lever is on your own world, and takes you with it.
+- 2-6 **Not Yet**: the heavy world bends the first flight where it needs to go,
+  then blocks the second; pull its lever at the right moment.
+- 2-7 **Sunny Side**: someone put a sun on a track. Drag it over and swing
+  round it to the home behind you.
 
-**World 3, Odd Worlds**: worlds that spin, switch off or are slippery.
+**World 3, Odd Worlds**: planets whose pull switches off, and slippery ones.
 
-- 3-1 **Turntable**: your world spins and carries the launcher round; launch
-  when it faces home.
-- 3-2 **Spin Cycle**: your world keeps turning while you aim, so the right aim
-  follows home round.
-- 3-3 **Carousel**: your world turns and home is a moon going round; launch when
-  the two line up.
-- 3-4 **Off Switch**: a heavy world drags every rocket onto it; flip the switch
+- 3-1 **Off Switch**: a heavy world drags every rocket onto it; flip the switch
   that turns its pull off.
-- 3-5 **On Switch**: this time the heavy world's pull is what gets you home;
+- 3-2 **On Switch**: this time the heavy world's pull is what gets you home;
   switch it on.
-- 3-6 **Both Ways**: the heavy world's pull swings you onto the middle world,
+- 3-3 **Both Ways**: the heavy world's pull swings you onto the middle world,
   then gets in the way; switch it off for the last leg.
-- 3-7 **Thin Ice**: the middle world is ice, and Pip slides; ease onto its
+- 3-4 **Thin Ice**: the middle world is ice, and Pip slides; ease onto its
   launcher.
+- 3-5 **Minefield**: a still ring of rocks round a heavy world, with gaps only
+  where one slingshot crosses it.
 
 **World 4, Lost & Found**: batteries for dead launchers and friends to find,
 so each level is an errand as much as a flight.
@@ -91,8 +86,8 @@ so each level is an errand as much as a flight.
 - 4-6 **Round Trip**: two friends on two worlds, and three flights to collect
   them both.
 
-Each world has its own sky: purple-blue for the Cradle, warm dusty brown for
-the Rock Belt, deep teal with green aurorae for the Odd Worlds, and violet
+Each world has its own sky: purple-blue for the Cradle, warm dusty gold for
+Moving Day, deep teal with green aurorae for the Odd Worlds, and violet
 twilight for Lost & Found, and its ordinary planets take the world's looks.
 Each kind of planet looks its own: meadow worlds with trees, lakes and clouds,
 dry rocky ones with craters and boulders, banded giants with a ring, crystal
@@ -129,8 +124,9 @@ or Left and Right, once there is more than one world.
 | Level select | Escape or L | MENU |
 | Next level, when home | N or Enter | NEXT |
 
-The dotted line is the start of the flight. Later levels show less of it.
-The aim arrow grows with the launcher's power.
+The dotted line is the whole flight, to a green ring where it lands or a red
+cross where it burns, breaks up or is lost. The aim arrow grows with the
+launcher's power.
 
 ## Run locally
 
@@ -148,11 +144,13 @@ cargo run --package sindri-editor -- ../planet-game   # open it in the editor
 Levels are data in `tools/levels.py`: planets (size, colour, how dense, whether
 it is a sun, an orbit for a moon), belts of asteroids (where they circle, how
 fast, and which slots are left as gaps), launchers (where, how hard they throw,
-whether that can be set and between what, whether they turn, and how much
-preview they show), stars, and a solution. Run
+whether that can be set and between what, and whether they turn), stars,
+and a solution. Run
 `python3 tools/level.py` to write `title.scene` and `level-N.scene`; don't edit
 the scenes by hand. A planet may spin, be
-icy, or have a pull that a switch on another world turns on and off; a level
+icy, have a pull that a switch turns on and off, or sit on a track that a
+lever slides it along; a level marked `needs_flips` is checked to have no
+shot home at all until something is switched or moved; a level
 with no launchers is crossed on foot. A launcher may be dead until Pip brings
 it a battery, and stranded friends must all be found before home counts. A planet's look names how
 `tools/looks.py` draws it. A new level also goes in `sindri.toml`'s scenes,
@@ -160,9 +158,9 @@ it a battery, and stranded friends must all be found before home counts. A plane
 
 The generator flies each solution through `tools/flight.py`, a Python copy of
 the game's flight. It refuses a level whose solution doesn't land where it
-should, whose aim or power is too close to the edge of what works, or that
-fails when launched a few frames early or late, or whose tests could not board
-and set up in time to launch when the solution says. It places the space stars on the solution's own path, and writes `tests/solutions.sh` so
+should, or whose aim or power is too close to the edge of what works. Each
+launch goes at the clock the flights before it left, since the world only
+moves while a rocket flies. It places the space stars on the solution's own path, and writes `tests/solutions.sh` so
 the tests can replay each solution in the real game. CI fails if the scenes and
 the generator disagree.
 
@@ -175,7 +173,7 @@ flight. If you change a constant, change it in
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-38.scene`: written by `tools/level.py`,
+- `title.scene`, `level-1.scene` … `level-33.scene`: written by `tools/level.py`,
   with `tools/scene.py` (writing scene files) and `tools/looks.py` (how each
   kind of planet is drawn).
 - `audio/`: the sounds and music, made by `tools/sounds.py` from plain waves.

@@ -10,7 +10,7 @@ launcher throws, riding a spinning world round, switching a planet's pull off,
 keeping your footing on ice, fetching a battery for a dead launcher, and
 picking up a stranded friend on the way.
 
-Thirty levels in four worlds, each level teaching one idea.
+Thirty-four levels in four worlds, each level teaching one idea.
 
 **World 1, The Cradle**: the rocket and the pull of planets and suns, used
 every way we could think of.
@@ -60,20 +60,28 @@ and the rocket is smashed, so every flight is about when as much as where.
 
 26. **Turntable**: your world spins and carries the launcher round; launch
     when it faces home.
-27. **Off Switch**: a heavy world drags every rocket onto it; flip the switch
+27. **Spin Cycle**: your world keeps turning while you aim, so the right aim
+    follows home round.
+28. **Carousel**: your world turns and home is a moon going round; launch when
+    the two line up.
+29. **Off Switch**: a heavy world drags every rocket onto it; flip the switch
     that turns its pull off.
-28. **Thin Ice**: the middle world is ice, and Pip slides; ease onto its
+30. **On Switch**: this time the heavy world's pull is what gets you home;
+    switch it on.
+31. **Both Ways**: the heavy world's pull swings you onto the middle world,
+    then gets in the way; switch it off for the last leg.
+32. **Thin Ice**: the middle world is ice, and Pip slides; ease onto its
     launcher.
 
 **World 4, Lost & Found**: things to fetch and people to find.
 
-29. **Spare Part**: the launcher is dead; jump to the little world next door
+33. **Spare Part**: the launcher is dead; jump to the little world next door
     for a battery and carry it back.
-30. **Stranded**: someone is stuck on the crystal world; home only counts
+34. **Stranded**: someone is stuck on the crystal world; home only counts
     once they are with you.
 
-Worlds 3 and 4 are only begun: each will grow a full page of
-levels built round its own idea.
+World 4 is only begun: it will grow a full page of levels built round its
+own idea.
 
 Each kind of world looks its own: meadow worlds with trees, lakes and clouds,
 dry rocky ones with craters and boulders, banded giants with a ring, crystal
@@ -156,7 +164,7 @@ flight. If you change a constant, change it in
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-30.scene`: written by `tools/level.py`,
+- `title.scene`, `level-1.scene` … `level-34.scene`: written by `tools/level.py`,
   with `tools/scene.py` (writing scene files) and `tools/looks.py` (how each
   kind of planet is drawn).
 - `audio/`: the sounds and music, made by `tools/sounds.py` from plain waves.

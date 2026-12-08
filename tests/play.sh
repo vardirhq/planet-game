@@ -66,19 +66,19 @@ run "next level" level-2.scene \
 
 # With the blue world's pull on, the fixed launcher's rocket is dragged
 # onto it; the switch is the way through.
-run "switch needed" level-27.scene \
+run "switch needed" level-29.scene \
     "wait:0.3 place:hero=2.387,0.551 wait:0.4 key:Space wait:0.2 key:Space wait:2.5 expect:falls=1 expect:won=0 shot"
 
 # A dead launcher will not take Pip aboard until a battery is fitted.
-run "dead launcher" level-29.scene \
+run "dead launcher" level-33.scene \
     "wait:0.3 place:hero=2.171,1.520 wait:0.4 key:Space wait:0.2 key:Space wait:0.5 expect:launches=0"
 
 # The battery's little world is a jump away.
-run "jump for the battery" level-29.scene \
+run "jump for the battery" level-33.scene \
     "wait:0.3 place:hero=2.051,-1.678 wait:0.4 key:Space wait:1.5 expect:hero.x>3.2 expect:hero.y<-2.3"
 
 # Flying home without the stranded friend sends the rocket back.
-run "left behind" level-30.scene \
+run "left behind" level-34.scene \
     "wait:0.3 place:hero=2.413,0.425 wait:0.4 key:Space wait:0.2 wait:1.067 key:Space wait:1.10 place:hero=8.770,3.614 wait:0.4 key:Space wait:0.2 hold:A wait:0.3333 release:A wait:3.883 key:Space wait:1.6 expect:falls=1 expect:won=0 shot"
 
 # Every level, finished with every star (written by tools/level.py).

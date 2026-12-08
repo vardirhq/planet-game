@@ -320,6 +320,46 @@ script Hero {
         return "The planet slides along its track";
     }
 
+    // The sore spot on a boss that a rocket landing at `p` hits, if any.
+    fn spot_at(boss: Entity, p: Vec2, t: number) -> Entity {
+        let d = p - body_pos(boss, t);
+        for spot in World.with_tag("spot") {
+            let s = Spot.on(spot);
+            if s.hit || s.boss != boss { continue; }
+            let a = atan2(d.y, d.x) - surface_angle(boss, s.deg, t);
+            if abs(wrap_angle(a)) < SPOT_HALF * PI / 180.0 { return spot; }
+        }
+        return null;
+    }
+
+    // A rocket lands on a boss. On a sore spot, the boss turns, and after
+    // the last its mouth opens; anywhere else it shrugs. The rocket comes back.
+    fn hurt(boss: Entity, spot: Entity) {
+        if spot == null {
+            fail("It didn't even notice. Hit a sore spot!");
+            return;
+        }
+        let b = Body.on(boss);
+        Spot.on(spot).hit = true;
+        World.set_active(spot, false);
+        b.turn_to += b.turn;
+        var left = 0;
+        for other in World.with_tag("spot") {
+            if !Spot.on(other).hit && Spot.on(other).boss == boss { left += 1; }
+        }
+        Audio.play("audio/switch.wav", 0.6);
+        Camera.impact(0.8);
+        puff(this.flight.pos, 30);
+        if left == 0 {
+            b.shut = false;
+            fail("AAARGH! Its mouth is open. Fly in and get home!");
+            return;
+        }
+        var more = left + " more sore spots";
+        if left == 1 { more = "one more sore spot"; }
+        fail("OUCH! It turns round in a huff. " + more);
+    }
+
     fn launcher_here(pos: Vec2) -> Entity {
         for pad in World.within_radius("launcher", Vec3(pos.x, pos.y, 0.0), 0.9) {
             if !Launcher.on(pad).used { return pad; }
@@ -449,6 +489,9 @@ script Hero {
             if hit != null {
                 ended = true;
                 landed = !Body.on(hit).sun && hit != l.planet;
+                if Body.on(hit).boss && !inside_shell(hit, f.pos, f.t) {
+                    landed = spot_at(hit, f.pos, f.t) != null;
+                }
             }
             if smashed(f, this.rocks) != null || out_of_bounds(f.pos) || eaten(f) { ended = true; }
             if ended { break; }
@@ -643,6 +686,10 @@ script Hero {
         }
         if planet == this.source {
             fail("Back where you started. Try another aim");
+            return;
+        }
+        if Body.on(planet).boss && !inside_shell(planet, this.flight.pos, this.flight.t) {
+            hurt(planet, spot_at(planet, this.flight.pos, this.flight.t));
             return;
         }
         // A rocket that lands on a button world presses its buttons, and

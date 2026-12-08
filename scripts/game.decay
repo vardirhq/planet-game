@@ -29,6 +29,8 @@ shared const AIM_LIMIT: number = 75.0;
 // How fast Q and E change an adjustable launcher's power, a second held.
 shared const POWER_RATE: number = 3.0;
 shared const STAR_REACH: number = 0.75;
+// Degrees either side of a boss's sore spot that a landing rocket hits it.
+shared const SPOT_HALF: number = 14.0;
 shared const BOUNDS_MARGIN: number = 7.0;
 shared const SLIDE_TIME: number = 1.5;
 // A space shark swims after a flying rocket this fast, and eats it this near.
@@ -50,7 +52,8 @@ shared fn inside_shell(planet: Entity, p: Vec2, t: number) -> bool {
 shared fn in_door(planet: Entity, p: Vec2, t: number) -> bool {
     let b = Body.on(planet);
     let d = p - body_pos(planet, t);
-    let centre = b.door * PI / 180.0 + b.spin * t;
+    if b.shut { return false; }
+    let centre = surface_angle(planet, b.door, t);
     return abs(wrap_angle(atan2(d.y, d.x) - centre)) < b.door_width * PI / 360.0;
 }
 
@@ -59,6 +62,7 @@ shared fn sliding() -> bool {
     for p in World.with_tag("planet") {
         let b = Body.on(p);
         if b.slides && b.slid != b.slide_to { return true; }
+        if b.boss && b.turned != b.turn_to { return true; }
     }
     return false;
 }
@@ -90,7 +94,8 @@ shared fn body_radius(planet: Entity) -> number {
 // Radians round a planet of a point that stood `deg` degrees round it when
 // the level began: a spinning planet carries its launchers, switches and Pip.
 shared fn surface_angle(planet: Entity, deg: number, t: number) -> number {
-    return deg * PI / 180.0 + Body.on(planet).spin * t;
+    let b = Body.on(planet);
+    return (deg + b.turned) * PI / 180.0 + b.spin * t;
 }
 
 shared fn body_mass(planet: Entity) -> number {
@@ -130,6 +135,15 @@ script Body {
     @export let hollow: bool = false;
     @export let door: number = 0.0;
     @export let door_width: number = 50.0;
+    // A boss is a hollow creature with sore spots. Each spot hit turns it
+    // `turn` degrees; when every one is hit its mouth, the door, opens.
+    @export let boss: bool = false;
+    @export let turn: number = 0.0;
+    @export let mouth_name: String = "";
+    var turned: number = 0.0;
+    var turn_to: number = 0.0;
+    var shut: bool = false;
+    var mouth: Entity = null;
     // Whether its pull on rockets is switched off. It is still solid.
     var off: bool = false;
     var field: Entity = null;
@@ -144,11 +158,21 @@ script Body {
         this.base_x = this.transform.position.x;
         this.base_y = this.transform.position.y;
         if this.field_name != "" { this.field = World.find(this.field_name); }
+        this.shut = this.boss;
+        if this.mouth_name != "" { this.mouth = World.find(this.mouth_name); }
     }
 
     fn update(dt: number) {
         if this.field != null { World.set_active(this.field, !this.off); }
         if this.spin != 0.0 { this.transform.rotation_z = this.spin * Game.time; }
+        if this.boss {
+            // Turns to face a new way after a hit, taking as long as a slide.
+            let step = max(abs(this.turn), 1.0) / SLIDE_TIME * dt;
+            if this.turned < this.turn_to { this.turned = min(this.turn_to, this.turned + step); }
+            if this.turned > this.turn_to { this.turned = max(this.turn_to, this.turned - step); }
+            this.transform.rotation_z = this.turned * PI / 180.0;
+            if this.mouth != null { World.set_active(this.mouth, this.shut); }
+        }
         if this.slides {
             // A slide takes a second and a half, easing in and out.
             if this.slid < this.slide_to { this.slid = min(this.slide_to, this.slid + dt / SLIDE_TIME); }

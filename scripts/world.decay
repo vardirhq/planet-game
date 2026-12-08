@@ -204,3 +204,53 @@ script Spinner {
         this.transform.scale.y = s;
     }
 }
+
+// A boss's sore spot: a rocket landing on it hurts the boss. It is drawn as
+// part of the boss, so it turns with it; `deg` is where it was at the start.
+script Spot {
+    @export let deg: number = 0.0;
+    @export let boss_name: String = "";
+    var boss: Entity = null;
+    var hit: bool = false;
+    var clock: number = 0.0;
+    var base: number = 1.0;
+
+    fn start() {
+        this.boss = World.find(this.boss_name);
+        this.base = this.transform.scale.x;
+    }
+
+    fn update(dt: number) {
+        // A sore spot throbs.
+        this.clock += dt;
+        this.transform.scale.x = this.base * (1.0 + 0.15 * sin(this.clock * 6.0));
+    }
+}
+
+// A boss's pupil, keeping an eye on Pip, or on the rocket while it flies.
+script Eye {
+    @export let boss_name: String = "";
+    var hero: Entity = null;
+    var ship: Entity = null;
+    var boss: Entity = null;
+    var woke: bool = false;
+
+    fn start() {
+        this.hero = World.find("Hero");
+        this.ship = World.find("Ship");
+        this.boss = World.find(this.boss_name);
+    }
+
+    fn update(dt: number) {
+        // Pip may not have started on the first frame.
+        if !this.woke { this.woke = true; return; }
+        var target = this.hero;
+        if Hero.on(this.hero).mode == Mode.Fly { target = this.ship; }
+        let c = body_pos(this.boss, Game.time);
+        let d = Vec2(target.transform.position.x - c.x, target.transform.position.y - c.y);
+        // The eye turns with the boss, so look in its turned frame.
+        let a = atan2(d.y, d.x) - this.boss.transform.rotation_z;
+        this.transform.position.x = cos(a) * 0.25;
+        this.transform.position.y = sin(a) * 0.25;
+    }
+}

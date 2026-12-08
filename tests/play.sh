@@ -52,7 +52,7 @@ run "dead end" level-3.scene \
     "wait:0.3 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 key:Space wait:2.5 expect:falls=1 expect:launches=1 expect:won=0 shot"
 
 # An asteroid smashes a rocket that flies into it, and the rocket comes back.
-run "asteroid" level-42.scene \
+run "asteroid" level-43.scene \
     "wait:0.3 place:hero=1.724,1.446 wait:0.4 key:Space wait:0.2 hold:A wait:0.5 release:A key:Space wait:3 expect:falls=1 expect:launches=1 expect:won=0 shot"
 
 # A lever slides the grey world out of the way, and only then is home in reach.
@@ -95,12 +95,17 @@ run "bonk" level-38.scene \
     "wait:0.3 place:hero=1.516,0.875 wait:0.4 key:Space wait:0.2 hold:A wait:1.0 release:A key:Space wait:2 expect:falls=1 expect:won=0 shot"
 
 # The shark chases a flying rocket and eats it if it gets near.
-run "chomp" level-45.scene \
+run "chomp" level-46.scene \
     "wait:0.3 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 hold:A wait:0.67 release:A key:Space wait:3 expect:falls=1 expect:won=0 shot"
+
+# Boss: a rocket that lands on Big Gulp away from its sore spots does nothing,
+# and comes back.
+run "shrug" level-42.scene \
+    "wait:0.3 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 hold:A wait:0.4 release:A key:Space wait:2.5 expect:falls=1 expect:launches=1 expect:won=0 shot"
 
 # Rush: dawdle on Last Bus and home leaves without Pip; the level starts again
 # with the clock full.
-run "too slow" level-47.scene \
+run "too slow" level-48.scene \
     "wait:15.3 expect:left<0.01 wait:0.8 shot wait:2.0 expect:left>13 expect:won=0"
 
 # Every level, finished with every star (written by tools/level.py).

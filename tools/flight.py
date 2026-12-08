@@ -20,6 +20,7 @@ AIM_LIMIT = 75.0           # degrees either side of straight up
 POWER_RATE = 3.0           # power a second while Q or E is held
 STAR_REACH = 0.75
 BOUNDS_MARGIN = 7.0
+PORTAL_RADIUS = 0.8        # a rocket this near a wormhole's end goes in
 SPOT_HALF = 14.0           # degrees either side of a boss's sore spot that hit it
 
 
@@ -74,6 +75,25 @@ def spot_hit(body, x, y, t):
     return None
 
 
+def through_portal(x, y, portals, skip):
+    """A wormhole's work for one step: (x, y, skip) after it.
+
+    `portals` is a flat list of ends, paired 0-1, 2-3 and so on. A rocket that
+    goes into one end comes out of the other at the same offset and the same
+    speed; `skip` is the end it came out of, ignored until the rocket is clear
+    of it, or -1.
+    """
+    if skip >= 0:
+        sx, sy = portals[skip]
+        if math.hypot(x - sx, y - sy) >= PORTAL_RADIUS:
+            skip = -1
+    for i, (px, py) in enumerate(portals):
+        if i != skip and math.hypot(x - px, y - py) < PORTAL_RADIUS:
+            ex, ey = portals[i ^ 1]
+            return ex + (x - px), ey + (y - py), i ^ 1
+    return x, y, skip
+
+
 def mass(body):
     return body["r"] ** 2 * body.get("density", 1.0)
 
@@ -124,11 +144,13 @@ def _fly(bodies, start, stars, bounds, t0, source, rocks, off, shark):
 
     Bodies whose index is in `off` have had their pull switched off; they are
     still solid. Returns (outcome, body or rock index or None, stars taken,
-    path, seconds). outcome is "land", "sun", "home"
+    path, seconds). outcome is "land", "sun" (a sun or black hole), "home"
     (back on its own planet), "rock", "eaten" (by the shark), "wall" (the
     inside of a hollow planet's shell), "hit" (a boss's sore spot) or "lost".
     """
     x, y, vx, vy = start
+    portals = getattr(rocks, "portals", ())
+    skip = -1
     t = t0
     taken = set()
     path = [(x, y)]
@@ -149,6 +171,7 @@ def _fly(bodies, start, stars, bounds, t0, source, rocks, off, shark):
         vy += ay * STEP
         x += vx * STEP
         y += vy * STEP
+        x, y, skip = through_portal(x, y, portals, skip)
         t += STEP
         path.append((x, y))
         for i, (sx, sy) in enumerate(stars):
@@ -176,7 +199,7 @@ def _fly(bodies, start, stars, bounds, t0, source, rocks, off, shark):
                     return "land", i, taken, path, t - t0, shark
                 continue
             if d < b["r"] + SHIP_RADIUS:
-                if b.get("sun"):
+                if b.get("sun") or b.get("hole"):
                     return "sun", i, taken, path, t - t0, shark
                 if i == source:
                     return "home", i, taken, path, t - t0, shark

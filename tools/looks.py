@@ -241,10 +241,25 @@ def sun(p):
           shape("ellipse", (1.0, 0.95, 0.7, 0.5), layer=3))
 
 
+def hole(p):
+    """A black hole: a dark heart in a bright, turning swirl of hot gas."""
+    for j, (k, rgba) in enumerate([(4.2, (0.5, 0.25, 0.95, 0.10)),
+                                   (2.8, (1.0, 0.5, 0.25, 0.16)),
+                                   (1.8, (1.0, 0.8, 0.5, 0.28))]):
+        p.add(f"Swirl {j}", transform(0, 0, 0, k, k * 0.55, j * 0.9),
+                      shape("ellipse", (0, 0, 0, 0), rgba[:3] + (rgba[3] * 3,), 0.06 / k,
+                            layer=1, blend="add"),
+                      spin=script("scripts/world.decay", "Swirl", speed=1.8 - j * 0.5))
+    p.add("Halo", transform(0, 0, 0, 2.2, 2.2),
+          shape("ellipse", (0.45, 0.2, 0.9, 0.18), layer=1, blend="add"))
+    p.add("Rim", transform(0, 0, 0, 1.08, 1.08),
+          shape("ellipse", (0, 0, 0, 0), (1.0, 0.85, 0.55, 0.9), 0.05, layer=3))
+
+
 PAINTERS = dict(meadow=meadow, desert=desert, giant=giant, crystal=crystal, ice=ice,
-                ocean=ocean, moon=moon, home=home, sun=sun)
+                ocean=ocean, moon=moon, home=home, sun=sun, hole=hole)
 
 
 def paint(s, rng, pid, name, b):
-    style = "sun" if b.get("sun") else b.get("style", "meadow")
+    style = "sun" if b.get("sun") else "hole" if b.get("hole") else b.get("style", "meadow")
     PAINTERS[style](Painter(s, rng, pid, name, b))

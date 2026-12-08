@@ -143,9 +143,19 @@ seconds more each.
 - 8-3 **Tick Tock**: not enough time, unless the first flight goes through the clock.
 - 8-4 **Express**: pull a lever to clear the way, then launch, all in 20 seconds.
 
+**World 9, Weird Space**: wormholes and black holes. A rocket that flies into
+one end of a wormhole comes out of the other at the same speed. A black hole
+is tiny but pulls like mad, and whatever touches it is gone.
+
+- 9-1 **Shortcut**: the launcher is too weak to leave its world, and every
+  shot falls back, unless it falls into the wormhole on the way.
+- 9-2 **Event Horizon**: a black hole sits between you and home. Don't fall in.
+- 9-3 **Hairpin**: home is behind you; let the black hole swing you round.
+- 9-4 **Spaghetti Junction**: into the wormhole, past the black hole, home.
+
 Each world has its own sky: purple-blue for the Cradle, warm dusty gold for
 Moving Day, deep teal with green aurorae for the Odd Worlds, violet
-twilight for Lost & Found, deep green for Inside Out, dusty brown for the Rock Belt, deep blue for Shark Bay, and a red rush-hour dusk for Rush Hour; and its ordinary
+twilight for Lost & Found, deep green for Inside Out, dusty brown for the Rock Belt, deep blue for Shark Bay, a red rush-hour dusk for Rush Hour, and deep violet for Weird Space; and its ordinary
 planets take the world's looks.
 Each kind of planet looks its own: meadow worlds with trees, lakes and clouds,
 dry rocky ones with craters and boulders, banded giants with a ring, crystal
@@ -235,7 +245,7 @@ flight. If you change a constant, change it in
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-51.scene`: written by `tools/level.py`,
+- `title.scene`, `level-1.scene` … `level-55.scene`: written by `tools/level.py`,
   with `tools/scene.py` (writing scene files) and `tools/looks.py` (how each
   kind of planet is drawn).
 - `audio/`: the sounds and music, made by `tools/sounds.py` from plain waves.

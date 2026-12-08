@@ -254,3 +254,22 @@ script Eye {
         this.transform.position.y = sin(a) * 0.25;
     }
 }
+
+// One end of a wormhole. A rocket that flies into it comes out of `other`.
+script Portal {
+    @export let other_name: String = "";
+    var other: Entity = null;
+
+    fn start() {
+        this.other = World.find(this.other_name);
+    }
+}
+
+// Turns steadily and nothing else: a black hole's swirl, a wormhole's rings.
+script Swirl {
+    @export let speed: number = 1.0;
+
+    fn update(dt: number) {
+        this.transform.rotation_z += this.speed * dt;
+    }
+}

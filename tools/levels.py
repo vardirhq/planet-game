@@ -52,6 +52,11 @@ on a sore spot hurts it and comes back to its pad, and the boss turns `turn`
 degrees; `hits` maps a launch of the solution to the spot it hits. Landing on
 it anywhere else does nothing.
 
+A `hole` body is a black hole: tiny and very heavy, and a rocket that
+touches it is lost. `wormholes` are pairs of ends, (x, y) each: a rocket that
+flies into one comes out of the other at the same speed. A level with
+`needs_wormhole` is checked to be impossible without it.
+
 A `rush` level gives that many seconds to get home, counted on the real
 clock, aiming and all; then home flies off and the level starts again.
 `clocks` are placed like space stars, and each one flown through is worth five
@@ -71,6 +76,7 @@ HOME = ((0.95, 0.36, 0.42), (0.52, 0.14, 0.20), "home")
 GREY = ((0.62, 0.62, 0.70), (0.32, 0.32, 0.40), "moon")
 SUN = ((1.0, 0.80, 0.25), (1.0, 0.55, 0.15), "sun")
 ICE = ((0.72, 0.9, 1.0), (0.32, 0.5, 0.7), "ice")
+HOLE = ((0.02, 0.0, 0.04), (1.0, 0.7, 0.4), "hole")
 TEAL = ((0.3, 0.8, 0.75), (0.1, 0.4, 0.38), "ocean")
 
 
@@ -88,9 +94,17 @@ def belt(x, y, radius, speed, count, gaps, phase=0.0, size=0.5):
                 phase=phase, size=size)
 
 
+class Hazards(list):
+    """A level's asteroids, carrying its wormholes along with them: the two
+    are what a flight meets besides planets."""
+    portals = ()
+
+
 def rocks(level):
-    """Every asteroid in a level: its orbit and its size."""
-    out = []
+    """Every asteroid in a level, its orbit and size, and its wormholes' ends
+    as `portals`: a flat list, paired 0-1, 2-3 and so on."""
+    out = Hazards()
+    out.portals = [end for pair in level.get("wormholes", []) for end in pair]
     for b in level.get("belts", []):
         for k in range(b["count"]):
             if k in b["gaps"]:
@@ -815,6 +829,59 @@ LEVELS = [
         solution=[(0, -14)],
         space_stars=[(0, 0.55)],
     ),
+    dict(
+        title="Shortcut",
+        hint="Too weak to leave this world. Find another way out",
+        bodies=[body(0, 0, 2.0, GREEN), body(23.0, 3.2, 2.0, HOME)],
+        start=(0, 150),
+        home=1,
+        # Far too slow to escape: every shot falls back, unless it falls
+        # into the wormhole first.
+        wormholes=[((1.4, 4.5), (19.7, 1.9))],
+        needs_wormhole=True,
+        launchers=[dict(body=0, deg=90, power=4.7)],
+        walk_stars=[(0, 200), (0, 330)],
+        solution=[(0, 44)],
+        space_stars=[(0, 0.8)],
+    ),
+    dict(
+        title="Event Horizon",
+        hint="A black hole! Tiny, but it pulls like mad. Don't fall in",
+        bodies=[body(0, 0, 2.0, GREEN), body(9.0, 0, 0.6, HOLE, hole=True, density=40.0),
+                body(15.0, 6.0, 1.8, HOME)],
+        start=(0, 150),
+        home=2,
+        launchers=[dict(body=0, deg=0, power=8.0)],
+        walk_stars=[(0, 100)],
+        solution=[(0, 58)],
+        space_stars=[(0, 0.5)],
+    ),
+    dict(
+        title="Hairpin",
+        hint="Home is behind you. Let the black hole turn you round",
+        bodies=[body(0, 0, 2.0, GREEN), body(8.7, -0.7, 0.6, HOLE, hole=True, density=30.0),
+                body(3.2, -8.8, 1.8, HOME)],
+        start=(0, 150),
+        home=2,
+        launchers=[dict(body=0, deg=0, power=7.5)],
+        walk_stars=[(0, 120)],
+        solution=[(0, -47)],
+        space_stars=[(0, 0.4), (0, 0.75)],
+    ),
+    dict(
+        title="Spaghetti Junction",
+        hint="Into the wormhole, past the black hole, and home. Simple!",
+        bodies=[body(0, 0, 2.0, GREEN), body(23.7, -4.8, 0.6, HOLE, hole=True, density=22.0),
+                body(28.9, -8.9, 1.8, HOME)],
+        start=(0, 150),
+        home=2,
+        wormholes=[((1.4, 4.5), (18.3, -3.7))],
+        needs_wormhole=True,
+        launchers=[dict(body=0, deg=90, power=4.7)],
+        walk_stars=[(0, 260)],
+        solution=[(0, 31)],
+        space_stars=[(0, 0.3)],
+    ),
 ]
 
 
@@ -876,6 +943,11 @@ WORLD_LEVELS = [
      dict(space=(0.09, 0.04, 0.05),
           nebulae=[(0.95, 0.4, 0.25), (0.9, 0.6, 0.2), (0.8, 0.3, 0.5)],
           galaxies=(1.0, 0.8, 0.7), looks={"meadow": TEAL})),
+    ("Weird Space", (0.75, 0.5, 1.0), [
+        "Shortcut", "Event Horizon", "Hairpin", "Spaghetti Junction"],
+     dict(space=(0.03, 0.02, 0.07),
+          nebulae=[(0.6, 0.2, 0.95), (0.2, 0.9, 0.95), (0.95, 0.3, 0.7)],
+          galaxies=(0.85, 0.7, 1.0), looks={"meadow": PURPLE})),
 ]
 for _level in LEVELS:
     for _b in _level["bodies"]:

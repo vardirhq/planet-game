@@ -153,6 +153,10 @@ script Body {
     @export let boss: bool = false;
     @export let turn: number = 0.0;
     @export let mouth_name: String = "";
+    // A boss on a track flinches to its other end at each hit, carrying
+    // whatever rides inside it (`rider_name`) along.
+    @export let rider_name: String = "";
+    var rider: Entity = null;
     var turned: number = 0.0;
     var turn_to: number = 0.0;
     var shut: bool = false;
@@ -173,6 +177,7 @@ script Body {
         if this.field_name != "" { this.field = World.find(this.field_name); }
         this.shut = this.boss;
         if this.mouth_name != "" { this.mouth = World.find(this.mouth_name); }
+        if this.rider_name != "" { this.rider = World.find(this.rider_name); }
     }
 
     fn update(dt: number) {

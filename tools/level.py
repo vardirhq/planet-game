@@ -271,7 +271,14 @@ def at_launch(level, k):
     hit = {level["hits"][j] for j in level.get("hits", {}) if j < k}
     if hit:
         level = dict(level, bodies=[dict(b) for b in level["bodies"]])
-        for b in level["bodies"]:
+        for i, b in enumerate(level["bodies"]):
+            if b.get("spots") and b.get("slide") and len(hit) % 2:
+                # A boss on a track flinches to its other end at each hit,
+                # and whatever rides inside goes with it.
+                b["x"], b["y"], b["slide"] = b["slide"][0], b["slide"][1], (b["x"], b["y"])
+                if b.get("rider") is not None:
+                    r = level["bodies"][b["rider"]]
+                    r["x"], r["y"], r["slide"] = r["slide"][0], r["slide"][1], (r["x"], r["y"])
             if b.get("spots"):
                 b["hit"] = hit
                 b["turned"] = b.get("turn", 0.0) * len(hit)
@@ -866,10 +873,13 @@ def level_scene(n, level):
                          swing=float(b.get("swing", 0.0)), recoil=bool(b.get("recoil")))
             # Where two planets swap, each draws only the end it starts at.
             swapped = any(o is not b and o.get("slide") == (b["x"], b["y"]) for o in bodies)
-            track(s, pid, dict(b, swapped=swapped))
+            if not b.get("ridden"):
+                track(s, pid, dict(b, swapped=swapped))
         if b.get("spots"):
             b = dict(b, name=name)
             props.update(boss=True, turn=float(b.get("turn", 0.0)), mouth_name=f"{name} Mouth")
+            if b.get("rider") is not None:
+                props.update(rider_name=body_name(level, b["rider"]))
         planet(s, rng, pid, name, b, ["planet"], script("scripts/game.decay", "Body", **props))
         if b.get("spots"):
             boss_face(s, pid, name, b)

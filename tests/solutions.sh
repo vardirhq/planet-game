@@ -34,19 +34,29 @@ run "level 16: Easy Does It" level-16.scene \
     "wait:0.3 place:hero=-1.671,-1.992 wait:0.4 place:hero=1.225,2.122 wait:0.4 key:Space wait:0.2 hold:D wait:0.3333 release:D hold:Q wait:0.7000 release:Q wait:1.017 key:Space wait:6.70 expect:won=1 expect:stars=3 wait:1.5 shot"
 run "level 17: Rock Ring" level-17.scene \
     "wait:0.3 place:hero=-2.443,-0.889 wait:0.4 place:hero=2.367,0.634 wait:0.4 key:Space wait:0.2 hold:D wait:0.0833 release:D wait:5.567 key:Space wait:1.55 expect:won=1 expect:stars=3 wait:1.5 shot"
-run "level 18: Two Rings" level-18.scene \
+run "level 18: Breakout" level-18.scene \
+    "wait:0.3 place:hero=-1.839,-1.543 wait:0.4 place:hero=2.216,0.391 wait:0.4 key:Space wait:0.2 hold:D wait:0.0167 release:D wait:2.383 key:Space wait:1.58 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 19: Two Rings" level-19.scene \
     "wait:0.3 place:hero=-2.400,0.000 wait:0.4 place:hero=2.250,0.000 wait:0.4 key:Space wait:0.2 hold:A wait:0.0833 release:A wait:10.167 key:Space wait:1.98 expect:won=1 expect:stars=3 wait:1.5 shot"
-run "level 19: Gauntlet" level-19.scene \
+run "level 20: Lead the Gap" level-20.scene \
+    "wait:0.3 place:hero=-1.543,-1.839 wait:0.4 place:hero=2.241,0.196 wait:0.4 key:Space wait:0.2 hold:D wait:0.1167 release:D wait:4.833 key:Space wait:3.25 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 21: Windmills" level-21.scene \
+    "wait:0.3 place:hero=-1.839,-1.543 wait:0.4 place:hero=2.250,0.000 wait:0.4 key:Space wait:0.2 hold:A wait:0.0500 release:A wait:1.000 key:Space wait:2.30 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 22: Gauntlet" level-22.scene \
     "wait:0.3 place:hero=-2.255,-0.821 wait:0.4 place:hero=1.125,1.949 wait:0.4 key:Space wait:0.2 hold:D wait:0.1167 release:D wait:3.333 key:Space wait:3.83 expect:won=1 expect:stars=3 wait:1.5 shot"
-run "level 20: Last Stop" level-20.scene \
+run "level 23: Counter Spin" level-23.scene \
+    "wait:0.3 place:hero=-1.839,-1.543 wait:0.4 place:hero=2.250,0.000 wait:0.4 key:Space wait:0.2 hold:A wait:0.0167 release:A wait:2.133 key:Space wait:1.90 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 24: Minefield" level-24.scene \
+    "wait:0.3 place:hero=-1.839,-1.543 wait:0.4 place:hero=1.724,1.446 wait:0.4 key:Space wait:0.2 hold:A wait:0.1167 release:A wait:0.933 key:Space wait:3.92 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 25: Last Stop" level-25.scene \
     "wait:0.3 place:hero=-0.958,-2.631 wait:0.4 place:hero=1.874,1.874 wait:0.4 key:Space wait:0.2 hold:E wait:1.1000 release:E wait:3.750 key:Space wait:1.23 expect:won=1 expect:stars=3 wait:1.5 shot"
-run "level 21: Turntable" level-21.scene \
+run "level 26: Turntable" level-26.scene \
     "wait:0.3 place:hero=-1.680,2.240 wait:0.4 place:hero=0.660,-2.566 wait:0.4 key:Space wait:0.2 wait:3.200 key:Space wait:1.70 expect:won=1 expect:stars=3 wait:1.5 shot"
-run "level 22: Off Switch" level-22.scene \
+run "level 27: Off Switch" level-27.scene \
     "wait:0.3 place:hero=-1.671,-1.992 wait:0.4 place:hero=-1.877,1.575 wait:0.4 key:Space wait:0.2 place:hero=2.387,0.551 wait:0.4 key:Space wait:0.2 wait:1.017 key:Space wait:2.02 expect:won=1 expect:stars=3 wait:1.5 shot"
-run "level 23: Thin Ice" level-23.scene \
+run "level 28: Thin Ice" level-28.scene \
     "wait:0.3 place:hero=2.302,0.838 wait:0.4 key:Space wait:0.2 wait:1.067 key:Space wait:0.90 place:hero=5.542,5.131 wait:0.4 place:hero=8.530,0.797 wait:0.4 key:Space wait:0.2 hold:A wait:0.2833 release:A wait:3.750 key:Space wait:1.72 expect:won=1 expect:stars=3 wait:1.5 shot"
-run "level 24: Spare Part" level-24.scene \
+run "level 29: Spare Part" level-29.scene \
     "wait:0.3 place:hero=-2.631,-0.958 wait:0.4 place:hero=5.125,-4.856 wait:0.4 place:hero=2.171,1.520 wait:0.4 key:Space wait:0.2 hold:D wait:0.5000 release:D wait:0.933 key:Space wait:1.75 expect:won=1 expect:stars=3 wait:1.5 shot"
-run "level 25: Stranded" level-25.scene \
+run "level 30: Stranded" level-30.scene \
     "wait:0.3 place:hero=2.413,0.425 wait:0.4 key:Space wait:0.2 wait:1.067 key:Space wait:1.10 place:hero=10.078,0.300 wait:0.4 place:hero=7.230,-0.614 wait:0.4 place:hero=8.770,3.614 wait:0.4 key:Space wait:0.2 hold:A wait:0.3333 release:A wait:3.083 key:Space wait:1.22 expect:won=1 expect:stars=3 wait:1.5 shot"

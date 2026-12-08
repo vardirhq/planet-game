@@ -12837,6 +12837,47 @@
    "parent": "launcher-0-rocket"
   },
   {
+   "id": "belt-0",
+   "name": "Belt Path",
+   "transform_3d": {
+    "position": [
+     12,
+     1,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     8.0,
+     8.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0
+     ],
+     "stroke": [
+      0.5225,
+      0.5225,
+      0.7874,
+      0.16
+     ],
+     "stroke_width": 0.00875,
+     "layer": 1
+    }
+   }
+  },
+  {
    "id": "rock-0",
    "name": "Rock",
    "transform_3d": {

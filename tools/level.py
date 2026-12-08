@@ -327,6 +327,15 @@ def rock_points(rng):
 
 
 def asteroids(s, rng, level):
+    for i, b in enumerate(level.get("belts", [])):
+        # A faint ring along the belt, so its rocks' way round can be read.
+        k = 2 * b["radius"]
+        s.add(f"belt-{i}", "Belt Path", transform(b["x"], b["y"], 0.0, k, k),
+              look=shape("ellipse", (1, 1, 1, 0), (0.75, 0.75, 0.9, 0.16), 0.07 / k, layer=1))
+        if b["radius"] < 2.5:
+            # A small belt turns round a hub, like the blades of a windmill.
+            s.add(f"belt-{i}-hub", "Belt Hub", transform(b["x"], b["y"], 0.0, 0.45, 0.45),
+                  look=shape("ellipse", (0.45, 0.43, 0.5), (0.25, 0.24, 0.3), 0.12, layer=6))
     for i, rock in enumerate(rocks(level)):
         ox, oy, radius, speed, phase = rock["orbit"]
         x, y = flight.rock_pos(rock, 0.0)

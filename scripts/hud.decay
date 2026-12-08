@@ -1,5 +1,5 @@
 // How many levels there are, and the scene each lives in.
-shared const LEVEL_COUNT: number = 18.0;
+shared const LEVEL_COUNT: number = 25.0;
 
 shared fn level_scene(level: number) -> String {
     return "level-" + level + ".scene";
@@ -125,6 +125,8 @@ script Hud {
 script Title {
     var page: number = 1.0;
     var pages: number = 1.0;
+    var first: number = 1.0;
+    var last: number = 1.0;
 
     fn start() {
         // The music starts here and plays on through the levels.
@@ -145,6 +147,9 @@ script Title {
     }
 
     fn show_page() {
+        let page = MapPage.on(World.find("Page " + this.page));
+        this.first = page.first;
+        this.last = page.last;
         for i in 1..(this.pages + 1.0) {
             let k = i * 1.0;
             World.set_active(World.find("Page " + k), k == this.page);
@@ -193,7 +198,8 @@ script Title {
 
     fn draw() {
         let open = min(Save.number("unlocked", 1.0), LEVEL_COUNT);
-        var shown = open;
+        // The next level to play, or the nearest one on this page.
+        var shown = max(this.first, min(this.last, open));
         for i in 1..(LEVEL_COUNT + 1.0) {
             let level = i * 1.0;
             if Ui.is_hovered(World.find("Level " + level)) { shown = level; }

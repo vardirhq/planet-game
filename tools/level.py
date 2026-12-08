@@ -14,7 +14,7 @@ import random
 from pathlib import Path
 
 import flight
-from levels import BLUE, GREEN, GREY, HOME, LEVELS, ORANGE, WORLDS, rocks
+from levels import BLUE, GREEN, GREY, HOME, ICE, LEVELS, ORANGE, PURPLE, TEAL, WORLDS, rocks
 from looks import paint
 from scene import Scene, colour, particles, script, shape, text, transform, ui_shape
 
@@ -24,6 +24,9 @@ DOTS = 40
 # The solution's aim must sit this many frames inside its window, each side,
 # and launching this many frames early or late must still get there.
 MARGIN = 3
+# A space star must still be in reach when the aim is this many frames off the
+# solution's, so a press a frame early or late does not cost it.
+STAR_SLACK = 2
 
 
 def environment(s):
@@ -207,6 +210,20 @@ def solve(n, level):
                 continue  # a moon sweeps past stars; only still planets could hide one
             bx, by = flight.body_pos(b, 0.0)
             assert math.hypot(x - bx, y - by) > b["r"] + 0.8, f"level {n + 1}: star {i} in a planet"
+    for i, ((k, _), (x, y)) in enumerate(zip(level["space_stars"], stars)):
+        li, frames, t0, push = plan[k]
+        launcher = level["launchers"][li]
+        if not launcher.get("turns", True):
+            continue
+        b = bodies[launcher["body"]]
+        for f in range(frames - STAR_SLACK, frames + STAR_SLACK + 1):
+            start = flight.launch_state(b, launcher["deg"], flight.aim_after(f, launcher),
+                                        flight.power_after(launcher, push), t0)
+            path = flight.fly(bodies, start, [], bounds(level), t0, launcher["body"],
+                              rocks(level), switched_off(level, k))[3]
+            near = min(math.hypot(px - x, py - y) for px, py in path)
+            assert near < flight.STAR_REACH * 0.8, \
+                f"level {n + 1}: aiming {f - frames} frames off passes star {i} by {near:.2f}"
     return stars, flights
 
 
@@ -579,6 +596,13 @@ STEP_X, STEP_Y, TOP = 0.19, 0.17, 0.31
 SCENERY = [
     [(GREEN, 0, -11.5, 6.5), (GREY, -7.8, 4.2, 0.9), (ORANGE, 7.5, 4.5, 1.2),
      (BLUE, -9.5, -1.5, 1.6), (HOME, 9.0, -1.0, 0.8)],
+    [(GREY, 0, -11.5, 6.5), (ORANGE, -7.6, 4.4, 1.0), (GREY, 7.8, 4.6, 0.6),
+     (GREY, 6.4, 3.0, 0.35), (GREY, 9.0, 3.2, 0.3), (GREY, -9.2, -1.0, 0.45),
+     (GREY, 9.4, -1.6, 0.4)],
+    [(ICE, 0, -11.5, 6.5), (TEAL, 7.6, 4.3, 1.5), (PURPLE, -7.8, 4.6, 0.9),
+     (GREEN, -9.3, -1.5, 1.1)],
+    [(PURPLE, 0, -11.5, 6.5), (HOME, 7.6, 4.4, 1.3), (ORANGE, -7.9, 4.6, 0.8),
+     (TEAL, -9.4, -1.4, 1.0)],
 ]
 assert len(SCENERY) == len(WORLDS)
 

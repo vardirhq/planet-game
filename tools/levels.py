@@ -299,14 +299,114 @@ LEVELS = [
         solution=[(0, 0, 2.0), (1, -20, 8.0)],
         space_stars=[(0, 0.5), (1, 0.5)],
     ),
+    dict(
+        title="Wrong Way",
+        hint="The launcher faces away from home. Trust the pull",
+        bodies=[body(0, 0, 1.4, GREEN), body(0, 8, 3.0, HOME, density=2.0)],
+        start=(0, 60),
+        home=1,
+        launchers=[dict(body=0, deg=-90, power=5.0, preview=1.2)],
+        walk_stars=[(0, 180)],
+        solution=[(0, 50, 2.4)],
+        space_stars=[(0, 0.3), (0, 0.65)],
+    ),
+    dict(
+        title="Boomerang",
+        hint="Home is just below. The way there goes out and back round",
+        bodies=[body(0, 0, 2.0, GREEN), body(10, 0, 2.4, BLUE, density=3.0),
+                body(0.5, -6.5, 1.5, HOME)],
+        start=(0, 110),
+        home=2,
+        launchers=[dict(body=0, deg=20, power=7.5, preview=1.0)],
+        walk_stars=[(0, 200)],
+        solution=[(0, -30, 2.4)],
+        space_stars=[(0, 0.35), (0, 0.7)],
+    ),
+    dict(
+        title="S-Bend",
+        hint="Two heavy worlds. Weave between them",
+        bodies=[body(0, 0, 1.8, GREEN), body(7, 3, 1.8, BLUE, density=3.0),
+                body(14, -3, 1.8, ORANGE, density=3.0), body(20, 3, 1.3, HOME)],
+        start=(0, 90),
+        home=3,
+        launchers=[dict(body=0, deg=20, power=7.0, preview=0.9)],
+        walk_stars=[(0, 220)],
+        solution=[(0, 58, 2.4)],
+        space_stars=[(0, 0.35), (0, 0.5)],
+    ),
+    dict(
+        title="Long Way Round",
+        hint="Home hides under the big world. Go over the top and round",
+        bodies=[body(0, 0, 1.8, GREEN), body(9, 0, 2.6, PURPLE, density=3.0),
+                body(9, -4.2, 1.0, HOME)],
+        start=(0, 120),
+        home=2,
+        launchers=[dict(body=0, deg=60, power=7.0, preview=0.9)],
+        walk_stars=[(0, 230)],
+        solution=[(0, -20, 2.4)],
+        space_stars=[(0, 0.3), (0, 0.7)],
+    ),
+    dict(
+        title="Between Fires",
+        hint="Two suns, and one narrow way between them",
+        bodies=[body(0, 0, 2.0, GREEN), body(8, 3.2, 1.3, SUN, density=3.0, sun=True),
+                body(8, -3.2, 1.3, SUN, density=3.0, sun=True), body(16, 0, 1.8, HOME)],
+        start=(0, 120),
+        home=3,
+        launchers=[dict(body=0, deg=25, power=8.0, preview=0.8)],
+        walk_stars=[(0, 220)],
+        solution=[(0, 44, 2.4)],
+        space_stars=[(0, 0.3), (0, 0.65)],
+    ),
+    dict(
+        title="Gravity Assist",
+        hint="Too weak to get there alone. Borrow a push from the moon",
+        bodies=[body(0, 0, 2.0, GREEN),
+                body(9, 0, 1.4, BLUE, density=6.0, orbit=(9, 0, 4.0, 0.7, 0.0)),
+                body(20, 3, 1.2, HOME)],
+        start=(0, 120),
+        home=2,
+        launchers=[dict(body=0, deg=10, power=4.5, preview=0.8)],
+        walk_stars=[(0, 210)],
+        solution=[(0, 58, 7.5)],
+        space_stars=[(0, 0.3), (0, 0.7)],
+    ),
+    dict(
+        title="Escape",
+        hint="This world is heavy. Hold E until you can break free",
+        bodies=[body(0, 0, 1.6, ORANGE, density=5.0), body(16, 4, 2.0, HOME)],
+        start=(0, 110),
+        home=1,
+        launchers=[dict(body=0, deg=20, power=6.0, min_power=5.0, max_power=12.0,
+                        preview=0.8)],
+        walk_stars=[(0, 220)],
+        solution=[(0, 6, 3.6, 100)],
+        space_stars=[(0, 0.3), (0, 0.65)],
+    ),
 ]
 
 
 
-# The worlds of the galaxy map, one page each: (name, colour, first, last
-# level). Every world brings in its own ideas and gets a page of levels.
-WORLDS = [
-    ("The Cradle", (0.45, 0.9, 0.5), 1, 18),
+# The worlds of the galaxy map, one page each, and their levels in order.
+# World 1 is the rocket and the pull of planets and suns, used every way we
+# could think of. Each world after it brings in an idea of its own.
+# (name, colour, level titles)
+_BY_TITLE = {level["title"]: level for level in LEVELS}
+WORLD_LEVELS = [
+    ("The Cradle", (0.45, 0.9, 0.5), [
+        "Small Steps", "First Flight", "In the Way", "Stepping Stones", "Wrong Way",
+        "Slingshot", "Boomerang", "S-Bend", "Long Way Round", "Sun Dance",
+        "Between Fires", "Moving Target", "Gravity Assist", "More Power", "Escape",
+        "Easy Does It"]),
+    ("Rock Belt", (0.75, 0.75, 0.85), ["Rock Ring", "Two Rings", "Gauntlet", "Last Stop"]),
+    ("Odd Worlds", (0.5, 0.9, 1.0), ["Turntable", "Off Switch", "Thin Ice"]),
+    ("Lost & Found", (0.8, 0.6, 1.0), ["Spare Part", "Stranded"]),
 ]
-assert WORLDS[-1][3] == len(LEVELS) and all(
-    a[3] + 1 == b[2] for a, b in zip(WORLDS, WORLDS[1:]))
+LEVELS = [_BY_TITLE[title] for _, _, titles in WORLD_LEVELS for title in titles]
+assert len(LEVELS) == len(_BY_TITLE), "every level belongs to exactly one world"
+
+# (name, colour, first, last level number)
+WORLDS = []
+for name, rgb, titles in WORLD_LEVELS:
+    first = WORLDS[-1][3] + 1 if WORLDS else 1
+    WORLDS.append((name, rgb, first, first + len(titles) - 1))

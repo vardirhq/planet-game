@@ -38,6 +38,11 @@ into it and fits by walking onto the pad. `batteries` and stranded `friends`
 are (planet, degrees, before which launch the tests pick them up); a level
 with friends is only won once Pip has found every one.
 
+A `hollow` planet is a shell with a door (`door`, degrees round, and
+`door_width`): outside it pulls like any planet, inside it has no pull at all,
+and a rocket gets in or out only through the door. Whatever is inside is
+reached that way.
+
 `belts` are rings of asteroids circling a point. They have no pull, but a
 rocket that touches one is smashed, so a belt is crossed through its gaps.
 """
@@ -610,6 +615,62 @@ LEVELS = [
         solution=[(0, 0), (0, 0), (0, 0)],
         space_stars=[],
     ),
+    dict(
+        title="Ship in a Bottle",
+        hint="You are inside a hollow world. There is a door",
+        bodies=[body(0, 0, 4.5, PURPLE, hollow=True, door=20, door_width=60),
+                body(0, 0, 1.3, GREEN), body(13.0, -2.0, 2.0, HOME)],
+        start=(1, 150),
+        home=2,
+        launchers=[dict(body=1, deg=30, power=9.0)],
+        walk_stars=[(1, 270)],
+        solution=[(0, 40)],
+        space_stars=[(0, 0.4), (0, 0.7)],
+    ),
+    dict(
+        title="Mail Slot",
+        hint="Home is inside that shell. Drop in through the hatch",
+        bodies=[body(0, 0, 2.0, GREEN), body(11.0, 0, 4.0, PURPLE, hollow=True, door=135,
+                                              door_width=60),
+                body(11.0, 0, 1.3, HOME)],
+        start=(0, 150),
+        home=2,
+        launchers=[dict(body=0, deg=30, power=8.0)],
+        walk_stars=[(0, 100), (0, 250)],
+        solution=[(0, 33)],
+        space_stars=[(0, 0.5)],
+    ),
+    dict(
+        title="Inside Job",
+        hint="The button is in the bottle",
+        bodies=[body(0, 0, 2.0, GREEN), body(11.0, 0, 4.0, PURPLE, hollow=True, door=135,
+                                              door_width=60),
+                body(11.0, 0, 1.3, ORANGE), body(-5.0, -9.7, 1.8, HOME),
+                body(-3.0, -4.4, 1.8, GREY, slide=(-10.0, -6.2))],
+        start=(0, 150),
+        home=3,
+        launchers=[dict(body=0, deg=30, power=8.0)],
+        switches=[dict(body=2, deg=90, target=4, moves=True, button=True)],
+        rings={0: 2},
+        needs_flips=True,
+        walk_stars=[(0, 100), (0, 250)],
+        solution=[(0, 33), (0, -14)],
+        space_stars=[(1, 0.5)],
+    ),
+    dict(
+        title="Nesting Dolls",
+        hint="A world in a world in a world. Home is the little one",
+        bodies=[body(0, 0, 2.0, GREEN),
+                body(13.0, 0, 6.0, PURPLE, hollow=True, door=150, door_width=50),
+                body(13.0, 0, 3.0, TEAL, hollow=True, door=180, door_width=70),
+                body(13.0, 0, 1.0, HOME)],
+        start=(0, 150),
+        home=3,
+        launchers=[dict(body=0, deg=30, power=8.0)],
+        walk_stars=[(0, 100), (0, 250)],
+        solution=[(0, 40)],
+        space_stars=[(0, 0.3)],
+    ),
 ]
 
 
@@ -649,6 +710,11 @@ WORLD_LEVELS = [
      dict(space=(0.07, 0.03, 0.10),
           nebulae=[(0.8, 0.3, 0.9), (0.95, 0.4, 0.6), (0.5, 0.3, 0.95)],
           galaxies=(1.0, 0.75, 0.95), looks={"meadow": GREY, "desert": PURPLE})),
+    ("Inside Out", (0.4, 0.95, 0.75), [
+        "Ship in a Bottle", "Mail Slot", "Nesting Dolls", "Inside Job"],
+     dict(space=(0.02, 0.07, 0.05),
+          nebulae=[(0.3, 0.95, 0.6), (0.2, 0.7, 0.9), (0.7, 0.9, 0.3)],
+          galaxies=(0.8, 1.0, 0.85), looks={})),
 ]
 LEVELS = []
 WORLDS = []     # (name, colour, first, last level number)

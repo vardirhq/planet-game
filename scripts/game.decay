@@ -28,6 +28,22 @@ shared const POWER_RATE: number = 3.0;
 shared const STAR_REACH: number = 0.75;
 shared const BOUNDS_MARGIN: number = 7.0;
 shared const SLIDE_TIME: number = 1.5;
+// How thick a hollow planet's shell is, inwards from its surface.
+shared const WALL: number = 0.35;
+
+// Whether a point is inside a hollow planet's shell, where it has no pull
+// and Pip walks on whatever is inside instead.
+shared fn inside_shell(planet: Entity, p: Vec2, t: number) -> bool {
+    return Body.on(planet).hollow && p.distance(body_pos(planet, t)) < body_radius(planet) - WALL;
+}
+
+// Whether a point lines up with a hollow planet's door, the gap in its shell.
+shared fn in_door(planet: Entity, p: Vec2, t: number) -> bool {
+    let b = Body.on(planet);
+    let d = p - body_pos(planet, t);
+    let centre = b.door * PI / 180.0 + b.spin * t;
+    return abs(wrap_angle(atan2(d.y, d.x) - centre)) < b.door_width * PI / 360.0;
+}
 
 // Whether a planet is still sliding along its track: nothing launches meanwhile.
 shared fn sliding() -> bool {
@@ -98,6 +114,11 @@ script Body {
     // How far the track bows out to its left, as a share of its length: two
     // planets that swap places swing round each other rather than collide.
     @export let swing: number = 0.0;
+    // A hollow planet is a shell with a door in it (`door` degrees round,
+    // `door_width` wide). Inside it there is no pull at all.
+    @export let hollow: bool = false;
+    @export let door: number = 0.0;
+    @export let door_width: number = 50.0;
     // Whether its pull on rockets is switched off. It is still solid.
     var off: bool = false;
     var field: Entity = null;

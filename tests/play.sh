@@ -89,6 +89,11 @@ run "left behind" level-35.scene \
 run "button" level-28.scene \
     "wait:0.3 place:hero=0.000,2.650 wait:0.4 key:Space wait:0.2 key:Space wait:1.5 expect:falls=1 expect:launches=1 expect:won=0 wait:1.5 shot"
 
+# Inside a hollow world there is no pull, and its wall stops a rocket that
+# misses the door.
+run "bonk" level-39.scene \
+    "wait:0.3 place:hero=1.516,0.875 wait:0.4 key:Space wait:0.2 hold:A wait:1.0 release:A key:Space wait:2 expect:falls=1 expect:won=0 shot"
+
 # Every level, finished with every star (written by tools/level.py).
 source "$here/tests/solutions.sh"
 

@@ -11,7 +11,7 @@ which has to be changed until a shot exists at all: slide a planet out of the
 way (or a sun into it), switch a planet's pull off, fetch a battery for a dead
 launcher, pick up a stranded friend.
 
-Thirty-eight levels in four worlds, gently harder as they go. Levels are
+Forty-two levels in five worlds, gently harder as they go. Levels are
 numbered by world and stage: 2-3 is the third level of World 2. Each world has
 its own sky and its own kinds of planet.
 
@@ -99,9 +99,22 @@ so each level is an errand as much as a flight.
 - 4-6 **Round Trip**: two friends on two worlds, and three flights to collect
   them both.
 
+**World 5, Inside Out**: hollow worlds. A shell pulls like any planet from
+outside, but inside it there is no pull at all, and the only way in or out is
+its door.
+
+- 5-1 **Ship in a Bottle**: you start inside a hollow world; fly out through
+  its door.
+- 5-2 **Mail Slot**: home is inside a shell, and the hatch is on top.
+- 5-3 **Nesting Dolls**: a world in a world in a world, with home the little
+  one in the middle.
+- 5-4 **Inside Job**: the button is in the bottle; ring it to move the world
+  in the way of home.
+
 Each world has its own sky: purple-blue for the Cradle, warm dusty gold for
-Moving Day, deep teal with green aurorae for the Odd Worlds, and violet
-twilight for Lost & Found, and its ordinary planets take the world's looks.
+Moving Day, deep teal with green aurorae for the Odd Worlds, violet
+twilight for Lost & Found, and deep green for Inside Out; and its ordinary
+planets take the world's looks.
 Each kind of planet looks its own: meadow worlds with trees, lakes and clouds,
 dry rocky ones with craters and boulders, banded giants with a ring, crystal
 worlds, ice worlds with polar caps, ocean worlds with islands, cratered moons,
@@ -163,7 +176,8 @@ and a solution. Run
 the scenes by hand. A planet may spin, be
 icy, have a pull that a switch turns on and off, or sit on a track that a
 lever slides it along (or swaps it with another planet); a button does the
-same as a switch or lever when a rocket lands on its world; a level marked `needs_flips` is checked to have no
+same as a switch or lever when a rocket lands on its world; a planet may be
+hollow, a shell with a door; a level marked `needs_flips` is checked to have no
 shot home at all until something is switched or moved; a level
 with no launchers is crossed on foot. A launcher may be dead until Pip brings
 it a battery, and stranded friends must all be found before home counts. A planet's look names how
@@ -187,7 +201,7 @@ flight. If you change a constant, change it in
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-38.scene`: written by `tools/level.py`,
+- `title.scene`, `level-1.scene` … `level-42.scene`: written by `tools/level.py`,
   with `tools/scene.py` (writing scene files) and `tools/looks.py` (how each
   kind of planet is drawn).
 - `audio/`: the sounds and music, made by `tools/sounds.py` from plain waves.

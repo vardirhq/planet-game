@@ -76,3 +76,11 @@ run "level 37: Stuck Together" level-37.scene \
     "wait:0.3 place:hero=-1.575,-1.877 wait:0.4 place:hero=2.302,0.838 wait:0.4 key:Space wait:0.2 hold:A wait:0.2500 release:A key:Space wait:1.32 place:hero=6.745,3.179 wait:0.4 place:hero=7.554,5.724 wait:0.4 place:hero=11.250,4.000 wait:0.4 key:Space wait:0.2 hold:D wait:0.2833 release:D key:Space wait:2.48 expect:won=1 expect:stars=3 wait:1.5 shot"
 run "level 38: Round Trip" level-38.scene \
     "wait:0.3 place:hero=-1.839,-1.543 wait:0.4 place:hero=1.446,1.724 wait:0.4 key:Space wait:0.2 hold:D wait:0.2667 release:D key:Space wait:1.17 place:hero=5.075,6.602 wait:0.4 place:hero=7.417,3.811 wait:0.4 key:Space wait:0.2 key:Space wait:1.22 place:hero=11.367,-1.738 wait:0.4 place:hero=13.189,1.417 wait:0.4 key:Space wait:0.2 hold:D wait:0.3167 release:D key:Space wait:1.15 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 39: Ship in a Bottle" level-39.scene \
+    "wait:0.3 place:hero=-0.000,-1.900 wait:0.4 place:hero=1.516,0.875 wait:0.4 key:Space wait:0.2 hold:D wait:0.6667 release:D key:Space wait:2.28 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 40: Mail Slot" level-40.scene \
+    "wait:0.3 place:hero=-0.451,2.561 wait:0.4 place:hero=-0.889,-2.443 wait:0.4 place:hero=2.122,1.225 wait:0.4 key:Space wait:0.2 hold:D wait:0.5500 release:D key:Space wait:1.42 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 41: Nesting Dolls" level-41.scene \
+    "wait:0.3 place:hero=-0.451,2.561 wait:0.4 place:hero=-0.889,-2.443 wait:0.4 place:hero=2.122,1.225 wait:0.4 key:Space wait:0.2 hold:D wait:0.6667 release:D key:Space wait:1.50 expect:won=1 expect:stars=3 wait:1.5 shot"
+run "level 42: Inside Job" level-42.scene \
+    "wait:0.3 place:hero=-0.451,2.561 wait:0.4 place:hero=-0.889,-2.443 wait:0.4 place:hero=2.122,1.225 wait:0.4 key:Space wait:0.2 hold:D wait:0.5500 release:D key:Space wait:1.43 wait:1.7 key:S wait:0.3 place:hero=2.122,1.225 wait:0.4 key:Space wait:0.2 hold:A wait:0.2333 release:A key:Space wait:10.75 expect:won=1 expect:stars=3 wait:1.5 shot"

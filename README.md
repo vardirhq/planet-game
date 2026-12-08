@@ -10,7 +10,7 @@ launcher throws, riding a spinning world round, switching a planet's pull off,
 keeping your footing on ice, fetching a battery for a dead launcher, and
 picking up a stranded friend on the way.
 
-Twenty-five levels in four worlds, each level teaching one idea.
+Thirty levels in four worlds, each level teaching one idea.
 
 **World 1, The Cradle**: the rocket and the pull of planets and suns, used
 every way we could think of.
@@ -38,32 +38,41 @@ every way we could think of.
 16. **Easy Does It**: full power flies into the sun; only a gentle shot
     curls round it.
 
-**World 2, Rock Belt**: belts of asteroids, crossed through their gaps.
+**World 2, Rock Belt**: belts of asteroids. They have no pull, but touch one
+and the rocket is smashed, so every flight is about when as much as where.
 
 17. **Rock Ring**: asteroids circle home; launch when a gap comes round.
-18. **Two Rings**: belts round both worlds, turning opposite ways; wait until
+18. **Breakout**: the rocks circle your own world; wait for the gap.
+19. **Two Rings**: belts round both worlds, turning opposite ways; wait until
     both gaps line up.
-19. **Gauntlet**: swing round a heavy world and through a fast belt.
-20. **Last Stop**: home is ringed with rocks, and power decides when you get
+20. **Lead the Gap**: a slow belt far away; the gap moves while you fly, so
+    aim where it will be.
+21. **Windmills**: slip between the blades of two turning windmills.
+22. **Gauntlet**: swing round a heavy world and through a fast belt.
+23. **Counter Spin**: two rings round home turning opposite ways; go just
+    before both gaps line up.
+24. **Minefield**: a still ring of rocks round a heavy world, with gaps only
+    where one slingshot crosses it.
+25. **Last Stop**: home is ringed with rocks, and power decides when you get
     there.
 
 **World 3, Odd Worlds**: worlds that spin, switch off or are slippery.
 
-21. **Turntable**: your world spins and carries the launcher round; launch
+26. **Turntable**: your world spins and carries the launcher round; launch
     when it faces home.
-22. **Off Switch**: a heavy world drags every rocket onto it; flip the switch
+27. **Off Switch**: a heavy world drags every rocket onto it; flip the switch
     that turns its pull off.
-23. **Thin Ice**: the middle world is ice, and Pip slides; ease onto its
+28. **Thin Ice**: the middle world is ice, and Pip slides; ease onto its
     launcher.
 
 **World 4, Lost & Found**: things to fetch and people to find.
 
-24. **Spare Part**: the launcher is dead; jump to the little world next door
+29. **Spare Part**: the launcher is dead; jump to the little world next door
     for a battery and carry it back.
-25. **Stranded**: someone is stuck on the crystal world; home only counts
+30. **Stranded**: someone is stuck on the crystal world; home only counts
     once they are with you.
 
-The worlds after the first are only begun: each will grow a full page of
+Worlds 3 and 4 are only begun: each will grow a full page of
 levels built round its own idea.
 
 Each kind of world looks its own: meadow worlds with trees, lakes and clouds,
@@ -147,7 +156,7 @@ flight. If you change a constant, change it in
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-25.scene`: written by `tools/level.py`,
+- `title.scene`, `level-1.scene` … `level-30.scene`: written by `tools/level.py`,
   with `tools/scene.py` (writing scene files) and `tools/looks.py` (how each
   kind of planet is drawn).
 - `audio/`: the sounds and music, made by `tools/sounds.py` from plain waves.

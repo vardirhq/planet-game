@@ -62,6 +62,9 @@ nothing lands on it. A level with `needs_bounce` is checked to be impossible
 if its bouncy planets were ordinary ones. A planet with a negative `density`
 pushes rockets away instead of pulling them.
 
+A planet with `recoil` (and a `slide` track) is kicked to the other end of
+its track whenever a rocket launched from it lands safely somewhere else.
+
 A `rush` level gives that many seconds to get home, counted on the real
 clock, aiming and all; then home flies off and the level starts again.
 `clocks` are placed like space stars, and each one flown through is worth five
@@ -969,6 +972,47 @@ LEVELS = [
         hits={0: 0, 1: 1, 2: 2},
         space_stars=[(3, 0.45)],
     ),
+    dict(
+        title="Kickback",
+        hint="Your world is in the way. Hop off it, and the kick will shove it aside",
+        bodies=[body(0, 0, 2.4, GREEN, slide=(-7, -3), recoil=True), body(0, 10, 1.6, ORANGE),
+                body(0, -10, 1.4, HOME)],
+        start=(0, 150),
+        home=2,
+        launchers=[dict(body=0, deg=90, power=7.0), dict(body=1, deg=-90, power=5.0)],
+        needs_flips=True,
+        walk_stars=[(1, 30), (1, 150)],
+        solution=[(0, 0), (1, -32)],
+        space_stars=[(0, 0.5)],
+    ),
+    dict(
+        title="Push Off",
+        hint="This launcher cannot turn. Push the blue world into place by leaving it",
+        bodies=[body(0, 0, 2.0, GREEN), body(-6, -7, 1.4, BLUE, density=2.0, slide=(6, 3),
+                                             swing=-0.3, recoil=True),
+                body(12, 5, 1.6, HOME)],
+        start=(1, 90),
+        home=2,
+        launchers=[dict(body=1, deg=60, power=6.0), dict(body=0, deg=0, power=7.0, turns=False)],
+        needs_flips=True,
+        walk_stars=[(0, 120), (0, 240)],
+        solution=[(0, 10), (1, 0)],
+        space_stars=[(0, 0.5)],
+    ),
+    dict(
+        title="Ping Pong",
+        hint="Both worlds kick back. Bounce between them until the way home is clear",
+        bodies=[body(0, 0, 1.8, GREEN, slide=(0, -8), recoil=True),
+                body(8, 0, 2.6, ORANGE, slide=(4, 6), recoil=True), body(15.4, 6.0, 1.6, HOME)],
+        start=(0, 150),
+        home=2,
+        launchers=[dict(body=0, deg=0, power=5.0), dict(body=1, deg=240, power=7.5),
+                   dict(body=0, deg=20, power=5.0)],
+        needs_flips=True,
+        walk_stars=[],
+        solution=[(0, 0), (1, 24), (2, 18)],
+        space_stars=[(0, 0.5), (1, 0.5), (2, 0.5)],
+    ),
 ]
 
 
@@ -1040,6 +1084,11 @@ WORLD_LEVELS = [
      dict(space=(0.07, 0.03, 0.06),
           nebulae=[(1.0, 0.4, 0.6), (0.4, 0.7, 1.0), (1.0, 0.8, 0.3)],
           galaxies=(1.0, 0.8, 0.9), looks={})),
+    ("Kickback", (1.0, 0.4, 0.3), [
+        "Kickback", "Push Off", "Ping Pong"],
+     dict(space=(0.08, 0.03, 0.03),
+          nebulae=[(1.0, 0.35, 0.25), (0.95, 0.6, 0.2), (0.6, 0.25, 0.4)],
+          galaxies=(1.0, 0.8, 0.7), looks={})),
 ]
 for _level in LEVELS:
     for _b in _level["bodies"]:

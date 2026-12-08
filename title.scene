@@ -15206,7 +15206,7 @@
    "name": "Page Dot 1",
    "transform_3d": {
     "position": [
-     -0.225,
+     -0.25,
      -0.47,
      0
     ],
@@ -15242,7 +15242,7 @@
    "name": "Page Dot 1 On",
    "transform_3d": {
     "position": [
-     -0.225,
+     -0.25,
      -0.47,
      0
     ],
@@ -21721,7 +21721,7 @@
    "name": "Page Dot 2",
    "transform_3d": {
     "position": [
-     -0.175,
+     -0.2,
      -0.47,
      0
     ],
@@ -21757,7 +21757,7 @@
    "name": "Page Dot 2 On",
    "transform_3d": {
     "position": [
-     -0.175,
+     -0.2,
      -0.47,
      0
     ],
@@ -27789,7 +27789,7 @@
    "name": "Page Dot 3",
    "transform_3d": {
     "position": [
-     -0.125,
+     -0.15,
      -0.47,
      0
     ],
@@ -27825,7 +27825,7 @@
    "name": "Page Dot 3 On",
    "transform_3d": {
     "position": [
-     -0.125,
+     -0.15,
      -0.47,
      0
     ],
@@ -33734,7 +33734,7 @@
    "name": "Page Dot 4",
    "transform_3d": {
     "position": [
-     -0.075,
+     -0.1,
      -0.47,
      0
     ],
@@ -33770,7 +33770,7 @@
    "name": "Page Dot 4 On",
    "transform_3d": {
     "position": [
-     -0.075,
+     -0.1,
      -0.47,
      0
     ],
@@ -39539,7 +39539,7 @@
    "name": "Page Dot 5",
    "transform_3d": {
     "position": [
-     -0.025,
+     -0.05,
      -0.47,
      0
     ],
@@ -39575,7 +39575,7 @@
    "name": "Page Dot 5 On",
    "transform_3d": {
     "position": [
-     -0.025,
+     -0.05,
      -0.47,
      0
     ],
@@ -43326,7 +43326,7 @@
    "name": "Page Dot 6",
    "transform_3d": {
     "position": [
-     0.025,
+     0.0,
      -0.47,
      0
     ],
@@ -43362,7 +43362,7 @@
    "name": "Page Dot 6 On",
    "transform_3d": {
     "position": [
-     0.025,
+     0.0,
      -0.47,
      0
     ],
@@ -47289,7 +47289,7 @@
    "name": "Page Dot 7",
    "transform_3d": {
     "position": [
-     0.075,
+     0.05,
      -0.47,
      0
     ],
@@ -47325,7 +47325,7 @@
    "name": "Page Dot 7 On",
    "transform_3d": {
     "position": [
-     0.075,
+     0.05,
      -0.47,
      0
     ],
@@ -53154,7 +53154,7 @@
    "name": "Page Dot 8",
    "transform_3d": {
     "position": [
-     0.125,
+     0.1,
      -0.47,
      0
     ],
@@ -53190,7 +53190,7 @@
    "name": "Page Dot 8 On",
    "transform_3d": {
     "position": [
-     0.125,
+     0.1,
      -0.47,
      0
     ],
@@ -59293,7 +59293,7 @@
    "name": "Page Dot 9",
    "transform_3d": {
     "position": [
-     0.175,
+     0.15,
      -0.47,
      0
     ],
@@ -59329,7 +59329,7 @@
    "name": "Page Dot 9 On",
    "transform_3d": {
     "position": [
-     0.175,
+     0.15,
      -0.47,
      0
     ],
@@ -65292,7 +65292,7 @@
    "name": "Page Dot 10",
    "transform_3d": {
     "position": [
-     0.225,
+     0.2,
      -0.47,
      0
     ],
@@ -65328,7 +65328,7 @@
    "name": "Page Dot 10 On",
    "transform_3d": {
     "position": [
-     0.225,
+     0.2,
      -0.47,
      0
     ],
@@ -65351,6 +65351,5577 @@
       1.0,
       0.1706,
       0.3801,
+      1.0
+     ],
+     "layer": 111,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   }
+  },
+  {
+   "id": "page-11",
+   "name": "Page 11",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/hud.decay",
+     "script": "MapPage",
+     "properties": {
+      "first": 61.0,
+      "last": 63.0
+     }
+    }
+   }
+  },
+  {
+   "id": "page-11-space",
+   "name": "Page 11 Space",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     -2.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     60,
+     60,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0072,
+      0.0023,
+      0.0023,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": -1
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "page-11-world-0",
+   "name": "Page 11 World 0",
+   "transform_3d": {
+    "position": [
+     0,
+     -11.5,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     13.0,
+     13.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.9551,
+      0.2957,
+      0.055,
+      1.0
+     ],
+     "stroke": [
+      0.2957,
+      0.055,
+      0.01,
+      1.0
+     ],
+     "stroke_width": 0.05,
+     "layer": 2
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "page-11-world-0-air-1",
+   "name": "Page 11 World 0 Air",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.1231,
+     1.1231,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.9551,
+      0.2957,
+      0.055,
+      0.08
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-dune-2",
+   "name": "Page 11 World 0 Dune",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.25,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.7967,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      0.3647,
+      0.0665,
+      0.5
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-dune-3",
+   "name": "Page 11 World 0 Dune",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.03,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.9183,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      0.3647,
+      0.0665,
+      0.5
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-dune-4",
+   "name": "Page 11 World 0 Dune",
+   "transform_3d": {
+    "position": [
+     0,
+     0.19,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.851,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      0.3647,
+      0.0665,
+      0.5
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-crater-5",
+   "name": "Page 11 World 0 Crater",
+   "transform_3d": {
+    "position": [
+     0.1497,
+     0.1046,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1012,
+     0.1012,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.4995,
+      0.1587,
+      0.0316,
+      1.0
+     ],
+     "stroke": [
+      1.0,
+      0.5288,
+      0.0935,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-crater-6",
+   "name": "Page 11 World 0 Crater",
+   "transform_3d": {
+    "position": [
+     0.0926,
+     0.0627,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.0868,
+     0.0868,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.4995,
+      0.1587,
+      0.0316,
+      1.0
+     ],
+     "stroke": [
+      1.0,
+      0.5288,
+      0.0935,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-crater-7",
+   "name": "Page 11 World 0 Crater",
+   "transform_3d": {
+    "position": [
+     -0.0514,
+     -0.1778,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1183,
+     0.1183,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.4995,
+      0.1587,
+      0.0316,
+      1.0
+     ],
+     "stroke": [
+      1.0,
+      0.5288,
+      0.0935,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-crater-8",
+   "name": "Page 11 World 0 Crater",
+   "transform_3d": {
+    "position": [
+     -0.0515,
+     -0.2591,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1248,
+     0.1248,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.4995,
+      0.1587,
+      0.0316,
+      1.0
+     ],
+     "stroke": [
+      1.0,
+      0.5288,
+      0.0935,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-light-9",
+   "name": "Page 11 World 0 Light",
+   "transform_3d": {
+    "position": [
+     -0.1,
+     0.12,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.62,
+     0.62,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.12
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-boulder-10",
+   "name": "Page 11 World 0 Boulder",
+   "transform_3d": {
+    "position": [
+     0.5103,
+     -0.0133,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.716264,
+     0.697829
+    ],
+    "scale": [
+     0.0372,
+     0.0286,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.4654,
+       0.0
+      ],
+      [
+       0.3452,
+       0.4329
+      ],
+      [
+       -0.1285,
+       0.5631
+      ],
+      [
+       -0.4244,
+       0.2044
+      ],
+      [
+       -0.4552,
+       -0.2192
+      ],
+      [
+       -0.1036,
+       -0.4538
+      ],
+      [
+       0.2784,
+       -0.3491
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-boulder-11",
+   "name": "Page 11 World 0 Boulder",
+   "transform_3d": {
+    "position": [
+     0.4688,
+     0.1999,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.551249,
+     0.83434
+    ],
+    "scale": [
+     0.035,
+     0.0269,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.5545,
+       0.0
+      ],
+      [
+       0.2765,
+       0.3468
+      ],
+      [
+       -0.1316,
+       0.5765
+      ],
+      [
+       -0.4155,
+       0.2001
+      ],
+      [
+       -0.457,
+       -0.2201
+      ],
+      [
+       -0.1208,
+       -0.5292
+      ],
+      [
+       0.3227,
+       -0.4046
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-boulder-12",
+   "name": "Page 11 World 0 Boulder",
+   "transform_3d": {
+    "position": [
+     0.3833,
+     0.3406,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.409693,
+     0.912224
+    ],
+    "scale": [
+     0.0431,
+     0.0332,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.4505,
+       0.0
+      ],
+      [
+       0.3314,
+       0.4155
+      ],
+      [
+       -0.0993,
+       0.4349
+      ],
+      [
+       -0.5356,
+       0.2579
+      ],
+      [
+       -0.5155,
+       -0.2483
+      ],
+      [
+       -0.0928,
+       -0.4064
+      ],
+      [
+       0.2991,
+       -0.3751
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-boulder-13",
+   "name": "Page 11 World 0 Boulder",
+   "transform_3d": {
+    "position": [
+     0.2773,
+     0.4265,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.284256,
+     0.958748
+    ],
+    "scale": [
+     0.0328,
+     0.0252,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.5629,
+       0.0
+      ],
+      [
+       0.3697,
+       0.4636
+      ],
+      [
+       -0.1244,
+       0.545
+      ],
+      [
+       -0.5114,
+       0.2463
+      ],
+      [
+       -0.3737,
+       -0.18
+      ],
+      [
+       -0.1062,
+       -0.4653
+      ],
+      [
+       0.3374,
+       -0.423
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-boulder-14",
+   "name": "Page 11 World 0 Boulder",
+   "transform_3d": {
+    "position": [
+     0.1396,
+     0.4894,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.138446,
+     0.99037
+    ],
+    "scale": [
+     0.0332,
+     0.0255,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.4891,
+       0.0
+      ],
+      [
+       0.2994,
+       0.3754
+      ],
+      [
+       -0.094,
+       0.4119
+      ],
+      [
+       -0.5219,
+       0.2513
+      ],
+      [
+       -0.4995,
+       -0.2405
+      ],
+      [
+       -0.1211,
+       -0.5306
+      ],
+      [
+       0.2855,
+       -0.358
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-boulder-15",
+   "name": "Page 11 World 0 Boulder",
+   "transform_3d": {
+    "position": [
+     0.0116,
+     0.5151,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.011241,
+     0.999937
+    ],
+    "scale": [
+     0.0497,
+     0.0382,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.5303,
+       0.0
+      ],
+      [
+       0.2914,
+       0.3653
+      ],
+      [
+       -0.0921,
+       0.4033
+      ],
+      [
+       -0.5087,
+       0.245
+      ],
+      [
+       -0.382,
+       -0.184
+      ],
+      [
+       -0.1096,
+       -0.4804
+      ],
+      [
+       0.3526,
+       -0.4422
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-boulder-16",
+   "name": "Page 11 World 0 Boulder",
+   "transform_3d": {
+    "position": [
+     -0.2166,
+     0.4631,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.217029,
+     0.976165
+    ],
+    "scale": [
+     0.0392,
+     0.0301,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.5202,
+       0.0
+      ],
+      [
+       0.2703,
+       0.3389
+      ],
+      [
+       -0.1083,
+       0.4743
+      ],
+      [
+       -0.3802,
+       0.1831
+      ],
+      [
+       -0.3632,
+       -0.1749
+      ],
+      [
+       -0.1027,
+       -0.45
+      ],
+      [
+       0.3141,
+       -0.3939
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-boulder-17",
+   "name": "Page 11 World 0 Boulder",
+   "transform_3d": {
+    "position": [
+     -0.3223,
+     0.3952,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.335385,
+     0.942081
+    ],
+    "scale": [
+     0.0359,
+     0.0276,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.4616,
+       0.0
+      ],
+      [
+       0.3642,
+       0.4567
+      ],
+      [
+       -0.1008,
+       0.4418
+      ],
+      [
+       -0.369,
+       0.1777
+      ],
+      [
+       -0.518,
+       -0.2494
+      ],
+      [
+       -0.1169,
+       -0.5122
+      ],
+      [
+       0.356,
+       -0.4464
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-boulder-18",
+   "name": "Page 11 World 0 Boulder",
+   "transform_3d": {
+    "position": [
+     -0.4199,
+     0.2913,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.463675,
+     0.886006
+    ],
+    "scale": [
+     0.0388,
+     0.0299,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.4413,
+       0.0
+      ],
+      [
+       0.2888,
+       0.3621
+      ],
+      [
+       -0.1185,
+       0.519
+      ],
+      [
+       -0.381,
+       0.1835
+      ],
+      [
+       -0.4817,
+       -0.232
+      ],
+      [
+       -0.094,
+       -0.4116
+      ],
+      [
+       0.2532,
+       -0.3174
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-boulder-19",
+   "name": "Page 11 World 0 Boulder",
+   "transform_3d": {
+    "position": [
+     -0.5046,
+     0.0899,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.642104,
+     0.766617
+    ],
+    "scale": [
+     0.0427,
+     0.0329,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.4271,
+       0.0
+      ],
+      [
+       0.3237,
+       0.406
+      ],
+      [
+       -0.1284,
+       0.5624
+      ],
+      [
+       -0.5359,
+       0.2581
+      ],
+      [
+       -0.4397,
+       -0.2118
+      ],
+      [
+       -0.1214,
+       -0.532
+      ],
+      [
+       0.3192,
+       -0.4002
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-boulder-20",
+   "name": "Page 11 World 0 Boulder",
+   "transform_3d": {
+    "position": [
+     -0.5106,
+     -0.0594,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.746844,
+     0.664999
+    ],
+    "scale": [
+     0.0466,
+     0.0359,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.4346,
+       0.0
+      ],
+      [
+       0.3158,
+       0.3959
+      ],
+      [
+       -0.1298,
+       0.5687
+      ],
+      [
+       -0.4007,
+       0.193
+      ],
+      [
+       -0.3717,
+       -0.179
+      ],
+      [
+       -0.1278,
+       -0.5599
+      ],
+      [
+       0.2893,
+       -0.3628
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-boulder-21",
+   "name": "Page 11 World 0 Boulder",
+   "transform_3d": {
+    "position": [
+     -0.4745,
+     -0.1926,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.829475,
+     0.558543
+    ],
+    "scale": [
+     0.0415,
+     0.0319,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.5035,
+       0.0
+      ],
+      [
+       0.2819,
+       0.3535
+      ],
+      [
+       -0.1067,
+       0.4677
+      ],
+      [
+       -0.4584,
+       0.2207
+      ],
+      [
+       -0.4238,
+       -0.2041
+      ],
+      [
+       -0.1329,
+       -0.5824
+      ],
+      [
+       0.2975,
+       -0.373
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-boulder-22",
+   "name": "Page 11 World 0 Boulder",
+   "transform_3d": {
+    "position": [
+     -0.321,
+     -0.3974,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.942854,
+     0.333205
+    ],
+    "scale": [
+     0.0381,
+     0.0293,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.5057,
+       0.0
+      ],
+      [
+       0.3074,
+       0.3855
+      ],
+      [
+       -0.0929,
+       0.4072
+      ],
+      [
+       -0.4973,
+       0.2395
+      ],
+      [
+       -0.4618,
+       -0.2224
+      ],
+      [
+       -0.0949,
+       -0.4159
+      ],
+      [
+       0.3264,
+       -0.4093
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-boulder-23",
+   "name": "Page 11 World 0 Boulder",
+   "transform_3d": {
+    "position": [
+     -0.2529,
+     -0.4449,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.966779,
+     0.255613
+    ],
+    "scale": [
+     0.0405,
+     0.0312,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.5034,
+       0.0
+      ],
+      [
+       0.3549,
+       0.4451
+      ],
+      [
+       -0.0955,
+       0.4182
+      ],
+      [
+       -0.4178,
+       0.2012
+      ],
+      [
+       -0.3677,
+       -0.1771
+      ],
+      [
+       -0.1072,
+       -0.4696
+      ],
+      [
+       0.3535,
+       -0.4433
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-boulder-24",
+   "name": "Page 11 World 0 Boulder",
+   "transform_3d": {
+    "position": [
+     -0.002,
+     -0.5113,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.999998,
+     0.002004
+    ],
+    "scale": [
+     0.0395,
+     0.0304,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.5005,
+       0.0
+      ],
+      [
+       0.3473,
+       0.4354
+      ],
+      [
+       -0.1245,
+       0.5456
+      ],
+      [
+       -0.3666,
+       0.1765
+      ],
+      [
+       -0.4605,
+       -0.2217
+      ],
+      [
+       -0.1133,
+       -0.4964
+      ],
+      [
+       0.3173,
+       -0.3978
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-boulder-25",
+   "name": "Page 11 World 0 Boulder",
+   "transform_3d": {
+    "position": [
+     0.1358,
+     -0.4939,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.991012,
+     -0.133771
+    ],
+    "scale": [
+     0.0418,
+     0.0322,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.4435,
+       0.0
+      ],
+      [
+       0.2873,
+       0.3603
+      ],
+      [
+       -0.1059,
+       0.4641
+      ],
+      [
+       -0.4144,
+       0.1995
+      ],
+      [
+       -0.4537,
+       -0.2185
+      ],
+      [
+       -0.1305,
+       -0.5718
+      ],
+      [
+       0.2827,
+       -0.3544
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-boulder-26",
+   "name": "Page 11 World 0 Boulder",
+   "transform_3d": {
+    "position": [
+     0.2648,
+     -0.438,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.963265,
+     -0.268552
+    ],
+    "scale": [
+     0.0407,
+     0.0313,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.5481,
+       0.0
+      ],
+      [
+       0.36,
+       0.4514
+      ],
+      [
+       -0.0992,
+       0.4348
+      ],
+      [
+       -0.3984,
+       0.1919
+      ],
+      [
+       -0.3901,
+       -0.1878
+      ],
+      [
+       -0.1183,
+       -0.5182
+      ],
+      [
+       0.2996,
+       -0.3757
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-boulder-27",
+   "name": "Page 11 World 0 Boulder",
+   "transform_3d": {
+    "position": [
+     0.3697,
+     -0.3511,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.918867,
+     -0.394567
+    ],
+    "scale": [
+     0.0357,
+     0.0274,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.4302,
+       0.0
+      ],
+      [
+       0.2617,
+       0.3282
+      ],
+      [
+       -0.1311,
+       0.5745
+      ],
+      [
+       -0.488,
+       0.235
+      ],
+      [
+       -0.4379,
+       -0.2109
+      ],
+      [
+       -0.1315,
+       -0.5763
+      ],
+      [
+       0.3668,
+       -0.46
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-0-boulder-28",
+   "name": "Page 11 World 0 Boulder",
+   "transform_3d": {
+    "position": [
+     0.4806,
+     -0.1688,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.815894,
+     -0.578201
+    ],
+    "scale": [
+     0.0344,
+     0.0264,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.4283,
+      0.1371,
+      0.0278,
+      1.0
+     ],
+     "stroke": [
+      0.1634,
+      0.0554,
+      0.0129,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 3,
+     "points": [
+      [
+       0.4937,
+       0.0
+      ],
+      [
+       0.3318,
+       0.416
+      ],
+      [
+       -0.0938,
+       0.411
+      ],
+      [
+       -0.5161,
+       0.2485
+      ],
+      [
+       -0.4333,
+       -0.2087
+      ],
+      [
+       -0.099,
+       -0.4336
+      ],
+      [
+       0.2652,
+       -0.3326
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-0"
+  },
+  {
+   "id": "page-11-world-1",
+   "name": "Page 11 World 1",
+   "transform_3d": {
+    "position": [
+     -7.8,
+     4.3,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     2.2,
+     2.2,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.1065,
+      0.5705,
+      0.1473,
+      1.0
+     ],
+     "stroke": [
+      0.022,
+      0.1473,
+      0.0397,
+      1.0
+     ],
+     "stroke_width": 0.05,
+     "layer": 2
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "page-11-world-1-air-1",
+   "name": "Page 11 World 1 Air",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     2.0,
+     2.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.1065,
+      0.5705,
+      0.1473,
+      0.1
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1
+    }
+   },
+   "parent": "page-11-world-1"
+  },
+  {
+   "id": "page-11-world-1-land-2",
+   "name": "Page 11 World 1 Land",
+   "transform_3d": {
+    "position": [
+     -0.1685,
+     -0.0065,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.875588,
+     -0.483059
+    ],
+    "scale": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.0641,
+      0.3284,
+      0.0877,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "points": [
+      [
+       0.1239,
+       0.0
+      ],
+      [
+       0.1245,
+       0.1045
+      ],
+      [
+       0.0186,
+       0.1054
+      ],
+      [
+       -0.0855,
+       0.1482
+      ],
+      [
+       -0.1016,
+       0.037
+      ],
+      [
+       -0.114,
+       -0.0415
+      ],
+      [
+       -0.0598,
+       -0.1036
+      ],
+      [
+       0.0274,
+       -0.1551
+      ],
+      [
+       0.0807,
+       -0.0677
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-1"
+  },
+  {
+   "id": "page-11-world-1-land-3",
+   "name": "Page 11 World 1 Land",
+   "transform_3d": {
+    "position": [
+     0.1824,
+     -0.1287,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.538129,
+     0.842863
+    ],
+    "scale": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.0641,
+      0.3284,
+      0.0877,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "points": [
+      [
+       0.1635,
+       0.0
+      ],
+      [
+       0.1086,
+       0.0912
+      ],
+      [
+       0.0201,
+       0.1141
+      ],
+      [
+       -0.0434,
+       0.0752
+      ],
+      [
+       -0.1543,
+       0.0561
+      ],
+      [
+       -0.1217,
+       -0.0443
+      ],
+      [
+       -0.0868,
+       -0.1503
+      ],
+      [
+       0.0219,
+       -0.1245
+      ],
+      [
+       0.0724,
+       -0.0608
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-1"
+  },
+  {
+   "id": "page-11-world-1-land-4",
+   "name": "Page 11 World 1 Land",
+   "transform_3d": {
+    "position": [
+     -0.1397,
+     -0.1873,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.671191,
+     0.741284
+    ],
+    "scale": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.0641,
+      0.3284,
+      0.0877,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "points": [
+      [
+       0.1165,
+       0.0
+      ],
+      [
+       0.0711,
+       0.0597
+      ],
+      [
+       0.02,
+       0.1133
+      ],
+      [
+       -0.0439,
+       0.0761
+      ],
+      [
+       -0.1515,
+       0.0551
+      ],
+      [
+       -0.1242,
+       -0.0452
+      ],
+      [
+       -0.0702,
+       -0.1216
+      ],
+      [
+       0.02,
+       -0.1132
+      ],
+      [
+       0.1046,
+       -0.0878
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-1"
+  },
+  {
+   "id": "page-11-world-1-lake-5",
+   "name": "Page 11 World 1 Lake",
+   "transform_3d": {
+    "position": [
+     -0.1262,
+     0.0595,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.616398,
+     0.787435
+    ],
+    "scale": [
+     0.16,
+     0.11,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.1005,
+      0.3801,
+      0.89,
+      1.0
+     ],
+     "stroke": [
+      0.0331,
+      0.1329,
+      0.448,
+      1.0
+     ],
+     "stroke_width": 0.1,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-1"
+  },
+  {
+   "id": "page-11-world-1-light-6",
+   "name": "Page 11 World 1 Light",
+   "transform_3d": {
+    "position": [
+     -0.1,
+     0.12,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.62,
+     0.62,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.12
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-1"
+  },
+  {
+   "id": "page-11-world-1-trunk-7",
+   "name": "Page 11 World 1 Trunk",
+   "transform_3d": {
+    "position": [
+     0.5898,
+     -0.0364,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.728547,
+     0.684995
+    ],
+    "scale": [
+     0.0545,
+     0.2273,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      0.1706,
+      0.0732,
+      0.0331,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-1"
+  },
+  {
+   "id": "page-11-world-1-leaves-8",
+   "name": "Page 11 World 1 Leaves",
+   "transform_3d": {
+    "position": [
+     0.7826,
+     -0.0483,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.728547,
+     0.684995
+    ],
+    "scale": [
+     0.2727,
+     0.25,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.0517,
+      0.2591,
+      0.0703,
+      1.0
+     ],
+     "stroke": [
+      0.0225,
+      0.1011,
+      0.0298,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 4
+    }
+   },
+   "parent": "page-11-world-1"
+  },
+  {
+   "id": "page-11-world-1-tuft-9",
+   "name": "Page 11 World 1 Tuft",
+   "transform_3d": {
+    "position": [
+     0.25,
+     0.5001,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.229743,
+     0.973251
+    ],
+    "scale": [
+     0.1091,
+     0.1182,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.1706,
+      0.9441,
+      0.2379,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "count": 3.0
+    }
+   },
+   "parent": "page-11-world-1"
+  },
+  {
+   "id": "page-11-world-1-tuft-10",
+   "name": "Page 11 World 1 Tuft",
+   "transform_3d": {
+    "position": [
+     -0.223,
+     0.5127,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.203688,
+     0.979036
+    ],
+    "scale": [
+     0.1091,
+     0.1182,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.1706,
+      0.9441,
+      0.2379,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "count": 3.0
+    }
+   },
+   "parent": "page-11-world-1"
+  },
+  {
+   "id": "page-11-world-1-trunk-11",
+   "name": "Page 11 World 1 Trunk",
+   "transform_3d": {
+    "position": [
+     -0.5909,
+     -0.0002,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.707213,
+     0.707
+    ],
+    "scale": [
+     0.0545,
+     0.2273,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      0.1706,
+      0.0732,
+      0.0331,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-1"
+  },
+  {
+   "id": "page-11-world-1-leaves-12",
+   "name": "Page 11 World 1 Leaves",
+   "transform_3d": {
+    "position": [
+     -0.7841,
+     -0.0002,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.707213,
+     0.707
+    ],
+    "scale": [
+     0.2727,
+     0.25,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.0517,
+      0.2591,
+      0.0703,
+      1.0
+     ],
+     "stroke": [
+      0.0225,
+      0.1011,
+      0.0298,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 4
+    }
+   },
+   "parent": "page-11-world-1"
+  },
+  {
+   "id": "page-11-world-1-tuft-13",
+   "name": "Page 11 World 1 Tuft",
+   "transform_3d": {
+    "position": [
+     -0.3224,
+     -0.4567,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.953139,
+     0.302533
+    ],
+    "scale": [
+     0.1091,
+     0.1182,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.1706,
+      0.9441,
+      0.2379,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "count": 3.0
+    }
+   },
+   "parent": "page-11-world-1"
+  },
+  {
+   "id": "page-11-world-1-tuft-14",
+   "name": "Page 11 World 1 Tuft",
+   "transform_3d": {
+    "position": [
+     0.2512,
+     -0.4995,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.972985,
+     -0.230869
+    ],
+    "scale": [
+     0.1091,
+     0.1182,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.1706,
+      0.9441,
+      0.2379,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "count": 3.0
+    }
+   },
+   "parent": "page-11-world-1"
+  },
+  {
+   "id": "page-11-world-1-cloud-15",
+   "name": "Page 11 World 1 Cloud",
+   "transform_3d": {
+    "position": [
+     -0.2162,
+     -0.0638,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.075,
+     0.06,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.35
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 4
+    }
+   },
+   "parent": "page-11-world-1"
+  },
+  {
+   "id": "page-11-world-1-cloud-16",
+   "name": "Page 11 World 1 Cloud",
+   "transform_3d": {
+    "position": [
+     -0.1462,
+     -0.0488,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1,
+     0.08,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.35
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 4
+    }
+   },
+   "parent": "page-11-world-1"
+  },
+  {
+   "id": "page-11-world-1-cloud-17",
+   "name": "Page 11 World 1 Cloud",
+   "transform_3d": {
+    "position": [
+     -0.0762,
+     -0.0638,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.075,
+     0.06,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.35
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 4
+    }
+   },
+   "parent": "page-11-world-1"
+  },
+  {
+   "id": "page-11-world-1-cloud-18",
+   "name": "Page 11 World 1 Cloud",
+   "transform_3d": {
+    "position": [
+     -0.1887,
+     -0.0108,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.075,
+     0.06,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.35
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 4
+    }
+   },
+   "parent": "page-11-world-1"
+  },
+  {
+   "id": "page-11-world-1-cloud-19",
+   "name": "Page 11 World 1 Cloud",
+   "transform_3d": {
+    "position": [
+     -0.1187,
+     0.0042,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1,
+     0.08,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.35
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 4
+    }
+   },
+   "parent": "page-11-world-1"
+  },
+  {
+   "id": "page-11-world-1-cloud-20",
+   "name": "Page 11 World 1 Cloud",
+   "transform_3d": {
+    "position": [
+     -0.0487,
+     -0.0108,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.075,
+     0.06,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.35
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 4
+    }
+   },
+   "parent": "page-11-world-1"
+  },
+  {
+   "id": "page-11-world-2",
+   "name": "Page 11 World 2",
+   "transform_3d": {
+    "position": [
+     7.7,
+     4.5,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     2.0,
+     2.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.196,
+      0.477,
+      0.9551,
+      1.0
+     ],
+     "stroke": [
+      0.0331,
+      0.1065,
+      0.3424,
+      1.0
+     ],
+     "stroke_width": 0.05,
+     "layer": 2
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "page-11-world-2-air-1",
+   "name": "Page 11 World 2 Air",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     2.3,
+     2.3,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.196,
+      0.477,
+      0.9551,
+      0.12
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1
+    }
+   },
+   "parent": "page-11-world-2"
+  },
+  {
+   "id": "page-11-world-2-band-2",
+   "name": "Page 11 World 2 Band",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.32,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.7376,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2654,
+      0.6524,
+      1.0,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-2"
+  },
+  {
+   "id": "page-11-world-2-band-3",
+   "name": "Page 11 World 2 Band",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.16,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.9095,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.1219,
+      0.2912,
+      0.5771,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-2"
+  },
+  {
+   "id": "page-11-world-2-band-4",
+   "name": "Page 11 World 2 Band",
+   "transform_3d": {
+    "position": [
+     0,
+     0.0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.96,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2654,
+      0.6524,
+      1.0,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-2"
+  },
+  {
+   "id": "page-11-world-2-band-5",
+   "name": "Page 11 World 2 Band",
+   "transform_3d": {
+    "position": [
+     0,
+     0.16,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.9095,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.1219,
+      0.2912,
+      0.5771,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-2"
+  },
+  {
+   "id": "page-11-world-2-band-6",
+   "name": "Page 11 World 2 Band",
+   "transform_3d": {
+    "position": [
+     0,
+     0.32,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.7376,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2654,
+      0.6524,
+      1.0,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-2"
+  },
+  {
+   "id": "page-11-world-2-storm-7",
+   "name": "Page 11 World 2 Storm",
+   "transform_3d": {
+    "position": [
+     0.13,
+     -0.12,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.16,
+     0.09,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.0793,
+      0.1856,
+      0.3635,
+      1.0
+     ],
+     "stroke": [
+      0.2912,
+      0.718,
+      1.0,
+      1.0
+     ],
+     "stroke_width": 0.15,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-2"
+  },
+  {
+   "id": "page-11-world-2-light-8",
+   "name": "Page 11 World 2 Light",
+   "transform_3d": {
+    "position": [
+     -0.1,
+     0.12,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.62,
+     0.62,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.12
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-2"
+  },
+  {
+   "id": "page-11-world-2-ring-9",
+   "name": "Page 11 World 2 Ring",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.174108,
+     0.984727
+    ],
+    "scale": [
+     1.75,
+     0.42,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke": [
+      0.3473,
+      0.8605,
+      1.0,
+      0.7
+     ],
+     "stroke_width": 0.03,
+     "layer": 4
+    }
+   },
+   "parent": "page-11-world-2"
+  },
+  {
+   "id": "page-11-world-2-ring-inner-10",
+   "name": "Page 11 World 2 Ring Inner",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.174108,
+     0.984727
+    ],
+    "scale": [
+     1.5,
+     0.34,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke": [
+      0.2409,
+      0.5904,
+      1.0,
+      0.45
+     ],
+     "stroke_width": 0.025,
+     "layer": 4
+    }
+   },
+   "parent": "page-11-world-2"
+  },
+  {
+   "id": "page-11-world-3",
+   "name": "Page 11 World 3",
+   "transform_3d": {
+    "position": [
+     9.3,
+     -1.5,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.2,
+     1.2,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.89,
+      0.1065,
+      0.1473,
+      1.0
+     ],
+     "stroke": [
+      0.233,
+      0.0174,
+      0.0331,
+      1.0
+     ],
+     "stroke_width": 0.05,
+     "layer": 2
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "page-11-world-3-air-1",
+   "name": "Page 11 World 3 Air",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     2.8333,
+     2.8333,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.89,
+      0.1065,
+      0.1473,
+      0.1
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1
+    }
+   },
+   "parent": "page-11-world-3"
+  },
+  {
+   "id": "page-11-world-3-field-2",
+   "name": "Page 11 World 3 Field",
+   "transform_3d": {
+    "position": [
+     -0.02,
+     0.0712,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.979202,
+     0.202889
+    ],
+    "scale": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.5688,
+      0.0709,
+      0.0972,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "points": [
+      [
+       0.1127,
+       0.0
+      ],
+      [
+       0.1008,
+       0.1008
+      ],
+      [
+       0.0,
+       0.1534
+      ],
+      [
+       -0.1035,
+       0.1035
+      ],
+      [
+       -0.1328,
+       0.0
+      ],
+      [
+       -0.0932,
+       -0.0932
+      ],
+      [
+       -0.0,
+       -0.1449
+      ],
+      [
+       0.0646,
+       -0.0646
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-3"
+  },
+  {
+   "id": "page-11-world-3-field-3",
+   "name": "Page 11 World 3 Field",
+   "transform_3d": {
+    "position": [
+     -0.0749,
+     0.0053,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.904572,
+     -0.426322
+    ],
+    "scale": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.5688,
+      0.0709,
+      0.0972,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "points": [
+      [
+       0.0883,
+       0.0
+      ],
+      [
+       0.0736,
+       0.0736
+      ],
+      [
+       0.0,
+       0.1033
+      ],
+      [
+       -0.0684,
+       0.0684
+      ],
+      [
+       -0.1184,
+       0.0
+      ],
+      [
+       -0.0959,
+       -0.0959
+      ],
+      [
+       -0.0,
+       -0.1083
+      ],
+      [
+       0.0825,
+       -0.0825
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-3"
+  },
+  {
+   "id": "page-11-world-3-field-4",
+   "name": "Page 11 World 3 Field",
+   "transform_3d": {
+    "position": [
+     -0.1306,
+     0.2006,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.628154,
+     0.778089
+    ],
+    "scale": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.5688,
+      0.0709,
+      0.0972,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3,
+     "points": [
+      [
+       0.1369,
+       0.0
+      ],
+      [
+       0.1062,
+       0.1062
+      ],
+      [
+       0.0,
+       0.0882
+      ],
+      [
+       -0.0818,
+       0.0818
+      ],
+      [
+       -0.0983,
+       0.0
+      ],
+      [
+       -0.0672,
+       -0.0672
+      ],
+      [
+       -0.0,
+       -0.0969
+      ],
+      [
+       0.0635,
+       -0.0635
+      ]
+     ]
+    }
+   },
+   "parent": "page-11-world-3"
+  },
+  {
+   "id": "page-11-world-3-light-5",
+   "name": "Page 11 World 3 Light",
+   "transform_3d": {
+    "position": [
+     -0.1,
+     0.12,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.62,
+     0.62,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.12
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-3"
+  },
+  {
+   "id": "page-11-world-3-house-6",
+   "name": "Page 11 World 3 House",
+   "transform_3d": {
+    "position": [
+     0.6604,
+     -0.0915,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.754097,
+     0.656764
+    ],
+    "scale": [
+     0.5,
+     0.4,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      0.9551,
+      0.8276,
+      0.6038,
+      1.0
+     ],
+     "stroke": [
+      0.0732,
+      0.0331,
+      0.0509,
+      1.0
+     ],
+     "stroke_width": 0.06,
+     "layer": 3,
+     "corner_radius": 0.1
+    }
+   },
+   "parent": "page-11-world-3"
+  },
+  {
+   "id": "page-11-world-3-roof-7",
+   "name": "Page 11 World 3 Roof",
+   "transform_3d": {
+    "position": [
+     0.9905,
+     -0.1373,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.754097,
+     0.656764
+    ],
+    "scale": [
+     0.6667,
+     0.3,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.2633,
+      0.0331,
+      0.0509,
+      1.0
+     ],
+     "stroke": [
+      0.0732,
+      0.01,
+      0.0134,
+      1.0
+     ],
+     "stroke_width": 0.06,
+     "layer": 4,
+     "count": 3.0
+    }
+   },
+   "parent": "page-11-world-3"
+  },
+  {
+   "id": "page-11-world-3-window-8",
+   "name": "Page 11 World 3 Window",
+   "transform_3d": {
+    "position": [
+     0.6645,
+     -0.0921,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.754097,
+     0.656764
+    ],
+    "scale": [
+     0.1417,
+     0.1417,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.7874,
+      0.1706,
+      1.0
+     ],
+     "stroke": [
+      0.0732,
+      0.0331,
+      0.0509,
+      1.0
+     ],
+     "stroke_width": 0.1,
+     "layer": 4
+    }
+   },
+   "parent": "page-11-world-3"
+  },
+  {
+   "id": "page-11-world-3-house-9",
+   "name": "Page 11 World 3 House",
+   "transform_3d": {
+    "position": [
+     0.2399,
+     0.622,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.183002,
+     0.983113
+    ],
+    "scale": [
+     0.5,
+     0.4,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      0.6921,
+      0.7874,
+      1.0,
+      1.0
+     ],
+     "stroke": [
+      0.0732,
+      0.0331,
+      0.0509,
+      1.0
+     ],
+     "stroke_width": 0.06,
+     "layer": 3,
+     "corner_radius": 0.1
+    }
+   },
+   "parent": "page-11-world-3"
+  },
+  {
+   "id": "page-11-world-3-roof-10",
+   "name": "Page 11 World 3 Roof",
+   "transform_3d": {
+    "position": [
+     0.3598,
+     0.933,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.183002,
+     0.983113
+    ],
+    "scale": [
+     0.6667,
+     0.3,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.2633,
+      0.0331,
+      0.0509,
+      1.0
+     ],
+     "stroke": [
+      0.0732,
+      0.01,
+      0.0134,
+      1.0
+     ],
+     "stroke_width": 0.06,
+     "layer": 4,
+     "count": 3.0
+    }
+   },
+   "parent": "page-11-world-3"
+  },
+  {
+   "id": "page-11-world-3-window-11",
+   "name": "Page 11 World 3 Window",
+   "transform_3d": {
+    "position": [
+     0.2414,
+     0.6259,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.183002,
+     0.983113
+    ],
+    "scale": [
+     0.1417,
+     0.1417,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.7874,
+      0.1706,
+      1.0
+     ],
+     "stroke": [
+      0.0732,
+      0.0331,
+      0.0509,
+      1.0
+     ],
+     "stroke_width": 0.1,
+     "layer": 4
+    }
+   },
+   "parent": "page-11-world-3"
+  },
+  {
+   "id": "page-11-world-3-house-12",
+   "name": "Page 11 World 3 House",
+   "transform_3d": {
+    "position": [
+     -0.5339,
+     0.3992,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.447856,
+     0.894106
+    ],
+    "scale": [
+     0.5,
+     0.4,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.6921,
+      0.3185,
+      1.0
+     ],
+     "stroke": [
+      0.0732,
+      0.0331,
+      0.0509,
+      1.0
+     ],
+     "stroke_width": 0.06,
+     "layer": 3,
+     "corner_radius": 0.1
+    }
+   },
+   "parent": "page-11-world-3"
+  },
+  {
+   "id": "page-11-world-3-roof-13",
+   "name": "Page 11 World 3 Roof",
+   "transform_3d": {
+    "position": [
+     -0.8009,
+     0.5988,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.447856,
+     0.894106
+    ],
+    "scale": [
+     0.6667,
+     0.3,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.2633,
+      0.0331,
+      0.0509,
+      1.0
+     ],
+     "stroke": [
+      0.0732,
+      0.01,
+      0.0134,
+      1.0
+     ],
+     "stroke_width": 0.06,
+     "layer": 4,
+     "count": 3.0
+    }
+   },
+   "parent": "page-11-world-3"
+  },
+  {
+   "id": "page-11-world-3-window-14",
+   "name": "Page 11 World 3 Window",
+   "transform_3d": {
+    "position": [
+     -0.5372,
+     0.4017,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.447856,
+     0.894106
+    ],
+    "scale": [
+     0.1417,
+     0.1417,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.7874,
+      0.1706,
+      1.0
+     ],
+     "stroke": [
+      0.0732,
+      0.0331,
+      0.0509,
+      1.0
+     ],
+     "stroke_width": 0.1,
+     "layer": 4
+    }
+   },
+   "parent": "page-11-world-3"
+  },
+  {
+   "id": "page-11-world-3-house-15",
+   "name": "Page 11 World 3 House",
+   "transform_3d": {
+    "position": [
+     -0.4998,
+     -0.4412,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.911539,
+     0.411213
+    ],
+    "scale": [
+     0.5,
+     0.4,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      0.9551,
+      0.8276,
+      0.6038,
+      1.0
+     ],
+     "stroke": [
+      0.0732,
+      0.0331,
+      0.0509,
+      1.0
+     ],
+     "stroke_width": 0.06,
+     "layer": 3,
+     "corner_radius": 0.1
+    }
+   },
+   "parent": "page-11-world-3"
+  },
+  {
+   "id": "page-11-world-3-roof-16",
+   "name": "Page 11 World 3 Roof",
+   "transform_3d": {
+    "position": [
+     -0.7497,
+     -0.6618,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.911539,
+     0.411213
+    ],
+    "scale": [
+     0.6667,
+     0.3,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.2633,
+      0.0331,
+      0.0509,
+      1.0
+     ],
+     "stroke": [
+      0.0732,
+      0.01,
+      0.0134,
+      1.0
+     ],
+     "stroke_width": 0.06,
+     "layer": 4,
+     "count": 3.0
+    }
+   },
+   "parent": "page-11-world-3"
+  },
+  {
+   "id": "page-11-world-3-window-17",
+   "name": "Page 11 World 3 Window",
+   "transform_3d": {
+    "position": [
+     -0.5029,
+     -0.444,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.911539,
+     0.411213
+    ],
+    "scale": [
+     0.1417,
+     0.1417,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.7874,
+      0.1706,
+      1.0
+     ],
+     "stroke": [
+      0.0732,
+      0.0331,
+      0.0509,
+      1.0
+     ],
+     "stroke_width": 0.1,
+     "layer": 4
+    }
+   },
+   "parent": "page-11-world-3"
+  },
+  {
+   "id": "page-11-world-3-house-18",
+   "name": "Page 11 World 3 House",
+   "transform_3d": {
+    "position": [
+     0.2111,
+     -0.6324,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.987056,
+     -0.160373
+    ],
+    "scale": [
+     0.5,
+     0.4,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      0.6921,
+      0.7874,
+      1.0,
+      1.0
+     ],
+     "stroke": [
+      0.0732,
+      0.0331,
+      0.0509,
+      1.0
+     ],
+     "stroke_width": 0.06,
+     "layer": 3,
+     "corner_radius": 0.1
+    }
+   },
+   "parent": "page-11-world-3"
+  },
+  {
+   "id": "page-11-world-3-roof-19",
+   "name": "Page 11 World 3 Roof",
+   "transform_3d": {
+    "position": [
+     0.3166,
+     -0.9486,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.987056,
+     -0.160373
+    ],
+    "scale": [
+     0.6667,
+     0.3,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.2633,
+      0.0331,
+      0.0509,
+      1.0
+     ],
+     "stroke": [
+      0.0732,
+      0.01,
+      0.0134,
+      1.0
+     ],
+     "stroke_width": 0.06,
+     "layer": 4,
+     "count": 3.0
+    }
+   },
+   "parent": "page-11-world-3"
+  },
+  {
+   "id": "page-11-world-3-window-20",
+   "name": "Page 11 World 3 Window",
+   "transform_3d": {
+    "position": [
+     0.2124,
+     -0.6363,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.987056,
+     -0.160373
+    ],
+    "scale": [
+     0.1417,
+     0.1417,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.7874,
+      0.1706,
+      1.0
+     ],
+     "stroke": [
+      0.0732,
+      0.0331,
+      0.0509,
+      1.0
+     ],
+     "stroke_width": 0.1,
+     "layer": 4
+    }
+   },
+   "parent": "page-11-world-3"
+  },
+  {
+   "id": "page-11-world-4",
+   "name": "Page 11 World 4",
+   "transform_3d": {
+    "position": [
+     -9.2,
+     -1.2,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.4,
+     1.4,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.3424,
+      0.3424,
+      0.448,
+      1.0
+     ],
+     "stroke": [
+      0.0835,
+      0.0835,
+      0.1329,
+      1.0
+     ],
+     "stroke_width": 0.05,
+     "layer": 2
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "page-11-world-4-crater-1",
+   "name": "Page 11 World 4 Crater",
+   "transform_3d": {
+    "position": [
+     0.2147,
+     0.0525,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1515,
+     0.1515,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-4"
+  },
+  {
+   "id": "page-11-world-4-crater-2",
+   "name": "Page 11 World 4 Crater",
+   "transform_3d": {
+    "position": [
+     -0.0112,
+     0.2447,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1659,
+     0.1659,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-4"
+  },
+  {
+   "id": "page-11-world-4-crater-3",
+   "name": "Page 11 World 4 Crater",
+   "transform_3d": {
+    "position": [
+     0.0257,
+     0.0635,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1543,
+     0.1543,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-4"
+  },
+  {
+   "id": "page-11-world-4-crater-4",
+   "name": "Page 11 World 4 Crater",
+   "transform_3d": {
+    "position": [
+     -0.1542,
+     0.1493,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1126,
+     0.1126,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-4"
+  },
+  {
+   "id": "page-11-world-4-crater-5",
+   "name": "Page 11 World 4 Crater",
+   "transform_3d": {
+    "position": [
+     -0.2391,
+     0.0901,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.0724,
+     0.0724,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-4"
+  },
+  {
+   "id": "page-11-world-4-crater-6",
+   "name": "Page 11 World 4 Crater",
+   "transform_3d": {
+    "position": [
+     -0.2865,
+     0.05,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.1119,
+     0.1119,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.2104,
+      0.2104,
+      0.2738,
+      1.0
+     ],
+     "stroke": [
+      0.5132,
+      0.5132,
+      0.6739,
+      1.0
+     ],
+     "stroke_width": 0.12,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-4"
+  },
+  {
+   "id": "page-11-world-4-light-7",
+   "name": "Page 11 World 4 Light",
+   "transform_3d": {
+    "position": [
+     -0.1,
+     0.12,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.62,
+     0.62,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.12
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 3
+    }
+   },
+   "parent": "page-11-world-4"
+  },
+  {
+   "id": "page-11-number",
+   "name": "Page 11 Number",
+   "transform_3d": {
+    "position": [
+     0,
+     0.53,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "WORLD 11",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.028,
+     "line_height": 0.0336,
+     "anchor": "center",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      0.6
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "page-11-name",
+   "name": "Page 11 Name",
+   "transform_3d": {
+    "position": [
+     0,
+     0.46,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "KICKBACK",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.06,
+     "line_height": 0.072,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.1329,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "page-11-path-0",
+   "name": "Page 11 Path 0",
+   "transform_3d": {
+    "position": [
+     -0.285,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.19,
+     0.02,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.2633,
+      0.214,
+      0.6921,
+      0.6
+     ],
+     "layer": 104,
+     "corner_radius": 0.0,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "page-11-path-1",
+   "name": "Page 11 Path 1",
+   "transform_3d": {
+    "position": [
+     -0.095,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.19,
+     0.02,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.2633,
+      0.214,
+      0.6921,
+      0.6
+     ],
+     "layer": 104,
+     "corner_radius": 0.0,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "level-61-here",
+   "name": "Level 61 Here",
+   "transform_3d": {
+    "position": [
+     -0.38,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.15,
+     0.15,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.7106,
+      0.0732,
+      0.95
+     ],
+     "layer": 106,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "level-61",
+   "name": "Level 61",
+   "transform_3d": {
+    "position": [
+     -0.38,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0732,
+      0.0134,
+      0.0085,
+      1.0
+     ],
+     "layer": 108,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "level-61-number",
+   "name": "Level 61 Number",
+   "transform_3d": {
+    "position": [
+     -0.38,
+     0.323,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "1",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.048,
+     "line_height": 0.0576,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.1329,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "level-61-stars",
+   "name": "Level 61 Stars",
+   "transform_3d": {
+    "position": [
+     -0.38,
+     0.277,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.022,
+     "line_height": 0.0264,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "level-61-lock",
+   "name": "Level 61 Lock",
+   "transform_3d": {
+    "position": [
+     -0.38,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0031,
+      0.0023,
+      0.01,
+      0.72
+     ],
+     "layer": 122,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "level-61-info",
+   "name": "Level 61 Info",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.33,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "11-1  Kickback",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.045,
+     "line_height": 0.054,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.1329,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "level-62-here",
+   "name": "Level 62 Here",
+   "transform_3d": {
+    "position": [
+     -0.19,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.15,
+     0.15,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.7106,
+      0.0732,
+      0.95
+     ],
+     "layer": 106,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "level-62",
+   "name": "Level 62",
+   "transform_3d": {
+    "position": [
+     -0.19,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0732,
+      0.0134,
+      0.0085,
+      1.0
+     ],
+     "layer": 108,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "level-62-number",
+   "name": "Level 62 Number",
+   "transform_3d": {
+    "position": [
+     -0.19,
+     0.323,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "2",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.048,
+     "line_height": 0.0576,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.1329,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "level-62-stars",
+   "name": "Level 62 Stars",
+   "transform_3d": {
+    "position": [
+     -0.19,
+     0.277,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.022,
+     "line_height": 0.0264,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "level-62-lock",
+   "name": "Level 62 Lock",
+   "transform_3d": {
+    "position": [
+     -0.19,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0031,
+      0.0023,
+      0.01,
+      0.72
+     ],
+     "layer": 122,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "level-62-info",
+   "name": "Level 62 Info",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.33,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "11-2  Push Off",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.045,
+     "line_height": 0.054,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.1329,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "level-63-here",
+   "name": "Level 63 Here",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.15,
+     0.15,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.7106,
+      0.0732,
+      0.95
+     ],
+     "layer": 106,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "level-63",
+   "name": "Level 63",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0732,
+      0.0134,
+      0.0085,
+      1.0
+     ],
+     "layer": 108,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "level-63-number",
+   "name": "Level 63 Number",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.323,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "3",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.048,
+     "line_height": 0.0576,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.1329,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "level-63-stars",
+   "name": "Level 63 Stars",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.277,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.022,
+     "line_height": 0.0264,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "level-63-lock",
+   "name": "Level 63 Lock",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0031,
+      0.0023,
+      0.01,
+      0.72
+     ],
+     "layer": 122,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "level-63-info",
+   "name": "Level 63 Info",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.33,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "11-3  Ping Pong",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.045,
+     "line_height": 0.054,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.1329,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-11"
+  },
+  {
+   "id": "page-dot-11",
+   "name": "Page Dot 11",
+   "transform_3d": {
+    "position": [
+     0.25,
+     -0.47,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.022,
+     0.022,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.3
+     ],
+     "layer": 110,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   }
+  },
+  {
+   "id": "page-dot-11-on",
+   "name": "Page Dot 11 On",
+   "transform_3d": {
+    "position": [
+     0.25,
+     -0.47,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.034,
+     0.034,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.1329,
+      0.0732,
       1.0
      ],
      "layer": 111,

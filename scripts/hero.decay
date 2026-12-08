@@ -738,6 +738,12 @@ script Hero {
             Camera.impact(0.4);
             return;
         }
+        var kicked = false;
+        if this.source != null && Body.on(this.source).recoil {
+            let back = Body.on(this.source);
+            back.slide_to = 1.0 - back.slide_to;
+            kicked = true;
+        }
         // Pip climbs out beside the rocket.
         let side = atan2(n.y, n.x) - 0.7 / r;
         this.up = Vec2(cos(side), sin(side));
@@ -750,7 +756,8 @@ script Hero {
         this.vel = Vec2(0.0, 0.0);
         this.mode = Mode.Walk;
         World.set_active(this.look, true);
-        say("Landed! Find a launcher to go on", 2.5);
+        if kicked { say("Landed! The kick sent the last world sliding", 2.5); }
+        else { say("Landed! Find a launcher to go on", 2.5); }
         this.squash = 0.3;
         this.wonder = 1.8;
         Audio.set_volume("music", 1.0);

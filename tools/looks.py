@@ -256,8 +256,38 @@ def hole(p):
           shape("ellipse", (0, 0, 0, 0), (1.0, 0.85, 0.55, 0.9), 0.05, layer=3))
 
 
+def bouncy(p):
+    """A bouncy world: a striped rubber ball with a shine."""
+    for k, rgb in enumerate([(1.0, 0.85, 0.25), (0.3, 0.75, 1.0), (1.0, 1.0, 1.0)]):
+        p.add(f"Stripe {k}", transform(0, 0, 0, 0.26, 0.98, k * math.pi / 3),
+              shape("ellipse", rgb, layer=3))
+    p.add("Shine", transform(-0.2, 0.2, 0, 0.22, 0.14, 0.7),
+          shape("ellipse", (1.0, 1.0, 1.0, 0.7), layer=4))
+
+
+def repel(p):
+    """A pushback world: it pushes rockets away. Arrows point outwards round a
+    slowly turning ring."""
+    p.add("Field", transform(0, 0, 0, 1 + 3.0 / p.d, 1 + 3.0 / p.d),
+          shape("ellipse", (1.0, 0.4, 0.8, 0.10), (1.0, 0.5, 0.85, 0.5), 0.01, layer=1,
+                blend="add"))
+    ring = p.add("Arrows", transform(0, 0, 0, 1, 1), None,
+                 spin=script("scripts/world.decay", "Swirl", speed=-0.4))
+    for k in range(10):
+        a = k / 10 * math.tau
+        rr = 0.5 + 0.55 / p.d
+        p.s.add(f"{p.pid}-arrow-{k}", f"{p.name} Arrow",
+                transform(math.cos(a) * rr, math.sin(a) * rr, 0, 0.32 / p.d, 0.28 / p.d,
+                          a - math.pi / 2),
+                parent=ring, look=shape("polygon", (1.0, 0.6, 0.9, 0.85), layer=2, count=3.0))
+    for _ in range(5):
+        x, y = p.inside(0.3)
+        k = p.rng.uniform(0.08, 0.16)
+        p.add("Spark", transform(x, y, 0, k, k), shape("ellipse", (1.0, 0.85, 1.0, 0.6), layer=3))
+
+
 PAINTERS = dict(meadow=meadow, desert=desert, giant=giant, crystal=crystal, ice=ice,
-                ocean=ocean, moon=moon, home=home, sun=sun, hole=hole)
+                ocean=ocean, moon=moon, home=home, sun=sun, hole=hole, bouncy=bouncy, repel=repel)
 
 
 def paint(s, rng, pid, name, b):

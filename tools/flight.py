@@ -94,6 +94,20 @@ def through_portal(x, y, portals, skip):
     return x, y, skip
 
 
+def bounce(body, x, y, vx, vy, t):
+    """A bouncy planet throws back a rocket that touches it, as fast as it came."""
+    bx, by = body_pos(body, t)
+    d = math.hypot(x - bx, y - by)
+    reach = body["r"] + SHIP_RADIUS
+    if d >= reach:
+        return x, y, vx, vy
+    nx, ny = (x - bx) / d, (y - by) / d
+    vn = vx * nx + vy * ny
+    if vn < 0:
+        vx, vy = vx - 2 * vn * nx, vy - 2 * vn * ny
+    return bx + nx * reach, by + ny * reach, vx, vy
+
+
 def mass(body):
     return body["r"] ** 2 * body.get("density", 1.0)
 
@@ -172,6 +186,9 @@ def _fly(bodies, start, stars, bounds, t0, source, rocks, off, shark):
         x += vx * STEP
         y += vy * STEP
         x, y, skip = through_portal(x, y, portals, skip)
+        for b in bodies:
+            if b.get("bouncy"):
+                x, y, vx, vy = bounce(b, x, y, vx, vy, t + STEP)
         t += STEP
         path.append((x, y))
         for i, (sx, sy) in enumerate(stars):
@@ -186,6 +203,8 @@ def _fly(bodies, start, stars, bounds, t0, source, rocks, off, shark):
         if shark is not None and math.hypot(shark[0] - x, shark[1] - y) < SHARK_REACH:
             return "eaten", None, taken, path, t - t0, shark
         for i, b in enumerate(bodies):
+            if b.get("bouncy"):
+                continue
             bx, by = body_pos(b, t)
             d = math.hypot(bx - x, by - y)
             if b.get("hollow"):

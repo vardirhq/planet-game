@@ -153,9 +153,20 @@ is tiny but pulls like mad, and whatever touches it is gone.
 - 9-3 **Hairpin**: home is behind you; let the black hole swing you round.
 - 9-4 **Spaghetti Junction**: into the wormhole, past the black hole, home.
 
+**World 10, Bounce House**: bouncy worlds and pushback planets. A rocket that
+touches a bouncy world bounces off as fast as it came (boing!); nothing lands
+on one. A pushback planet pushes rockets away instead of pulling them, so it
+works like a shield.
+
+- 10-1 **Trampoline**: the launcher only points up. Pick the power that
+  bounces you off the bumper and over to home.
+- 10-2 **Boing!**: the same, with a much narrower range of powers that work.
+- 10-3 **Force Field**: a pushback planet shields home from every shot. Fly to
+  the teal world and switch it off first.
+
 Each world has its own sky: purple-blue for the Cradle, warm dusty gold for
 Moving Day, deep teal with green aurorae for the Odd Worlds, violet
-twilight for Lost & Found, deep green for Inside Out, dusty brown for the Rock Belt, deep blue for Shark Bay, a red rush-hour dusk for Rush Hour, and deep violet for Weird Space; and its ordinary
+twilight for Lost & Found, deep green for Inside Out, dusty brown for the Rock Belt, deep blue for Shark Bay, a red rush-hour dusk for Rush Hour, deep violet for Weird Space, and candy pink for the Bounce House; and its ordinary
 planets take the world's looks.
 Each kind of planet looks its own: meadow worlds with trees, lakes and clouds,
 dry rocky ones with craters and boulders, banded giants with a ring, crystal
@@ -245,7 +256,7 @@ flight. If you change a constant, change it in
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-55.scene`: written by `tools/level.py`,
+- `title.scene`, `level-1.scene` … `level-58.scene`: written by `tools/level.py`,
   with `tools/scene.py` (writing scene files) and `tools/looks.py` (how each
   kind of planet is drawn).
 - `audio/`: the sounds and music, made by `tools/sounds.py` from plain waves.

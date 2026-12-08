@@ -116,6 +116,8 @@ script Body {
     @export let sun: bool = false;
     // A black hole: tiny, very heavy, and it swallows any rocket that touches it.
     @export let hole: bool = false;
+    // A bouncy planet: rockets bounce off it and never land.
+    @export let bouncy: bool = false;
     @export let home: bool = false;
     // Radians a second, anticlockwise.
     @export let spin: number = 0.0;

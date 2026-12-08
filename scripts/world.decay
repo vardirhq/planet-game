@@ -81,17 +81,22 @@ fn stand_on(thing: Entity, planet: Entity, deg: number) {
 script Switch {
     @export let deg: number = 90.0;
     @export let moves: bool = false;
+    // A lever may slide a second planet too: two planets on each other's
+    // tracks swap places.
+    @export let also_name: String = "";
     @export let target_name: String = "";
     @export let on_name: String = "";
     @export let off_name: String = "";
     var planet: Entity = null;
     var target: Entity = null;
+    var also: Entity = null;
     var on_light: Entity = null;
     var off_light: Entity = null;
 
     fn start() {
         this.planet = planet_under(this.entity);
         this.target = World.find(this.target_name);
+        if this.also_name != "" { this.also = World.find(this.also_name); }
         this.on_light = World.find(this.on_name);
         this.off_light = World.find(this.off_name);
     }

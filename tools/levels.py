@@ -24,7 +24,9 @@ turns its `target` planet's pull on rockets on or off. `flips` lists the
 switches the solution flips, each as (switch index, before which launch).
 
 A planet with a `slide` (x, y) sits on a track: a switch with `moves` (a
-lever) slides it from where it starts to that end, and back. A level with
+lever) slides it from where it starts to that end, and back. A `swing` bows
+the track sideways, by that share of its length. A lever with `also` slides a
+second planet at the same time: two planets on each other's tracks swap. A level with
 `needs_flips` is a puzzle: the tools check that, as it starts, no shot from
 any launcher reaches home.
 
@@ -518,6 +520,40 @@ LEVELS = [
         solution=[(0, 0)],
         space_stars=[(0, 0.45)],
     ),
+    dict(
+        title="Switcheroo",
+        hint="This launcher only fires straight up, and up is the sun",
+        bodies=[body(0, 0, 2.0, GREEN),
+                body(0, 8.5, 1.4, SUN, sun=True, density=3.0, slide=(9.0, 3.5), swing=-0.2),
+                body(9.0, 3.5, 1.8, HOME, slide=(0, 8.5), swing=-0.2)],
+        start=(0, 150),
+        home=2,
+        launchers=[dict(body=0, deg=90, power=8.0, turns=False)],
+        # One lever, two planets: they trade places.
+        switches=[dict(body=0, deg=210, target=1, also=2, moves=True)],
+        flips=[(0, 0)],
+        needs_flips=True,
+        walk_stars=[(0, 300), (0, 30)],
+        solution=[(0, 0)],
+        space_stars=[(0, 0.5)],
+    ),
+    dict(
+        title="Trading Places",
+        hint="Home is just under your feet. Well, under your whole world",
+        bodies=[body(0, 0, 2.0, GREEN, slide=(-0.4, -9.4), swing=0.35),
+                body(7.6, -2.4, 1.4, BLUE, density=2.5),
+                body(-0.4, -9.4, 1.8, HOME, slide=(0, 0), swing=0.35)],
+        start=(0, 150),
+        home=2,
+        launchers=[dict(body=0, deg=90, power=8.5)],
+        switches=[dict(body=0, deg=30, target=0, also=2, moves=True)],
+        flips=[(0, 0)],
+        needs_flips=True,
+        # Both worlds Pip can stand on move, so every star is out in space.
+        walk_stars=[],
+        solution=[(0, 0)],
+        space_stars=[(0, 0.25), (0, 0.5), (0, 0.75)],
+    ),
 ]
 
 
@@ -541,8 +577,8 @@ WORLD_LEVELS = [
           nebulae=[(0.5, 0.3, 0.9), (0.2, 0.5, 0.9), (0.9, 0.3, 0.6), (0.2, 0.8, 0.7)],
           galaxies=(0.85, 0.8, 1.0), looks={})),
     ("Moving Day", (1.0, 0.8, 0.35), [
-        "Excuse Me", "Bend It", "Bridge", "Come Here", "Ride Along", "Not Yet",
-        "Sunny Side"],
+        "Excuse Me", "Bend It", "Bridge", "Come Here", "Ride Along", "Switcheroo",
+        "Trading Places", "Not Yet", "Sunny Side"],
      dict(space=(0.08, 0.05, 0.04),
           nebulae=[(0.9, 0.6, 0.2), (0.8, 0.4, 0.2), (0.6, 0.7, 0.35)],
           galaxies=(1.0, 0.88, 0.65), looks={"meadow": ORANGE, "ocean": GREY})),

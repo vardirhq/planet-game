@@ -11,7 +11,7 @@ which has to be changed until a shot exists at all: slide a planet out of the
 way (or a sun into it), switch a planet's pull off, fetch a battery for a dead
 launcher, pick up a stranded friend.
 
-Thirty-three levels in four worlds, gently harder as they go. Levels are
+Thirty-five levels in four worlds, gently harder as they go. Levels are
 numbered by world and stage: 2-3 is the third level of World 2. Each world has
 its own sky and its own kinds of planet.
 
@@ -41,7 +41,8 @@ every way we could think of.
   curls round it.
 
 **World 2, Moving Day**: planets on tracks. Pull a lever and its planet
-slides to the other end, carrying anyone standing on it.
+slides to the other end, carrying anyone standing on it; some levers swap two
+planets, which swing round each other on the way.
 
 - 2-1 **Excuse Me**: a grey world sits in the rocket's way; hop over and pull
   its lever.
@@ -52,9 +53,13 @@ slides to the other end, carrying anyone standing on it.
 - 2-4 **Come Here**: home is far off and the rocket points the wrong way; the
   lever brings home to you.
 - 2-5 **Ride Along**: the lever is on your own world, and takes you with it.
-- 2-6 **Not Yet**: the heavy world bends the first flight where it needs to go,
+- 2-6 **Switcheroo**: the launcher only fires straight up, into a sun. One
+  lever makes the sun and home swap places.
+- 2-7 **Trading Places**: home is right under your world; swap the two, riding
+  along, and look up.
+- 2-8 **Not Yet**: the heavy world bends the first flight where it needs to go,
   then blocks the second; pull its lever at the right moment.
-- 2-7 **Sunny Side**: someone put a sun on a track. Drag it over and swing
+- 2-9 **Sunny Side**: someone put a sun on a track. Drag it over and swing
   round it to the home behind you.
 
 **World 3, Odd Worlds**: planets whose pull switches off, and slippery ones.
@@ -149,7 +154,7 @@ and a solution. Run
 `python3 tools/level.py` to write `title.scene` and `level-N.scene`; don't edit
 the scenes by hand. A planet may spin, be
 icy, have a pull that a switch turns on and off, or sit on a track that a
-lever slides it along; a level marked `needs_flips` is checked to have no
+lever slides it along (or swaps it with another planet); a level marked `needs_flips` is checked to have no
 shot home at all until something is switched or moved; a level
 with no launchers is crossed on foot. A launcher may be dead until Pip brings
 it a battery, and stranded friends must all be found before home counts. A planet's look names how
@@ -173,7 +178,7 @@ flight. If you change a constant, change it in
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-33.scene`: written by `tools/level.py`,
+- `title.scene`, `level-1.scene` … `level-35.scene`: written by `tools/level.py`,
   with `tools/scene.py` (writing scene files) and `tools/looks.py` (how each
   kind of planet is drawn).
 - `audio/`: the sounds and music, made by `tools/sounds.py` from plain waves.

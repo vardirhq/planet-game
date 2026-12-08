@@ -15300,7 +15300,7 @@
      "script": "MapPage",
      "properties": {
       "first": 16.0,
-      "last": 22.0
+      "last": 24.0
      }
     }
    }
@@ -19564,6 +19564,80 @@
    "parent": "page-2"
   },
   {
+   "id": "page-2-path-6",
+   "name": "Page 2 Path 6",
+   "transform_3d": {
+    "position": [
+     0.095,
+     0.14,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.19,
+     0.02,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.2633,
+      0.214,
+      0.6921,
+      0.6
+     ],
+     "layer": 104,
+     "corner_radius": 0.0,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-2"
+  },
+  {
+   "id": "page-2-path-7",
+   "name": "Page 2 Path 7",
+   "transform_3d": {
+    "position": [
+     -0.095,
+     0.14,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.19,
+     0.02,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.2633,
+      0.214,
+      0.6921,
+      0.6
+     ],
+     "layer": 104,
+     "corner_radius": 0.0,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-2"
+  },
+  {
    "id": "level-16-here",
    "name": "Level 16 Here",
    "transform_3d": {
@@ -20933,7 +21007,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "2-6  Not Yet",
+     "text": "2-6  Switcheroo",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.045,
      "line_height": 0.054,
@@ -21164,7 +21238,469 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "2-7  Sunny Side",
+     "text": "2-7  Trading Places",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.045,
+     "line_height": 0.054,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.6038,
+      0.1005,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-2"
+  },
+  {
+   "id": "level-23-here",
+   "name": "Level 23 Here",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.14,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.15,
+     0.15,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.7106,
+      0.0732,
+      0.95
+     ],
+     "layer": 106,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-2"
+  },
+  {
+   "id": "level-23",
+   "name": "Level 23",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.14,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0732,
+      0.047,
+      0.0108,
+      1.0
+     ],
+     "layer": 108,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    }
+   },
+   "parent": "page-2"
+  },
+  {
+   "id": "level-23-number",
+   "name": "Level 23 Number",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.153,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "8",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.048,
+     "line_height": 0.0576,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.6038,
+      0.1005,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-2"
+  },
+  {
+   "id": "level-23-stars",
+   "name": "Level 23 Stars",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.107,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.022,
+     "line_height": 0.0264,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-2"
+  },
+  {
+   "id": "level-23-lock",
+   "name": "Level 23 Lock",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.14,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0031,
+      0.0023,
+      0.01,
+      0.72
+     ],
+     "layer": 122,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-2"
+  },
+  {
+   "id": "level-23-info",
+   "name": "Level 23 Info",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.33,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "2-8  Not Yet",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.045,
+     "line_height": 0.054,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.6038,
+      0.1005,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-2"
+  },
+  {
+   "id": "level-24-here",
+   "name": "Level 24 Here",
+   "transform_3d": {
+    "position": [
+     -0.19,
+     0.14,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.15,
+     0.15,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.7106,
+      0.0732,
+      0.95
+     ],
+     "layer": 106,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-2"
+  },
+  {
+   "id": "level-24",
+   "name": "Level 24",
+   "transform_3d": {
+    "position": [
+     -0.19,
+     0.14,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0732,
+      0.047,
+      0.0108,
+      1.0
+     ],
+     "layer": 108,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    }
+   },
+   "parent": "page-2"
+  },
+  {
+   "id": "level-24-number",
+   "name": "Level 24 Number",
+   "transform_3d": {
+    "position": [
+     -0.19,
+     0.153,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "9",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.048,
+     "line_height": 0.0576,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.6038,
+      0.1005,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-2"
+  },
+  {
+   "id": "level-24-stars",
+   "name": "Level 24 Stars",
+   "transform_3d": {
+    "position": [
+     -0.19,
+     0.107,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.022,
+     "line_height": 0.0264,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-2"
+  },
+  {
+   "id": "level-24-lock",
+   "name": "Level 24 Lock",
+   "transform_3d": {
+    "position": [
+     -0.19,
+     0.14,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0031,
+      0.0023,
+      0.01,
+      0.72
+     ],
+     "layer": 122,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-2"
+  },
+  {
+   "id": "level-24-info",
+   "name": "Level 24 Info",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.33,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "2-9  Sunny Side",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.045,
      "line_height": 0.054,
@@ -21278,8 +21814,8 @@
      "source": "scripts/hud.decay",
      "script": "MapPage",
      "properties": {
-      "first": 23.0,
-      "last": 27.0
+      "first": 25.0,
+      "last": 29.0
      }
     }
    }
@@ -25558,473 +26094,11 @@
    "parent": "page-3"
   },
   {
-   "id": "level-23-here",
-   "name": "Level 23 Here",
-   "transform_3d": {
-    "position": [
-     -0.38,
-     0.31,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.15,
-     0.15,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.shape": {
-     "kind": "rect",
-     "fill": [
-      1.0,
-      0.7106,
-      0.0732,
-      0.95
-     ],
-     "layer": 106,
-     "corner_radius": 0.5,
-     "anchor": "center"
-    }
-   },
-   "parent": "page-3"
-  },
-  {
-   "id": "level-23",
-   "name": "Level 23",
-   "transform_3d": {
-    "position": [
-     -0.38,
-     0.31,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.125,
-     0.125,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.shape": {
-     "kind": "rect",
-     "fill": [
-      0.0196,
-      0.0593,
-      0.0732,
-      1.0
-     ],
-     "layer": 108,
-     "corner_radius": 0.5,
-     "anchor": "center"
-    },
-    "sindri.ui.button": {
-     "label": ""
-    }
-   },
-   "parent": "page-3"
-  },
-  {
-   "id": "level-23-number",
-   "name": "Level 23 Number",
-   "transform_3d": {
-    "position": [
-     -0.38,
-     0.323,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "1",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.048,
-     "line_height": 0.0576,
-     "anchor": "center",
-     "color": [
-      0.214,
-      0.7874,
-      1.0,
-      1.0
-     ],
-     "layer": 121
-    }
-   },
-   "parent": "page-3"
-  },
-  {
-   "id": "level-23-stars",
-   "name": "Level 23 Stars",
-   "transform_3d": {
-    "position": [
-     -0.38,
-     0.277,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.022,
-     "line_height": 0.0264,
-     "anchor": "center",
-     "color": [
-      1.0,
-      0.7106,
-      0.0732,
-      1.0
-     ],
-     "layer": 121
-    }
-   },
-   "parent": "page-3"
-  },
-  {
-   "id": "level-23-lock",
-   "name": "Level 23 Lock",
-   "transform_3d": {
-    "position": [
-     -0.38,
-     0.31,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.125,
-     0.125,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.shape": {
-     "kind": "rect",
-     "fill": [
-      0.0031,
-      0.0023,
-      0.01,
-      0.72
-     ],
-     "layer": 122,
-     "corner_radius": 0.5,
-     "anchor": "center"
-    }
-   },
-   "parent": "page-3"
-  },
-  {
-   "id": "level-23-info",
-   "name": "Level 23 Info",
-   "transform_3d": {
-    "position": [
-     0,
-     -0.33,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "3-1  Off Switch",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.045,
-     "line_height": 0.054,
-     "anchor": "center",
-     "color": [
-      0.214,
-      0.7874,
-      1.0,
-      1.0
-     ],
-     "layer": 121
-    }
-   },
-   "parent": "page-3"
-  },
-  {
-   "id": "level-24-here",
-   "name": "Level 24 Here",
-   "transform_3d": {
-    "position": [
-     -0.19,
-     0.31,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.15,
-     0.15,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.shape": {
-     "kind": "rect",
-     "fill": [
-      1.0,
-      0.7106,
-      0.0732,
-      0.95
-     ],
-     "layer": 106,
-     "corner_radius": 0.5,
-     "anchor": "center"
-    }
-   },
-   "parent": "page-3"
-  },
-  {
-   "id": "level-24",
-   "name": "Level 24",
-   "transform_3d": {
-    "position": [
-     -0.19,
-     0.31,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.125,
-     0.125,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.shape": {
-     "kind": "rect",
-     "fill": [
-      0.0196,
-      0.0593,
-      0.0732,
-      1.0
-     ],
-     "layer": 108,
-     "corner_radius": 0.5,
-     "anchor": "center"
-    },
-    "sindri.ui.button": {
-     "label": ""
-    }
-   },
-   "parent": "page-3"
-  },
-  {
-   "id": "level-24-number",
-   "name": "Level 24 Number",
-   "transform_3d": {
-    "position": [
-     -0.19,
-     0.323,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "2",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.048,
-     "line_height": 0.0576,
-     "anchor": "center",
-     "color": [
-      0.214,
-      0.7874,
-      1.0,
-      1.0
-     ],
-     "layer": 121
-    }
-   },
-   "parent": "page-3"
-  },
-  {
-   "id": "level-24-stars",
-   "name": "Level 24 Stars",
-   "transform_3d": {
-    "position": [
-     -0.19,
-     0.277,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.022,
-     "line_height": 0.0264,
-     "anchor": "center",
-     "color": [
-      1.0,
-      0.7106,
-      0.0732,
-      1.0
-     ],
-     "layer": 121
-    }
-   },
-   "parent": "page-3"
-  },
-  {
-   "id": "level-24-lock",
-   "name": "Level 24 Lock",
-   "transform_3d": {
-    "position": [
-     -0.19,
-     0.31,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.125,
-     0.125,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.shape": {
-     "kind": "rect",
-     "fill": [
-      0.0031,
-      0.0023,
-      0.01,
-      0.72
-     ],
-     "layer": 122,
-     "corner_radius": 0.5,
-     "anchor": "center"
-    }
-   },
-   "parent": "page-3"
-  },
-  {
-   "id": "level-24-info",
-   "name": "Level 24 Info",
-   "transform_3d": {
-    "position": [
-     0,
-     -0.33,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "3-2  On Switch",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.045,
-     "line_height": 0.054,
-     "anchor": "center",
-     "color": [
-      0.214,
-      0.7874,
-      1.0,
-      1.0
-     ],
-     "layer": 121
-    }
-   },
-   "parent": "page-3"
-  },
-  {
    "id": "level-25-here",
    "name": "Level 25 Here",
    "transform_3d": {
     "position": [
-     0.0,
+     -0.38,
      0.31,
      0
     ],
@@ -26061,7 +26135,7 @@
    "name": "Level 25",
    "transform_3d": {
     "position": [
-     0.0,
+     -0.38,
      0.31,
      0
     ],
@@ -26101,7 +26175,7 @@
    "name": "Level 25 Number",
    "transform_3d": {
     "position": [
-     0.0,
+     -0.38,
      0.323,
      0
     ],
@@ -26119,7 +26193,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "3",
+     "text": "1",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.048,
      "line_height": 0.0576,
@@ -26140,7 +26214,7 @@
    "name": "Level 25 Stars",
    "transform_3d": {
     "position": [
-     0.0,
+     -0.38,
      0.277,
      0
     ],
@@ -26179,7 +26253,7 @@
    "name": "Level 25 Lock",
    "transform_3d": {
     "position": [
-     0.0,
+     -0.38,
      0.31,
      0
     ],
@@ -26234,7 +26308,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "3-3  Both Ways",
+     "text": "3-1  Off Switch",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.045,
      "line_height": 0.054,
@@ -26255,7 +26329,7 @@
    "name": "Level 26 Here",
    "transform_3d": {
     "position": [
-     0.19,
+     -0.19,
      0.31,
      0
     ],
@@ -26292,7 +26366,7 @@
    "name": "Level 26",
    "transform_3d": {
     "position": [
-     0.19,
+     -0.19,
      0.31,
      0
     ],
@@ -26332,7 +26406,7 @@
    "name": "Level 26 Number",
    "transform_3d": {
     "position": [
-     0.19,
+     -0.19,
      0.323,
      0
     ],
@@ -26350,7 +26424,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "4",
+     "text": "2",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.048,
      "line_height": 0.0576,
@@ -26371,7 +26445,7 @@
    "name": "Level 26 Stars",
    "transform_3d": {
     "position": [
-     0.19,
+     -0.19,
      0.277,
      0
     ],
@@ -26410,7 +26484,7 @@
    "name": "Level 26 Lock",
    "transform_3d": {
     "position": [
-     0.19,
+     -0.19,
      0.31,
      0
     ],
@@ -26465,7 +26539,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "3-4  Thin Ice",
+     "text": "3-2  On Switch",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.045,
      "line_height": 0.054,
@@ -26486,7 +26560,7 @@
    "name": "Level 27 Here",
    "transform_3d": {
     "position": [
-     0.38,
+     0.0,
      0.31,
      0
     ],
@@ -26523,7 +26597,7 @@
    "name": "Level 27",
    "transform_3d": {
     "position": [
-     0.38,
+     0.0,
      0.31,
      0
     ],
@@ -26563,7 +26637,7 @@
    "name": "Level 27 Number",
    "transform_3d": {
     "position": [
-     0.38,
+     0.0,
      0.323,
      0
     ],
@@ -26581,7 +26655,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "5",
+     "text": "3",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.048,
      "line_height": 0.0576,
@@ -26602,7 +26676,7 @@
    "name": "Level 27 Stars",
    "transform_3d": {
     "position": [
-     0.38,
+     0.0,
      0.277,
      0
     ],
@@ -26641,7 +26715,7 @@
    "name": "Level 27 Lock",
    "transform_3d": {
     "position": [
-     0.38,
+     0.0,
      0.31,
      0
     ],
@@ -26676,6 +26750,468 @@
   {
    "id": "level-27-info",
    "name": "Level 27 Info",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.33,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "3-3  Both Ways",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.045,
+     "line_height": 0.054,
+     "anchor": "center",
+     "color": [
+      0.214,
+      0.7874,
+      1.0,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-3"
+  },
+  {
+   "id": "level-28-here",
+   "name": "Level 28 Here",
+   "transform_3d": {
+    "position": [
+     0.19,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.15,
+     0.15,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.7106,
+      0.0732,
+      0.95
+     ],
+     "layer": 106,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-3"
+  },
+  {
+   "id": "level-28",
+   "name": "Level 28",
+   "transform_3d": {
+    "position": [
+     0.19,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0196,
+      0.0593,
+      0.0732,
+      1.0
+     ],
+     "layer": 108,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    }
+   },
+   "parent": "page-3"
+  },
+  {
+   "id": "level-28-number",
+   "name": "Level 28 Number",
+   "transform_3d": {
+    "position": [
+     0.19,
+     0.323,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "4",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.048,
+     "line_height": 0.0576,
+     "anchor": "center",
+     "color": [
+      0.214,
+      0.7874,
+      1.0,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-3"
+  },
+  {
+   "id": "level-28-stars",
+   "name": "Level 28 Stars",
+   "transform_3d": {
+    "position": [
+     0.19,
+     0.277,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.022,
+     "line_height": 0.0264,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-3"
+  },
+  {
+   "id": "level-28-lock",
+   "name": "Level 28 Lock",
+   "transform_3d": {
+    "position": [
+     0.19,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0031,
+      0.0023,
+      0.01,
+      0.72
+     ],
+     "layer": 122,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-3"
+  },
+  {
+   "id": "level-28-info",
+   "name": "Level 28 Info",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.33,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "3-4  Thin Ice",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.045,
+     "line_height": 0.054,
+     "anchor": "center",
+     "color": [
+      0.214,
+      0.7874,
+      1.0,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-3"
+  },
+  {
+   "id": "level-29-here",
+   "name": "Level 29 Here",
+   "transform_3d": {
+    "position": [
+     0.38,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.15,
+     0.15,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.7106,
+      0.0732,
+      0.95
+     ],
+     "layer": 106,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-3"
+  },
+  {
+   "id": "level-29",
+   "name": "Level 29",
+   "transform_3d": {
+    "position": [
+     0.38,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0196,
+      0.0593,
+      0.0732,
+      1.0
+     ],
+     "layer": 108,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    }
+   },
+   "parent": "page-3"
+  },
+  {
+   "id": "level-29-number",
+   "name": "Level 29 Number",
+   "transform_3d": {
+    "position": [
+     0.38,
+     0.323,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "5",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.048,
+     "line_height": 0.0576,
+     "anchor": "center",
+     "color": [
+      0.214,
+      0.7874,
+      1.0,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-3"
+  },
+  {
+   "id": "level-29-stars",
+   "name": "Level 29 Stars",
+   "transform_3d": {
+    "position": [
+     0.38,
+     0.277,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.022,
+     "line_height": 0.0264,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-3"
+  },
+  {
+   "id": "level-29-lock",
+   "name": "Level 29 Lock",
+   "transform_3d": {
+    "position": [
+     0.38,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0031,
+      0.0023,
+      0.01,
+      0.72
+     ],
+     "layer": 122,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-3"
+  },
+  {
+   "id": "level-29-info",
+   "name": "Level 29 Info",
    "transform_3d": {
     "position": [
      0,
@@ -26810,8 +27346,8 @@
      "source": "scripts/hud.decay",
      "script": "MapPage",
      "properties": {
-      "first": 28.0,
-      "last": 33.0
+      "first": 30.0,
+      "last": 35.0
      }
     }
    }
@@ -31272,473 +31808,11 @@
    "parent": "page-4"
   },
   {
-   "id": "level-28-here",
-   "name": "Level 28 Here",
-   "transform_3d": {
-    "position": [
-     -0.38,
-     0.31,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.15,
-     0.15,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.shape": {
-     "kind": "rect",
-     "fill": [
-      1.0,
-      0.7106,
-      0.0732,
-      0.95
-     ],
-     "layer": 106,
-     "corner_radius": 0.5,
-     "anchor": "center"
-    }
-   },
-   "parent": "page-4"
-  },
-  {
-   "id": "level-28",
-   "name": "Level 28",
-   "transform_3d": {
-    "position": [
-     -0.38,
-     0.31,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.125,
-     0.125,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.shape": {
-     "kind": "rect",
-     "fill": [
-      0.047,
-      0.0272,
-      0.0732,
-      1.0
-     ],
-     "layer": 108,
-     "corner_radius": 0.5,
-     "anchor": "center"
-    },
-    "sindri.ui.button": {
-     "label": ""
-    }
-   },
-   "parent": "page-4"
-  },
-  {
-   "id": "level-28-number",
-   "name": "Level 28 Number",
-   "transform_3d": {
-    "position": [
-     -0.38,
-     0.323,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "1",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.048,
-     "line_height": 0.0576,
-     "anchor": "center",
-     "color": [
-      0.6038,
-      0.3185,
-      1.0,
-      1.0
-     ],
-     "layer": 121
-    }
-   },
-   "parent": "page-4"
-  },
-  {
-   "id": "level-28-stars",
-   "name": "Level 28 Stars",
-   "transform_3d": {
-    "position": [
-     -0.38,
-     0.277,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.022,
-     "line_height": 0.0264,
-     "anchor": "center",
-     "color": [
-      1.0,
-      0.7106,
-      0.0732,
-      1.0
-     ],
-     "layer": 121
-    }
-   },
-   "parent": "page-4"
-  },
-  {
-   "id": "level-28-lock",
-   "name": "Level 28 Lock",
-   "transform_3d": {
-    "position": [
-     -0.38,
-     0.31,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.125,
-     0.125,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.shape": {
-     "kind": "rect",
-     "fill": [
-      0.0031,
-      0.0023,
-      0.01,
-      0.72
-     ],
-     "layer": 122,
-     "corner_radius": 0.5,
-     "anchor": "center"
-    }
-   },
-   "parent": "page-4"
-  },
-  {
-   "id": "level-28-info",
-   "name": "Level 28 Info",
-   "transform_3d": {
-    "position": [
-     0,
-     -0.33,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "4-1  Spare Part",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.045,
-     "line_height": 0.054,
-     "anchor": "center",
-     "color": [
-      0.6038,
-      0.3185,
-      1.0,
-      1.0
-     ],
-     "layer": 121
-    }
-   },
-   "parent": "page-4"
-  },
-  {
-   "id": "level-29-here",
-   "name": "Level 29 Here",
-   "transform_3d": {
-    "position": [
-     -0.19,
-     0.31,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.15,
-     0.15,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.shape": {
-     "kind": "rect",
-     "fill": [
-      1.0,
-      0.7106,
-      0.0732,
-      0.95
-     ],
-     "layer": 106,
-     "corner_radius": 0.5,
-     "anchor": "center"
-    }
-   },
-   "parent": "page-4"
-  },
-  {
-   "id": "level-29",
-   "name": "Level 29",
-   "transform_3d": {
-    "position": [
-     -0.19,
-     0.31,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.125,
-     0.125,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.shape": {
-     "kind": "rect",
-     "fill": [
-      0.047,
-      0.0272,
-      0.0732,
-      1.0
-     ],
-     "layer": 108,
-     "corner_radius": 0.5,
-     "anchor": "center"
-    },
-    "sindri.ui.button": {
-     "label": ""
-    }
-   },
-   "parent": "page-4"
-  },
-  {
-   "id": "level-29-number",
-   "name": "Level 29 Number",
-   "transform_3d": {
-    "position": [
-     -0.19,
-     0.323,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "2",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.048,
-     "line_height": 0.0576,
-     "anchor": "center",
-     "color": [
-      0.6038,
-      0.3185,
-      1.0,
-      1.0
-     ],
-     "layer": 121
-    }
-   },
-   "parent": "page-4"
-  },
-  {
-   "id": "level-29-stars",
-   "name": "Level 29 Stars",
-   "transform_3d": {
-    "position": [
-     -0.19,
-     0.277,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.022,
-     "line_height": 0.0264,
-     "anchor": "center",
-     "color": [
-      1.0,
-      0.7106,
-      0.0732,
-      1.0
-     ],
-     "layer": 121
-    }
-   },
-   "parent": "page-4"
-  },
-  {
-   "id": "level-29-lock",
-   "name": "Level 29 Lock",
-   "transform_3d": {
-    "position": [
-     -0.19,
-     0.31,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.125,
-     0.125,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.shape": {
-     "kind": "rect",
-     "fill": [
-      0.0031,
-      0.0023,
-      0.01,
-      0.72
-     ],
-     "layer": 122,
-     "corner_radius": 0.5,
-     "anchor": "center"
-    }
-   },
-   "parent": "page-4"
-  },
-  {
-   "id": "level-29-info",
-   "name": "Level 29 Info",
-   "transform_3d": {
-    "position": [
-     0,
-     -0.33,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     1.0,
-     1.0,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "4-2  Bring a Spare",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.045,
-     "line_height": 0.054,
-     "anchor": "center",
-     "color": [
-      0.6038,
-      0.3185,
-      1.0,
-      1.0
-     ],
-     "layer": 121
-    }
-   },
-   "parent": "page-4"
-  },
-  {
    "id": "level-30-here",
    "name": "Level 30 Here",
    "transform_3d": {
     "position": [
-     0.0,
+     -0.38,
      0.31,
      0
     ],
@@ -31775,7 +31849,7 @@
    "name": "Level 30",
    "transform_3d": {
     "position": [
-     0.0,
+     -0.38,
      0.31,
      0
     ],
@@ -31815,7 +31889,7 @@
    "name": "Level 30 Number",
    "transform_3d": {
     "position": [
-     0.0,
+     -0.38,
      0.323,
      0
     ],
@@ -31833,7 +31907,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "3",
+     "text": "1",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.048,
      "line_height": 0.0576,
@@ -31854,7 +31928,7 @@
    "name": "Level 30 Stars",
    "transform_3d": {
     "position": [
-     0.0,
+     -0.38,
      0.277,
      0
     ],
@@ -31893,7 +31967,7 @@
    "name": "Level 30 Lock",
    "transform_3d": {
     "position": [
-     0.0,
+     -0.38,
      0.31,
      0
     ],
@@ -31948,7 +32022,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "4-3  Stranded",
+     "text": "4-1  Spare Part",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.045,
      "line_height": 0.054,
@@ -31969,7 +32043,7 @@
    "name": "Level 31 Here",
    "transform_3d": {
     "position": [
-     0.19,
+     -0.19,
      0.31,
      0
     ],
@@ -32006,7 +32080,7 @@
    "name": "Level 31",
    "transform_3d": {
     "position": [
-     0.19,
+     -0.19,
      0.31,
      0
     ],
@@ -32046,7 +32120,7 @@
    "name": "Level 31 Number",
    "transform_3d": {
     "position": [
-     0.19,
+     -0.19,
      0.323,
      0
     ],
@@ -32064,7 +32138,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "4",
+     "text": "2",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.048,
      "line_height": 0.0576,
@@ -32085,7 +32159,7 @@
    "name": "Level 31 Stars",
    "transform_3d": {
     "position": [
-     0.19,
+     -0.19,
      0.277,
      0
     ],
@@ -32124,7 +32198,7 @@
    "name": "Level 31 Lock",
    "transform_3d": {
     "position": [
-     0.19,
+     -0.19,
      0.31,
      0
     ],
@@ -32179,7 +32253,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "4-4  Detour",
+     "text": "4-2  Bring a Spare",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.045,
      "line_height": 0.054,
@@ -32200,7 +32274,7 @@
    "name": "Level 32 Here",
    "transform_3d": {
     "position": [
-     0.38,
+     0.0,
      0.31,
      0
     ],
@@ -32237,7 +32311,7 @@
    "name": "Level 32",
    "transform_3d": {
     "position": [
-     0.38,
+     0.0,
      0.31,
      0
     ],
@@ -32277,7 +32351,7 @@
    "name": "Level 32 Number",
    "transform_3d": {
     "position": [
-     0.38,
+     0.0,
      0.323,
      0
     ],
@@ -32295,7 +32369,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "5",
+     "text": "3",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.048,
      "line_height": 0.0576,
@@ -32316,7 +32390,7 @@
    "name": "Level 32 Stars",
    "transform_3d": {
     "position": [
-     0.38,
+     0.0,
      0.277,
      0
     ],
@@ -32355,7 +32429,7 @@
    "name": "Level 32 Lock",
    "transform_3d": {
     "position": [
-     0.38,
+     0.0,
      0.31,
      0
     ],
@@ -32410,7 +32484,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "4-5  Stuck Together",
+     "text": "4-3  Stranded",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.045,
      "line_height": 0.054,
@@ -32431,8 +32505,8 @@
    "name": "Level 33 Here",
    "transform_3d": {
     "position": [
-     0.38,
-     0.14,
+     0.19,
+     0.31,
      0
     ],
     "rotation": [
@@ -32468,8 +32542,8 @@
    "name": "Level 33",
    "transform_3d": {
     "position": [
-     0.38,
-     0.14,
+     0.19,
+     0.31,
      0
     ],
     "rotation": [
@@ -32508,8 +32582,8 @@
    "name": "Level 33 Number",
    "transform_3d": {
     "position": [
-     0.38,
-     0.153,
+     0.19,
+     0.323,
      0
     ],
     "rotation": [
@@ -32526,7 +32600,7 @@
    },
    "components": {
     "sindri.ui.text": {
-     "text": "6",
+     "text": "4",
      "font": "fonts/ChakraPetch-Bold.ttf",
      "font_size": 0.048,
      "line_height": 0.0576,
@@ -32547,8 +32621,8 @@
    "name": "Level 33 Stars",
    "transform_3d": {
     "position": [
-     0.38,
-     0.107,
+     0.19,
+     0.277,
      0
     ],
     "rotation": [
@@ -32586,8 +32660,8 @@
    "name": "Level 33 Lock",
    "transform_3d": {
     "position": [
-     0.38,
-     0.14,
+     0.19,
+     0.31,
      0
     ],
     "rotation": [
@@ -32621,6 +32695,468 @@
   {
    "id": "level-33-info",
    "name": "Level 33 Info",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.33,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "4-4  Detour",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.045,
+     "line_height": 0.054,
+     "anchor": "center",
+     "color": [
+      0.6038,
+      0.3185,
+      1.0,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-4"
+  },
+  {
+   "id": "level-34-here",
+   "name": "Level 34 Here",
+   "transform_3d": {
+    "position": [
+     0.38,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.15,
+     0.15,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.7106,
+      0.0732,
+      0.95
+     ],
+     "layer": 106,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-4"
+  },
+  {
+   "id": "level-34",
+   "name": "Level 34",
+   "transform_3d": {
+    "position": [
+     0.38,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.047,
+      0.0272,
+      0.0732,
+      1.0
+     ],
+     "layer": 108,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    }
+   },
+   "parent": "page-4"
+  },
+  {
+   "id": "level-34-number",
+   "name": "Level 34 Number",
+   "transform_3d": {
+    "position": [
+     0.38,
+     0.323,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "5",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.048,
+     "line_height": 0.0576,
+     "anchor": "center",
+     "color": [
+      0.6038,
+      0.3185,
+      1.0,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-4"
+  },
+  {
+   "id": "level-34-stars",
+   "name": "Level 34 Stars",
+   "transform_3d": {
+    "position": [
+     0.38,
+     0.277,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.022,
+     "line_height": 0.0264,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-4"
+  },
+  {
+   "id": "level-34-lock",
+   "name": "Level 34 Lock",
+   "transform_3d": {
+    "position": [
+     0.38,
+     0.31,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0031,
+      0.0023,
+      0.01,
+      0.72
+     ],
+     "layer": 122,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-4"
+  },
+  {
+   "id": "level-34-info",
+   "name": "Level 34 Info",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.33,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "4-5  Stuck Together",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.045,
+     "line_height": 0.054,
+     "anchor": "center",
+     "color": [
+      0.6038,
+      0.3185,
+      1.0,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-4"
+  },
+  {
+   "id": "level-35-here",
+   "name": "Level 35 Here",
+   "transform_3d": {
+    "position": [
+     0.38,
+     0.14,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.15,
+     0.15,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.7106,
+      0.0732,
+      0.95
+     ],
+     "layer": 106,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-4"
+  },
+  {
+   "id": "level-35",
+   "name": "Level 35",
+   "transform_3d": {
+    "position": [
+     0.38,
+     0.14,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.047,
+      0.0272,
+      0.0732,
+      1.0
+     ],
+     "layer": 108,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    }
+   },
+   "parent": "page-4"
+  },
+  {
+   "id": "level-35-number",
+   "name": "Level 35 Number",
+   "transform_3d": {
+    "position": [
+     0.38,
+     0.153,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "6",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.048,
+     "line_height": 0.0576,
+     "anchor": "center",
+     "color": [
+      0.6038,
+      0.3185,
+      1.0,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-4"
+  },
+  {
+   "id": "level-35-stars",
+   "name": "Level 35 Stars",
+   "transform_3d": {
+    "position": [
+     0.38,
+     0.107,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.022,
+     "line_height": 0.0264,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 121
+    }
+   },
+   "parent": "page-4"
+  },
+  {
+   "id": "level-35-lock",
+   "name": "Level 35 Lock",
+   "transform_3d": {
+    "position": [
+     0.38,
+     0.14,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0031,
+      0.0023,
+      0.01,
+      0.72
+     ],
+     "layer": 122,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    }
+   },
+   "parent": "page-4"
+  },
+  {
+   "id": "level-35-info",
+   "name": "Level 35 Info",
    "transform_3d": {
     "position": [
      0,

@@ -229,7 +229,13 @@ script Hero {
                 if sw.moves {
                     if sliding() { return; }
                     target.slide_to = 1.0 - target.slide_to;
-                    say("The planet slides along its track", 2.0);
+                    if sw.also != null {
+                        let other = Body.on(sw.also);
+                        other.slide_to = 1.0 - other.slide_to;
+                        say("Swap!", 2.0);
+                    } else {
+                        say("The planet slides along its track", 2.0);
+                    }
                 } else {
                     target.off = !target.off;
                     if target.off { say("Its pull is off", 2.0); }

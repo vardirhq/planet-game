@@ -1077,6 +1077,44 @@ LEVELS = [
         solution=[(0, -62), (1, -26)],
         space_stars=[(1, 0.5)],
     ),
+    dict(
+        id=68, title="Shift the Sky",
+        hint="Throw the lever to bring the blue world closer to the rocket's path",
+        bodies=[body(0, 0, 2.2, GREEN),
+                body(-9, 4, 1.65, BLUE, density=2.0, slide=(-3.2, 6.0)),
+                body(-7.5, 12.5, 1.8, HOME)],
+        start=(0, 0),
+        home=2,
+        launchers=[dict(body=0, deg=90, power=8.0, turns=False)],
+        switches=[dict(body=0, deg=34, target=1, moves=True)],
+        flips=[(0, 0)],
+        needs_flips=True,
+        walk_stars=[(0, 53)],
+        solution=[(0, 0)],
+        space_stars=[(0, 0.23), (0, 0.75)],
+    ),
+    dict(
+        id=69, title="Home at Last",
+        hint="Ride the wind to the amber world. One last friend is waiting there",
+        bodies=[body(0, 0, 2.0, GREEN), body(16, 0, 2.2, ORANGE),
+                body(16, 8, 1.5, BLUE, density=2.0, slide=(19, 6)),
+                body(23, 12, 1.6, HOME)],
+        start=(0, 35),
+        home=3,
+        launchers=[dict(body=0, deg=0, power=3.5, turns=False),
+                   dict(body=1, deg=90, power=8.0, turns=False)],
+        switches=[dict(body=2, deg=-90, target=2, moves=True, button=True)],
+        rings={1: 2},
+        winds=[(7, 0, 4.0, 3, 0)],
+        needs_wind=True,
+        wind_target=1,
+        needs_flips=True,
+        friends=[(1, 135, 1)],
+        walk_stars=[(0, 65), (1, 155)],
+        solution=[(0, 0), (1, 0), (1, 0)],
+        space_stars=[(2, 0.65)],
+        homecoming=True,
+    ),
 ]
 
 
@@ -1095,7 +1133,7 @@ LEVELS = [
 _BY_TITLE = {level["title"]: level for level in LEVELS}
 WORLD_LEVELS = [
     ("The Cradle", (0.45, 0.9, 0.5), [
-        "Small Steps", "First Flight", "In the Way", "Stepping Stones", "Wrong Way",
+        "Small Steps", "First Flight", "In the Way", "Stepping Stones", "Shift the Sky", "Wrong Way",
         "Slingshot", "Boomerang", "S-Bend", "Long Way Round", "Sun Dance",
         "Between Fires", "Moving Target", "More Power", "Escape", "Easy Does It"],
      dict(space=(0.05, 0.04, 0.12),
@@ -1154,7 +1192,7 @@ WORLD_LEVELS = [
           nebulae=[(1.0, 0.35, 0.25), (0.95, 0.6, 0.2), (0.6, 0.25, 0.4)],
           galaxies=(1.0, 0.8, 0.7), looks={})),
     ("Solar Wind", (0.6, 0.85, 1.0), [
-        "Tailwind", "Crosswind", "Headwind"],
+        "Tailwind", "Crosswind", "Headwind", "Home at Last"],
      dict(space=(0.02, 0.05, 0.09),
           nebulae=[(0.5, 0.8, 1.0), (0.9, 0.9, 1.0), (0.3, 0.5, 0.9)],
           galaxies=(0.85, 0.95, 1.0), looks={})),
@@ -1164,12 +1202,17 @@ for _level in LEVELS:
         if _b.get("spots"):
             _b.setdefault("shut", True)   # a boss's mouth is shut to begin with
 LEVELS = []
+legacy_id = 0
 WORLDS = []     # (name, colour, first, last level number)
 for w, (name, rgb, titles, theme) in enumerate(WORLD_LEVELS):
     first = len(LEVELS) + 1
     for k, title in enumerate(titles):
         level = _BY_TITLE[title]
         # Shown as world-stage, as in "2-3".
+        # Keep scene IDs (and therefore saved stars) attached to their puzzles.
+        if "id" not in level:
+            legacy_id += 1
+            level["id"] = legacy_id
         level["label"] = f"{w + 1}-{k + 1}"
         level["theme"] = theme
         for b in level["bodies"]:
@@ -1179,3 +1222,4 @@ for w, (name, rgb, titles, theme) in enumerate(WORLD_LEVELS):
         LEVELS.append(level)
     WORLDS.append((name, rgb, first, len(LEVELS)))
 assert len(LEVELS) == len(_BY_TITLE), "every level belongs to exactly one world"
+assert sorted(level["id"] for level in LEVELS) == list(range(1, len(LEVELS) + 1))

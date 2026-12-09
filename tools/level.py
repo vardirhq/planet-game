@@ -405,11 +405,12 @@ def solve(n, level):
             assert ("land", level["home"]) not in every_shot(closed, li), \
                 f"level {n + 1}: launcher {li} reaches home without the wormhole"
     if level.get("needs_wind"):
-        # Home is only reached with the wind's help.
+        # This destination is only reached with the wind's help.
         calm = dict(level, winds=[])
+        target = level.get("wind_target", level["home"])
         for li in range(len(level["launchers"])):
-            assert ("land", level["home"]) not in every_shot(calm, li), \
-                f"level {n + 1}: launcher {li} reaches home without the wind"
+            assert ("land", target) not in every_shot(calm, li), \
+                f"level {n + 1}: launcher {li} reaches body {target} without the wind"
     if level.get("needs_bounce"):
         # Home is only reached by bouncing.
         flat = dict(level, bodies=[dict(b, bouncy=False) for b in bodies])
@@ -623,6 +624,11 @@ def steps_for(level, flights):
             f"{level['title']}: the solution takes {clock:.1f} s of {allowed} s"
     total = len(level["walk_stars"]) + len(level["space_stars"])
     steps += ["expect:won=1", f"expect:stars={total}", "wait:1.5", "shot"]
+    if level["id"] in (4, 68, 67):
+        next_level = LEVELS[LEVELS.index(level) + 1]["id"]
+        steps += ["key:N", "wait:0.3", f"expect:scene=level-{next_level}.scene"]
+    if level.get("homecoming"):
+        steps += ["expect:rescued=1", "click:next-button", "wait:0.4", "expect:scene=title.scene"]
     return " ".join(steps)
 
 
@@ -822,8 +828,11 @@ def hud(s, n, level):
           label=text("POWER {}%", 0.04, (1.0, 0.75, 0.4)))
 
     s.add("done-panel", "Done Panel", transform(0, 0, 0))
+    done_classes = ["done-card"]
+    if level.get("homecoming"):
+        done_classes.append("homecoming-card")
     s.add("done-back", "Done Back", transform(0, 0.13, 0, 1.1, 0.5), parent="done-panel",
-          classes=["done-card"], panel=ui_shape((0.05, 0.04, 0.14, 0.9), layer=130, radius=0.12),
+          classes=done_classes, panel=ui_shape((0.05, 0.04, 0.14, 0.9), layer=130, radius=0.12),
           layout={"sindri.ui.layout": {"direction": "column", "spacing": 0.03,
                                        "justify": "center", "align": "center"}})
     s.add("done-title", "Done Title", transform(0, 0, 0, 1.0, 0.09), parent="done-back",
@@ -913,10 +922,23 @@ def level_scene(n, level):
           follow=script("scripts/world.decay", "Follow",
                         overview_x=round((min_x + max_x) / 2, 3),
                         overview_y=round((min_y + max_y) / 2, 3),
+                        **({"homecoming": True} if level.get("homecoming") else {}),
                         # Tall levels leave room above and below for the interface.
                         overview_size=round(max(max_x - min_x + 3.0,
                                                 (max_y - min_y) * 1.3 + 2.0), 3)))
     sky(s, rng, min_x - 16, min_y - 16, max_x + 16, max_y + 16, 220, level["theme"])
+
+    if level.get("homecoming"):
+        home = bodies[level["home"]]
+        party = s.add("homecoming", "Homecoming", transform(home["x"], home["y"], 0))
+        for name, angle, suit, antenna in [
+            ("pip", 112, (0.97, 0.97, 1.0), (1.0, 0.4, 0.5)),
+            ("friend", 68, FRIEND, (0.4, 0.9, 1.0)),
+        ]:
+            (x, y), turn = on_surface(dict(home, x=0, y=0), angle, 0.43)
+            guest = s.add(f"homecoming-{name}", name, transform(x, y, 0, 1, 1, turn),
+                          parent=party)
+            astronaut(s, f"homecoming-{name}", guest, suit, antenna)
 
     for i, b in enumerate(bodies):
         pid = f"planet-{i}"
@@ -1080,6 +1102,10 @@ def level_scene(n, level):
               look=shape("ellipse", (1.0, 1.0, 1.0, 0.7), layer=7))
     # Where the shown path ends: a green ring where it lands, a red cross where
     # it burns, breaks up or is lost.
+    label = text("", 0.48, (0.93, 0.98, 1.0), layer=23)["sindri.ui.text"]
+    label["shadow"] = {"offset": [0.04, -0.05], "color": [0, 0, 0, 0.9], "softness": 0.03}
+    s.add("shot-outcome", "Shot Outcome", transform(0, 0, 0.5),
+          world_text={"sindri.text": label})
     s.add("aim-end-land", "Aim End Land", transform(0, 0, 0.5, 0.7, 0.7),
           look=shape("ellipse", (0.3, 1.0, 0.5, 0.15), (0.4, 1.0, 0.55, 1.0), 0.14, layer=8))
     fail = s.add("aim-end-fail", "Aim End Fail", transform(0, 0, 0.5))
@@ -1240,7 +1266,8 @@ def title_scene():
 def main():
     title_scene().write(ROOT / "title.scene")
     tests = ["# Written by tools/level.py: each level finished with every star.", ""]
-    for n, level in enumerate(LEVELS):
+    for level in sorted(LEVELS, key=lambda level: level["id"]):
+        n = level["id"] - 1
         s, flights = level_scene(n, level)
         s.write(ROOT / f"level-{n + 1}.scene")
         tests.append(f'run "level {n + 1}: {level["title"]}" level-{n + 1}.scene \\')

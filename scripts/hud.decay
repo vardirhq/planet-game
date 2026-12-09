@@ -1,8 +1,35 @@
-// How many levels there are, and the scene each lives in.
-shared const LEVEL_COUNT: number = 67.0;
+// The map follows campaign order. Scene and save IDs stay attached to
+// the original puzzles when a new one is inserted.
+shared const LEVEL_COUNT: number = 69.0;
+const EARLY_STOP: number = 5.0;
+const EARLY_SCENE: number = 68.0;
 
-shared fn level_scene(level: number) -> String {
-    return "level-" + level + ".scene";
+fn level_at(stop: number) -> number {
+    if stop == EARLY_STOP { return EARLY_SCENE; }
+    if stop > EARLY_STOP && stop < LEVEL_COUNT { return stop - 1.0; }
+    return stop;
+}
+
+fn stop_for(level: number) -> number {
+    if level == EARLY_SCENE { return EARLY_STOP; }
+    if level >= EARLY_STOP && level < EARLY_SCENE { return level + 1.0; }
+    return level;
+}
+
+fn level_scene(stop: number) -> String {
+    return "level-" + level_at(stop) + ".scene";
+}
+
+fn unlocked_stop() -> number {
+    let saved = Save.number("campaign_unlocked", 0.0);
+    if saved > 0.0 { return min(saved, LEVEL_COUNT); }
+
+    // Old saves stored the next scene ID. Players who already finished
+    // Headwind can go straight to the new finale.
+    if Save.flag("done_67", false) { return LEVEL_COUNT; }
+    let old = Save.number("unlocked", 1.0);
+    if old <= EARLY_STOP { return old; }
+    return stop_for(old);
 }
 
 // Moves to another scene for good: it starts fresh, and the one being left is
@@ -34,6 +61,7 @@ script Hud {
     // How long since the clock ran out, or below 0 while it has not.
     var gone_for: number = -1.0;
     var home: Entity = null;
+    var homecoming: Entity = null;
     // Pip may not have started on the first frame: which script starts first
     // is up to the engine, and a long session shuffles it.
     var woke: bool = false;
@@ -55,6 +83,11 @@ script Hud {
         World.set_active(el("Clock Label"), this.rush > 0.0);
         Game.left = this.rush;
         this.home = World.find("Home");
+        if this.level == LEVEL_COUNT {
+            this.homecoming = World.find("Homecoming");
+            World.set_active(this.homecoming, false);
+            Ui.set_text(el("Next Button Label"), "MAP");
+        }
         Ui.set_text(el("Level Title"), this.label + "  " + this.title);
         Hero.on(this.hero).message = this.hint;
         Hero.on(this.hero).message_time = 5.0;
@@ -95,14 +128,7 @@ script Hud {
         var text = "";
         if hero.message_time > 0.0 { text = hero.message; }
         Ui.set_text(el("Message"), text);
-        // What the game thinks is happening, for chasing a launch that never
-        // leaves its pad on some phones.
-        var mode = "walk";
-        if hero.mode == Mode.Aim { mode = "aim"; }
-        if hero.mode == Mode.Fly { mode = "fly"; }
-        if hero.mode == Mode.Done { mode = "done"; }
-        Ui.set_text(el("Debug Label"), mode + " | frame " + floor(hero.last_dt * 1000.0 + 0.5)
-            + " ms | t " + floor(Game.time * 10.0) / 10.0 + " | falls " + Game.falls + " | " + hero.last_end);
+        Ui.set_text(el("Debug Label"), hero.shot_hint);
 
         var go = "JUMP";
         if hero.mode == Mode.Aim { go = "LAUNCH"; }
@@ -121,7 +147,10 @@ script Hud {
         }
 
         if Game.won > 0.0 {
-            if !this.saved { save(); }
+            if !this.saved {
+                save();
+                if this.homecoming != null { World.set_active(this.homecoming, true); }
+            }
             this.done_for += dt;
             if this.done_for > 1.0 { finished(); }
         }
@@ -165,7 +194,8 @@ script Hud {
         this.saved = true;
         let key = "stars_" + this.level;
         Save.set_number(key, max(Save.number(key, 0.0), Game.stars));
-        Save.set_number("unlocked", max(Save.number("unlocked", 1.0), min(this.level + 1.0, LEVEL_COUNT)));
+        let next = min(stop_for(this.level) + 1.0, LEVEL_COUNT);
+        Save.set_number("campaign_unlocked", max(unlocked_stop(), next));
         Save.set_flag("done_" + this.level, true);
     }
 
@@ -178,12 +208,15 @@ script Hud {
         if Game.launches == 1.0 { rockets = "1 rocket"; }
         Ui.set_text(el("Done Detail"),
             Game.stars + " of " + Game.total + " stars, " + rockets);
-        let last = this.level >= LEVEL_COUNT;
-        World.set_active(el("Next Button"), !last);
-        World.set_active(el("Next Button Label"), !last);
-        if !last && (Input.just_pressed("N") || Input.just_pressed("Enter")
-            || Ui.is_pressed(el("Next Button"))) {
-            leave(level_scene(this.level + 1.0));
+        if this.homecoming != null {
+            Ui.set_text(el("Done Title"), "HOME AT LAST");
+            Ui.set_text(el("Done Detail"), "Pip and friends made it home. " + Game.stars
+                + "/" + Game.total + " stars");
+        }
+        if Input.just_pressed("N") || Input.just_pressed("Enter")
+            || Ui.is_pressed(el("Next Button")) {
+            if this.level == LEVEL_COUNT { leave("title.scene"); }
+            else { leave(level_scene(stop_for(this.level) + 1.0)); }
             return;
         }
         if Ui.is_pressed(el("Retry Button")) {
@@ -209,7 +242,7 @@ script Title {
         Audio.set_volume("music", 1.0);
         Audio.loop("audio/space.wav", 0.45);
         // Open on the page with the next level to play.
-        let open = min(Save.number("unlocked", 1.0), LEVEL_COUNT);
+        let open = unlocked_stop();
         this.pages = 0.0;
         while World.find("Page " + (this.pages + 1.0)) != null {
             this.pages = this.pages + 1.0;
@@ -246,7 +279,7 @@ script Title {
     }
 
     fn update(dt: number) {
-        let open = Save.number("unlocked", 1.0);
+        let open = unlocked_stop();
         for i in 1..(LEVEL_COUNT + 1.0) {
             let level = i * 1.0;
             let button = World.find("Level " + level);
@@ -274,7 +307,7 @@ script Title {
     }
 
     fn draw() {
-        let open = min(Save.number("unlocked", 1.0), LEVEL_COUNT);
+        let open = unlocked_stop();
         // The next level to play, or the nearest one on this page.
         var shown = max(this.first, min(this.last, open));
         for i in 1..(LEVEL_COUNT + 1.0) {
@@ -285,13 +318,14 @@ script Title {
             let level = i * 1.0;
             let name = "Level " + level;
             let locked = level > open;
-            let done = Save.flag("done_" + level, false);
+            let id = level_at(level);
+            let done = Save.flag("done_" + id, false);
             Ui.set_disabled(World.find(name), locked);
             World.set_active(World.find(name + " Lock"), locked);
             World.set_active(World.find(name + " Here"), level == open && !done);
             World.set_active(World.find(name + " Info"), level == shown);
             var stars = "";
-            if done { stars = Save.number("stars_" + level, 0.0) + "/3"; }
+            if done { stars = Save.number("stars_" + id, 0.0) + "/3"; }
             Ui.set_text(World.find(name + " Stars"), stars);
             if level == shown {
                 var detail = "Not played yet";

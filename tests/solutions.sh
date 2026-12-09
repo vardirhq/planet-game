@@ -7,7 +7,7 @@ run "level 2: First Flight" level-2.scene \
 run "level 3: In the Way" level-3.scene \
     "wait:0.3 place:hero=-1.992,-1.671 wait:0.4 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 hold:D wait:0.5000 release:D key:Space wait:1.98 expect:won=1 expect:stars=3 wait:1.5 shot"
 run "level 4: Stepping Stones" level-4.scene \
-    "wait:0.3 place:hero=2.302,-0.838 wait:0.4 key:Space wait:0.2 key:Space wait:0.90 place:hero=5.542,-5.131 wait:0.4 place:hero=8.530,-0.797 wait:0.4 key:Space wait:0.2 hold:D wait:0.2833 release:D key:Space wait:1.72 expect:won=1 expect:stars=3 wait:1.5 shot"
+    "wait:0.3 place:hero=2.302,-0.838 wait:0.4 key:Space wait:0.2 key:Space wait:0.90 place:hero=5.542,-5.131 wait:0.4 place:hero=8.530,-0.797 wait:0.4 key:Space wait:0.2 hold:D wait:0.2833 release:D key:Space wait:1.72 expect:won=1 expect:stars=3 wait:1.5 shot key:N wait:0.3 expect:scene=level-68.scene"
 run "level 5: Wrong Way" level-5.scene \
     "wait:0.3 place:hero=-2.000,0.000 wait:0.4 place:hero=0.000,-1.850 wait:0.4 key:Space wait:0.2 hold:D wait:0.8333 release:D key:Space wait:5.30 expect:won=1 expect:stars=3 wait:1.5 shot"
 run "level 6: Slingshot" level-6.scene \
@@ -133,4 +133,8 @@ run "level 65: Tailwind" level-65.scene \
 run "level 66: Crosswind" level-66.scene \
     "wait:0.3 place:hero=-0.451,2.561 wait:0.4 place:hero=-0.889,-2.443 wait:0.4 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 hold:Q wait:0.2500 release:Q key:Space wait:3.45 expect:won=1 expect:stars=3 wait:1.5 shot"
 run "level 67: Headwind" level-67.scene \
-    "wait:0.3 place:hero=-2.443,-0.889 wait:0.4 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 hold:A wait:1.0333 release:A key:Space wait:2.67 place:hero=8.000,10.000 wait:0.4 place:hero=9.308,6.692 wait:0.4 key:Space wait:0.2 hold:A wait:0.4333 release:A key:Space wait:3.02 expect:won=1 expect:stars=3 wait:1.5 shot"
+    "wait:0.3 place:hero=-2.443,-0.889 wait:0.4 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 hold:A wait:1.0333 release:A key:Space wait:2.67 place:hero=8.000,10.000 wait:0.4 place:hero=9.308,6.692 wait:0.4 key:Space wait:0.2 hold:A wait:0.4333 release:A key:Space wait:3.02 expect:won=1 expect:stars=3 wait:1.5 shot key:N wait:0.3 expect:scene=level-69.scene"
+run "level 68: Shift the Sky" level-68.scene \
+    "wait:0.3 place:hero=1.685,2.236 wait:0.4 place:hero=2.197,1.482 wait:0.4 key:Space wait:0.2 wait:1.7 place:hero=0.000,2.650 wait:0.4 key:Space wait:0.2 key:Space wait:2.07 expect:won=1 expect:stars=3 wait:1.5 shot key:N wait:0.3 expect:scene=level-5.scene"
+run "level 69: Home at Last" level-69.scene \
+    "wait:0.3 place:hero=1.099,2.356 wait:0.4 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 key:Space wait:2.70 place:hero=13.462,1.183 wait:0.4 place:hero=14.126,1.874 wait:0.4 place:hero=16.000,2.650 wait:0.4 key:Space wait:0.2 key:Space wait:0.98 wait:1.7 key:S wait:0.3 place:hero=16.000,2.650 wait:0.4 key:Space wait:0.2 key:Space wait:2.10 expect:won=1 expect:stars=3 wait:1.5 shot expect:rescued=1 click:next-button wait:0.4 expect:scene=title.scene"

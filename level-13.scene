@@ -18859,6 +18859,58 @@
    }
   },
   {
+   "id": "shot-outcome",
+   "name": "Shot Outcome",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.text": {
+     "text": "",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.48,
+     "line_height": 0.576,
+     "anchor": "center",
+     "color": [
+      0.8481,
+      0.9551,
+      1.0,
+      1.0
+     ],
+     "layer": 23,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.04,
+       -0.05
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.9
+      ],
+      "softness": 0.03
+     }
+    }
+   }
+  },
+  {
    "id": "aim-end-land",
    "name": "Aim End Land",
    "transform_3d": {
@@ -20050,7 +20102,7 @@
      "script": "Hud",
      "properties": {
       "level": 13.0,
-      "label": "1-13",
+      "label": "1-14",
       "title": "More Power",
       "hint": "This launcher cannot turn. Hold E for more power",
       "rush": 0.0

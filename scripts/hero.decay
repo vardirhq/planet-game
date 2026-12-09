@@ -29,6 +29,14 @@ struct Flight {
     bounces: number,
 }
 
+enum ShotEnd { Flying, Lost, Asteroid, Shark, Sun, BlackHole, Shell, Returned,
+    BossMiss, BossHit, Button, Stranded, FriendMissing, Land, Home }
+
+struct ShotResult {
+    end: ShotEnd,
+    planet: Entity,
+}
+
 script Hero {
     @export let run_speed: number = 5.0;
     @export let jump_speed: number = 8.0;
@@ -66,6 +74,8 @@ script Hero {
         shark: Vec2(0.0, 0.0), skip: null, bounces: 0.0);
     var shark: Entity = null;
     var shark_from: Vec2 = Vec2(0.0, 0.0);
+    var outcome_label: Entity = null;
+    var shot_hint: String = "";
     var preview_shark: Vec2 = Vec2(0.0, 0.0);
     var source: Entity = null;
     var flown: number = 0.0;
@@ -135,6 +145,7 @@ script Hero {
         for dot in this.dots { World.set_active(dot, false); }
         this.end_land = World.find("Aim End Land");
         this.end_fail = World.find("Aim End Fail");
+        this.outcome_label = World.find("Shot Outcome");
         World.set_active(this.end_land, false);
         World.set_active(this.end_fail, false);
         hide_ghosts();
@@ -487,20 +498,11 @@ script Hero {
         var f = start_of_flight(Game.time);
         let steps = floor(MAX_FLIGHT / FLIGHT_STEP);
         var shown = 0;
-        var landed = false;
-        var ended = false;
+        var result = ShotResult(end: ShotEnd.Lost, planet: null);
         for i in 0..steps {
             f = advance(f, this.planets, this.portals, this.winds);
-            let hit = touching(f, this.planets);
-            if hit != null {
-                ended = true;
-                landed = !Body.on(hit).sun && !Body.on(hit).hole && hit != l.planet;
-                if Body.on(hit).boss && !inside_shell(hit, f.pos, f.t) {
-                    landed = spot_at(hit, f.pos, f.t) != null;
-                }
-            }
-            if smashed(f, this.rocks) != null || out_of_bounds(f.pos) || eaten(f) { ended = true; }
-            if ended { break; }
+            result = shot_result(f, l.planet, i + 1 >= steps);
+            if result.end != ShotEnd.Flying { break; }
             if (i + 1) % 6 == 0 && shown < this.dots.length {
                 let dot = this.dots[shown];
                 World.set_active(dot, true);
@@ -512,12 +514,18 @@ script Hero {
         for i in shown..this.dots.length { World.set_active(this.dots[i], false); }
         this.preview_shark = f.shark;
         show_ghosts(f.t);
+        this.shot_hint = shot_label(result.end);
+        let landed = result.end == ShotEnd.Land || result.end == ShotEnd.Home
+            || result.end == ShotEnd.Button || result.end == ShotEnd.BossHit;
         var end = this.end_fail;
         if landed { end = this.end_land; }
         World.set_active(this.end_land, landed);
         World.set_active(this.end_fail, !landed);
         end.transform.position.x = f.pos.x;
         end.transform.position.y = f.pos.y;
+        this.outcome_label.transform.position.x = f.pos.x;
+        this.outcome_label.transform.position.y = f.pos.y - 0.78;
+        Ui.set_text(this.outcome_label, endpoint_label(result.end));
     }
 
     fn out_of_bounds(p: Vec2) -> bool {
@@ -588,6 +596,8 @@ script Hero {
     }
 
     fn hide_dots() {
+        this.shot_hint = "";
+        Ui.set_text(this.outcome_label, "");
         hide_ghosts();
         for dot in this.dots { World.set_active(dot, false); }
         World.set_active(this.end_land, false);
@@ -651,26 +661,10 @@ script Hero {
                 this.message_time = 1.5;
                 Audio.play("audio/star.wav", 0.45);
             }
-            if smashed(this.flight, this.rocks) != null {
-                fail("Smashed by an asteroid! Mind the gaps");
-                Camera.impact(0.5);
-                return;
-            }
-            if this.shark != null {
-                put_shark(this.flight.shark, this.flight.pos);
-                if eaten(this.flight) {
-                    fail("Chomp! The shark got your rocket");
-                    Camera.impact(0.5);
-                    return;
-                }
-            }
-            let hit = touching(this.flight, this.planets);
-            if hit != null {
-                arrive(hit);
-                return;
-            }
-            if out_of_bounds(p) || this.flown >= MAX_FLIGHT {
-                fail("Lost in space! Try another aim");
+            if this.shark != null { put_shark(this.flight.shark, p); }
+            let result = shot_result(this.flight, this.source, steps_flown(this.flown) >= floor(MAX_FLIGHT / FLIGHT_STEP));
+            if result.end != ShotEnd.Flying {
+                finish_shot(result);
                 return;
             }
         }
@@ -685,47 +679,73 @@ script Hero {
         this.ship.transform.rotation_z = atan2(f.vel.y, f.vel.x) - PI * 0.5;
     }
 
-    fn arrive(planet: Entity) {
-        this.last_end = "arrived after " + steps_flown(this.flown) + " steps";
-        if Body.on(planet).sun {
-            fail("Burnt up in the sun! Try another aim");
-            return;
+    // Both the preview and the live flight take the same decision here.
+    fn shot_result(f: Flight, source: Entity, timed_out: bool) -> ShotResult {
+        var end = ShotEnd.Flying;
+        var planet: Entity = null;
+        if smashed(f, this.rocks) != null { end = ShotEnd.Asteroid; }
+        else if eaten(f) { end = ShotEnd.Shark; }
+        else {
+            planet = touching(f, this.planets);
+            if planet != null { end = landing_result(planet, source, f); }
+            else if timed_out || out_of_bounds(f.pos) { end = ShotEnd.Lost; }
         }
-        if Body.on(planet).hole {
-            fail("Spaghettified! The black hole ate it");
-            Camera.impact(0.6);
-            return;
+        return ShotResult(end: end, planet: planet);
+    }
+
+    fn landing_result(planet: Entity, source: Entity, f: Flight) -> ShotEnd {
+        let body = Body.on(planet);
+        if body.sun { return ShotEnd.Sun; }
+        if body.hole { return ShotEnd.BlackHole; }
+        if body.hollow && f.pos.distance(body_pos(planet, f.t)) < body_radius(planet) {
+            return ShotEnd.Shell;
         }
-        if Body.on(planet).hollow && this.flight.pos.distance(body_pos(planet, this.flight.t)) < body_radius(planet) {
-            fail("Bonk! That was the inside of the shell");
-            return;
+        if planet == source { return ShotEnd.Returned; }
+        if body.boss && !inside_shell(planet, f.pos, f.t) {
+            if spot_at(planet, f.pos, f.t) != null { return ShotEnd.BossHit; }
+            return ShotEnd.BossMiss;
         }
-        if planet == this.source {
-            fail("Back where you started. Try another aim");
-            return;
+        if !can_launch_from(planet) {
+            for button in World.with_tag("button") {
+                if Switch.on(button).planet == planet { return ShotEnd.Button; }
+            }
+            if !body.home { return ShotEnd.Stranded; }
         }
-        if Body.on(planet).boss && !inside_shell(planet, this.flight.pos, this.flight.t) {
+        if body.home {
+            if !everyone_aboard() { return ShotEnd.FriendMissing; }
+            return ShotEnd.Home;
+        }
+        return ShotEnd.Land;
+    }
+
+    fn finish_shot(result: ShotResult) {
+        let end = result.end;
+        let planet = result.planet;
+        if end == ShotEnd.BossHit || end == ShotEnd.BossMiss {
             hurt(planet, spot_at(planet, this.flight.pos, this.flight.t));
             return;
         }
-        // A rocket that lands on a button world presses its buttons, and
-        // whatever they move stays moved when the rocket comes back.
-        var rang = false;
-        for button in World.with_tag("button") {
-            if Switch.on(button).planet == planet {
-                throw_switch(button);
-                Switch.on(button).press_left = 1.0;
-                rang = true;
+        if end == ShotEnd.Button || end == ShotEnd.Land || end == ShotEnd.Home
+            || end == ShotEnd.FriendMissing {
+            // A button's effect persists even when its rocket comes back.
+            for button in World.with_tag("button") {
+                if Switch.on(button).planet == planet {
+                    throw_switch(button);
+                    Switch.on(button).press_left = 1.0;
+                }
             }
         }
-        if rang && !can_launch_from(planet) {
-            fail("Ding! Something moved. Your rocket comes back");
+        if end == ShotEnd.Land || end == ShotEnd.Home {
+            arrive(planet, end == ShotEnd.Home);
             return;
         }
-        if !Body.on(planet).home && !can_launch_from(planet) {
-            fail("Nowhere to launch from there. Try another aim");
-            return;
-        }
+        fail(shot_label(end));
+        if end == ShotEnd.Asteroid || end == ShotEnd.Shark { Camera.impact(0.5); }
+        if end == ShotEnd.BlackHole { Camera.impact(0.6); }
+    }
+
+    fn arrive(planet: Entity, home: bool) {
+        this.last_end = "arrived after " + steps_flown(this.flown) + " steps";
         let c = body_pos(planet, this.flight.t);
         let n = (this.flight.pos - c).normalized;
         let r = body_radius(planet);
@@ -734,11 +754,7 @@ script Hero {
         this.ship.transform.position.x = c.x + n.x * (r + 0.55);
         this.ship.transform.position.y = c.y + n.y * (r + 0.55);
         this.ship.transform.rotation_z = atan2(n.y, n.x) - PI * 0.5;
-        if Body.on(planet).home && !everyone_aboard() {
-            fail("Someone is still stranded out there. Go and get them first");
-            return;
-        }
-        if Body.on(planet).home {
+        if home {
             Game.won = 1.0;
             this.mode = Mode.Done;
             Audio.set_volume("music", 1.0);
@@ -771,6 +787,31 @@ script Hero {
         Audio.set_volume("music", 1.0);
         Audio.play("audio/land.wav", 0.5);
         Camera.impact(0.4);
+    }
+
+    fn endpoint_label(end: ShotEnd) -> String {
+        if end == ShotEnd.Home { return "Home"; }
+        if end == ShotEnd.Button { return "Rings switch"; }
+        if end == ShotEnd.BossHit { return "Sore spot"; }
+        if end == ShotEnd.FriendMissing { return "Friend missing"; }
+        return shot_label(end);
+    }
+
+    fn shot_label(end: ShotEnd) -> String {
+        if end == ShotEnd.Land { return "Safe landing"; }
+        if end == ShotEnd.Home { return "Home is in reach"; }
+        if end == ShotEnd.Button { return "Rings the switch. Rocket returns"; }
+        if end == ShotEnd.BossHit { return "Hits a sore spot. Rocket returns"; }
+        if end == ShotEnd.BossMiss { return "Misses the sore spots"; }
+        if end == ShotEnd.Stranded { return "No onward rocket"; }
+        if end == ShotEnd.FriendMissing { return "A friend is still stranded"; }
+        if end == ShotEnd.Returned { return "Back where you started"; }
+        if end == ShotEnd.Asteroid { return "Hits an asteroid"; }
+        if end == ShotEnd.Shark { return "Caught by the space shark"; }
+        if end == ShotEnd.Sun { return "Burns up in the sun"; }
+        if end == ShotEnd.BlackHole { return "Falls into a black hole"; }
+        if end == ShotEnd.Shell { return "Hits the inside of the shell"; }
+        return "Lost in space";
     }
 
     fn fail(why: String) {

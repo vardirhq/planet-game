@@ -58,7 +58,7 @@ run "sun" level-10.scene \
 # A rocket that lands on a world with no launcher comes back to its pad
 # rather than leaving Pip stranded there.
 run "dead end" level-3.scene \
-    "wait:0.3 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 key:Space wait:2.5 expect:falls=1 expect:launches=1 expect:won=0 shot"
+    "wait:0.3 place:hero=2.450,0.000 wait:0.4 key:Space wait:0.2 expect:aim-end-land.x=0 expect:aim-end-fail.x>2.5 key:Space wait:2.5 expect:falls=1 expect:launches=1 expect:won=0 shot"
 
 # An asteroid smashes a rocket that flies into it, and the rocket comes back.
 run "asteroid" level-43.scene \
@@ -96,7 +96,7 @@ run "left behind" level-34.scene \
 
 # A rocket that lands on a button world rings it and comes back to its pad.
 run "button" level-28.scene \
-    "wait:0.3 place:hero=0.000,2.650 wait:0.4 key:Space wait:0.2 key:Space wait:1.5 expect:falls=1 expect:launches=1 expect:won=0 wait:1.5 shot"
+    "wait:0.3 place:hero=0.000,2.650 wait:0.4 key:Space wait:0.2 expect:aim-end-land.y>3 expect:aim-end-fail.y=0 key:Space wait:1.5 expect:falls=1 expect:launches=1 expect:won=0 wait:1.5 shot"
 
 # Inside a hollow world there is no pull, and its wall stops a rocket that
 # misses the door.

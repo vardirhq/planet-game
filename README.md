@@ -11,7 +11,7 @@ which has to be changed until a shot exists at all: slide a planet out of the
 way (or a sun into it), switch a planet's pull off, fetch a battery for a dead
 launcher, pick up a stranded friend.
 
-Forty-six levels in seven worlds, gently harder as they go. Levels are
+Sixty-nine levels in twelve worlds, gently harder as they go. Levels are
 numbered by world and stage: 2-3 is the third level of World 2. Each world has
 its own sky and its own kinds of planet.
 
@@ -22,22 +22,24 @@ every way we could think of.
 - 1-2 **First Flight**: aim and launch.
 - 1-3 **In the Way**: a planet's pull bends the flight round it.
 - 1-4 **Stepping Stones**: land on a middle world and launch again from there.
-- 1-5 **Wrong Way**: the launcher faces away from home; home's own pull brings
+- 1-5 **Shift the Sky**: the launcher points straight up. Bring the blue
+  world closer so its pull bends the rocket toward home.
+- 1-6 **Wrong Way**: the launcher faces away from home; home's own pull brings
   the rocket back round.
-- 1-6 **Slingshot**: home is behind a heavy world, so let it swing you round.
-- 1-7 **Boomerang**: home is just below you, and the only way there is out round
+- 1-7 **Slingshot**: home is behind a heavy world, so let it swing you round.
+- 1-8 **Boomerang**: home is just below you, and the only way there is out round
   a heavy world and back.
-- 1-8 **S-Bend**: weave between two heavy worlds.
-- 1-9 **Long Way Round**: home hides under a big world; go over the top and
+- 1-9 **S-Bend**: weave between two heavy worlds.
+- 1-10 **Long Way Round**: home hides under a big world; go over the top and
   round its back.
-- 1-10 **Sun Dance**: the sun pulls hard and burns.
-- 1-11 **Between Fires**: one narrow way between two suns.
-- 1-12 **Moving Target**: home is a moon, and it keeps going round while you
+- 1-11 **Sun Dance**: the sun pulls hard and burns.
+- 1-12 **Between Fires**: one narrow way between two suns.
+- 1-13 **Moving Target**: home is a moon, and it keeps going round while you
   fly.
-- 1-13 **More Power**: a launcher that cannot turn; power up until the shot
+- 1-14 **More Power**: a launcher that cannot turn; power up until the shot
   reaches home.
-- 1-14 **Escape**: a heavy world holds on; only near full power breaks free.
-- 1-15 **Easy Does It**: full power flies into the sun; only a gentle shot
+- 1-15 **Escape**: a heavy world holds on; only near full power breaks free.
+- 1-16 **Easy Does It**: full power flies into the sun; only a gentle shot
   curls round it.
 
 **World 2, Moving Day**: planets on tracks. Pull a lever and its planet
@@ -194,6 +196,8 @@ on top of every pull.
 - 12-2 **Crosswind**: a launcher that cannot turn, aimed at a sun. Pick the
   power that lets the wind carry you round it.
 - 12-3 **Headwind**: a gale blows back at you. Hop over it instead.
+- 12-4 **Home at Last**: ride the solar wind to Pip's last stranded friend,
+  ring a switch with a rocket, and use the moved planet to swing home together.
 
 Each world has its own sky: purple-blue for the Cradle, warm dusty gold for
 Moving Day, deep teal with green aurorae for the Odd Worlds, violet
@@ -238,9 +242,10 @@ or Left and Right, once there is more than one world.
 The pause card stops everything, a rocket in flight and a rush level's clock
 included, until it is put away.
 
-The dotted line is the whole flight, to a green ring where it lands or a red
-cross where it burns, breaks up or is lost. The aim arrow grows with the
-launcher's power.
+The dotted line previews the whole flight. A ring marks a useful shot,
+including a safe landing, a switch, or a boss hit. A cross marks a failed
+shot. The label explains the outcome before you fire. The aim arrow grows
+with the launcher's power.
 
 ## Run locally
 
@@ -269,8 +274,9 @@ hollow, a shell with a door; a level may have a space shark; a level marked `nee
 shot home at all until something is switched or moved; a level
 with no launchers is crossed on foot. A launcher may be dead until Pip brings
 it a battery, and stranded friends must all be found before home counts. A planet's look names how
-`tools/looks.py` draws it. A new level also goes in `sindri.toml`'s scenes,
-`LEVEL_COUNT` in `scripts/hud.decay`, and the export check in CI.
+`tools/looks.py` draws it. A new level also goes in `sindri.toml`'s scenes, `LEVEL_COUNT` in
+`scripts/hud.decay`, and the export check in CI. Keep existing scene IDs
+stable when inserting a new stop so saved stars stay with their puzzles.
 
 The generator flies each solution through `tools/flight.py`, a Python copy of
 the game's flight. It refuses a level whose solution doesn't land where it
@@ -291,7 +297,7 @@ flight. If you change a constant, change it in
 
 ## Layout
 
-- `title.scene`, `level-1.scene` … `level-67.scene`: written by `tools/level.py`,
+- `title.scene`, `level-1.scene` … `level-69.scene`: written by `tools/level.py`,
   with `tools/scene.py` (writing scene files) and `tools/looks.py` (how each
   kind of planet is drawn).
 - `ui.weave` and `ui/`: how the screens look, in Sindri Weave. The scenes
